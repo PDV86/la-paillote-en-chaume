@@ -7,6 +7,8 @@ import Wall from '../components/Wall.astro';
 import Reassure from '../components/Reassure.astro';
 import Facts from '../components/Facts.astro';
 import Faq from '../components/Faq.astro';
+import KitBora from '../components/KitBora.astro';
+import Matiere from '../components/Matiere.astro';
 import { PRODUCTS, byId, ttc, eur } from '../data/catalogue';
 import { FAQ_ALL } from '../data/faq';
 import { SITE, REFS } from '../data/site';
@@ -17,8 +19,8 @@ const t = byId('tuile');
 const tier = t.tier!;
 ---
 <Base
-  title="Tuiles de chaume et paillotes en chaume | SEREPI"
-  description="Tuiles de chaume naturel en roseau d’Afrique du Sud, vendues à l’unité et expédiées sous 8 jours pour renouveler toute paillote. Paillote Bora sur demande."
+  title="Paillotes en chaume et tuiles de chaume naturel | SEREPI"
+  description="Paillotes en chaume à monter soi-même et tuiles de rechange en roseau d’Afrique du Sud, vendues à l’unité, expédiées sous 8 jours. Couverture réparable."
   path="/"
   image="/images/og-la-paillote-en-chaume.jpg"
   ld={[faqLd(faq), itemListLd('/', PRODUCTS.map((p) => ({ name: p.name, path: `/tuiles-de-chaume/${p.slug}/` })))]}
@@ -26,15 +28,15 @@ const tier = t.tier!;
   <section class="intro" aria-label="Présentation">
     <div class="wrap grid">
       <div>
-        <h1 class="t">Tuiles de chaume pour paillote</h1>
-        <p class="lead">Tuiles de chaume naturel, cônes de faîtage et tuiles d’angle pour couvrir ou renouveler le toit d’une paillote, quel que soit son modèle. Vendus à l’unité, expédiés sur palette dans toute la France.</p>
+        <h1 class="t">Paillotes en chaume et tuiles de rechange</h1>
+        <p class="lead">Une couverture en roseau naturel qui se répare : tuiles de chaume, cônes de faîtage et tuiles d’angle pour renouveler le toit de votre paillote sans changer sa structure. Vendus à l’unité, expédiés sur palette dans toute la France.</p>
         <p class="price-line">
           <span>Tuile 80 × 42 cm : <b data-ht-short={t.unitHT}>{eur(ttc(t.unitHT!))} TTC</b></span>
           <span>Dès {tier.min} tuiles : <b data-ht-short={tier.unitHT}>{eur(ttc(tier.unitHT))} TTC</b> la tuile</span>
           <span>Expédition sous 8 jours</span>
         </p>
         <div class="ctas"><a href="#boutique" class="btn gold">Voir les tuiles et les prix</a><a href="#calculateur" class="arrow">Calculer mes quantités</a></div>
-        <p class="more">Une paillote complète ? La <a href={u('/paillotes-en-chaume/bora/')}>paillote Bora</a> se commande sur devis.</p>
+        <p class="more">Une paillote complète ? La <a href={u('/paillotes-en-chaume/bora/')}>paillote Bora</a> se commande sur devis. Un doute sur votre modèle ? <a href={u('/devis/?projet=identifier')}>Faites-la identifier par photo</a>.</p>
       </div>
       <figure>
         <Img name="bar-de-plage-paillotes-bora" alt="Paillotes Bora en chaume sur la terrasse d’un bar de plage, face à la mer" eager sizes="(max-width:900px) 100vw, 55vw" />
@@ -69,10 +71,12 @@ const tier = t.tier!;
           <li><b>Toit à deux pans</b><span>Tuiles standard et faîtières en V sur le faîtage</span></li>
         </ul>
         <p class="small" style="margin-top:10px"><span class="todo">[À VALIDER : règles de pose par type de toit]</span></p>
-        <div class="ctas" style="margin-top:22px"><a class="btn solid" href={u('/renouvellement-chaume/')}>Renouveler mon chaume</a><a class="arrow" href={u('/conseils/poser-des-tuiles-de-chaume/')}>Guide de pose</a></div>
+        <div class="ctas" style="margin-top:22px"><a class="btn solid" href={u('/renouvellement-chaume/')}>Renouveler mon chaume</a><a class="arrow" href={u('/paillotes-en-chaume/anciens-modeles/')}>Reconnaître mon modèle</a></div>
       </div>
     </div>
   </section>
+
+  <Matiere />
 
   <section class="sec creme">
     <div class="wrap"><Calculator heading="h2" /></div>
@@ -91,6 +95,7 @@ const tier = t.tier!;
           ['Prix', 'Sur devis'],
         ]} />
         <p class="small muted" style="margin-top:14px">La Moorea (Ø 2,80 m) sera de nouveau proposée prochainement. Ses tuiles de rechange sont déjà en vente.</p>
+        <KitBora />
         <div class="ctas" style="margin-top:22px"><a class="btn solid" href={u('/devis/')}>Demander un prix</a><a class="arrow" href={u('/paillotes-en-chaume/bora/')}>Fiche complète</a></div>
       </div>
     </div>
@@ -104,7 +109,7 @@ const tier = t.tier!;
       <ul>
         <li>Prix hors taxes sur tout le site avec le mode « Pro »</li>
         <li>Raison sociale et SIRET à la commande, facture avec TVA</li>
-        <li>Devis dédié à partir de 4 paillotes</li>
+        <li>Devis conseillé pour équiper un site <span class="todo">[À VALIDER : seuil de 4 paillotes]</span></li>
       </ul>
       <p class="refs-line">Ils ont équipé leurs sites : {REFS.join(', ')}. <span class="todo">[À VALIDER : références et accord pour les citer]</span></p>
       <div class="ctas"><a class="btn gold" href={u('/devis/?profil=pro')}>Demander un devis professionnel</a><a class="arrow" href={u('/professionnels/')}>Page professionnels</a></div>
@@ -123,7 +128,19 @@ const tier = t.tier!;
 
   <section class="sec tight creme" aria-label="Nos engagements"><div class="wrap"><Reassure /></div></section>
 
-  <section class="sec">
+  <section class="sec" aria-labelledby="serepi-t">
+    <div class="wrap two">
+      <figure class="figure"><Img name="realisation-chaume-de-pres" alt="Tuiles de chaume posées, vues de près" sizes="(max-width:900px) 100vw, 45vw" /></figure>
+      <div>
+        <h2 class="t" id="serepi-t">SEREPI, spécialiste de la paillote en chaume</h2>
+        <p>SEREPI fournit {SITE.since} des paillotes en chaume à monter soi-même et le chaume pour les entretenir, aux particuliers comme aux campings, plages et parcs de loisirs. Le roseau vient d’Afrique du Sud ; les pièces de rechange sont en stock en France.</p>
+        <p style="margin-top:12px">Nous connaissons nos anciens modèles comme les nouveaux : envoyez une photo de votre paillote, nous vous disons quoi commander.</p>
+        <div class="ctas" style="margin-top:22px"><a class="btn line" href={u('/a-propos/')}>Notre histoire</a><a class="arrow" href={u('/devis/?projet=identifier')}>Faire identifier ma paillote</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec creme">
     <div class="wrap two top">
       <div>
         <h2 class="t">Avant de commander</h2>

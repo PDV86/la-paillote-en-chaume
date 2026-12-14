@@ -12,7 +12,7 @@ export const FAQ_COMMANDE: QA[] = [
 ];
 
 export const FAQ_CHAUME: QA[] = [
-  ['Vendez-vous des tuiles pour une paillote d’une autre marque ?', 'Oui. Le renouvellement du chaume est possible pour tous les modèles de paillote, SEREPI ou non : les tuiles se posent sur la structure existante, par crochets en nylon, clous ou agrafes. Le calculateur donne les quantités à partir du modèle ou de la surface de toiture.'],
+  ['Vendez-vous des tuiles pour une paillote d’une autre marque ?', 'Oui, dans la plupart des cas. Conçues pour les paillotes SEREPI, nos tuiles s’adaptent aussi à de nombreuses structures d’autres marques : elles se posent sur la structure existante, par crochets en nylon, clous ou agrafes. En cas de doute, envoyez-nous une photo de votre paillote : nous vous indiquons les pièces et la quantité.'],
   ['Combien de tuiles faut-il pour une paillote Bora ?', 'Une paillote Bora de 2 m de diamètre demande 8 tuiles de chaume standard et 1 cône de faîtage.'],
   ['Combien de temps dure le chaume ?', 'De 8 à 12 ans selon le climat. Il peut dépasser 12 ans dans les régions ensoleillées ou les endroits abrités ; en climat tempéré et humide, comptez plutôt 6 à 12 ans. Démonter les tuiles pendant l’hiver prolonge leur durée de vie.'],
   ['Puis-je remplacer seulement le chaume ?', 'Oui. La structure de la paillote dure : seule la couverture se remplace. Tuiles, cônes de faîtage et tuiles d’angle sont vendus à l’unité et expédiés sous 8 jours.'],
@@ -25,8 +25,8 @@ export const FAQ_CHAUME: QA[] = [
 export const FAQ_PAILLOTE: QA[] = [
   ['Puis-je monter la paillote moi-même ?', 'Oui. Les paillotes SEREPI sont conçues pour être montées et démontées sans professionnel. Chaque modèle a sa notice de montage.'],
   ['En quoi est faite la structure des paillotes ?', 'La structure est en acier pour la Bora, en aluminium anodisé pour la Moorea, sur un mât central en pin traité autoclave classe 4 de forte section. Le chaume se fixe dessus par crochets en nylon.'],
-  ['Réalisez-vous des toitures de chaumières ?', 'Non. SEREPI fournit des paillotes en chaume à monter soi-même et les tuiles de chaume pour renouveler toute paillote, quel que soit son modèle.'],
-  ['Fabriquez-vous des paillotes sur mesure ?', 'Pas pour le moment. Les pergolas, kiosques et bars sur mesure ne sont pas proposés ; nous fournissons en revanche les tuiles de chaume pour couvrir votre propre structure.'],
+  ['Réalisez-vous des toitures de chaumières ?', 'Non. SEREPI fournit des paillotes en chaume à monter soi-même et les tuiles de chaume pour renouveler la couverture d’une paillote.'],
+  ['Fabriquez-vous des paillotes sur mesure ?', 'Pas pour le moment. Les pergolas, kiosques et bars sur mesure ne sont pas proposés ; nous fournissons en revanche les tuiles de chaume pour couvrir votre propre structure, pergola comprise.'],
 ];
 
 export const FAQ_ALL: QA[] = [...FAQ_COMMANDE, ...FAQ_CHAUME, ...FAQ_PAILLOTE];

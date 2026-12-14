@@ -71,7 +71,8 @@ if (p.faq.length) ld.push(faqLd(p.faq));
       </div>
       <h2 class="t" style="font-size:20px;margin:32px 0 12px">Caractéristiques</h2>
       <table class="specs"><tbody>{p.specs.map(([k, v]) => <tr><th scope="row">{k}</th><td set:html={rich(v)} /></tr>)}</tbody></table>
-      <p class="small" style="margin-top:18px"><a class="arrow" href={u('/conseils/poser-des-tuiles-de-chaume/')}>Comment poser les tuiles</a></p>
+      <p class="small muted" style="margin-top:14px">Matière : roseau Thamnochortus d’Afrique du Sud ; liaison des tiges par une capsule en polyuréthane et une maille nylon. <a href={u('/conseils/chaume-naturel-ou-synthetique/')}>Chaume naturel ou synthétique ?</a></p>
+      <p class="small" style="margin-top:18px"><a class="arrow" href={u('/conseils/poser-des-tuiles-de-chaume/')}>Comment poser les tuiles</a> · <a href={u('/paillotes-en-chaume/anciens-modeles/')}>Pour quel modèle ?</a> · <a href={u('/devis/?projet=identifier')}>Faire identifier ma paillote</a></p>
     </div>
   </div></section>
   {p.faq.length > 0 && <section class="sec creme"><div class="wrap narrow"><h2 class="t">Questions fréquentes</h2><Faq items={p.faq} open /></div></section>}

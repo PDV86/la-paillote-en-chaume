@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Img from '../components/Img.astro';
+import Facts from '../components/Facts.astro';
+import { SITE } from '../data/site';
+import { u } from '../lib/url';
+const path = '/a-propos/';
+const crumbs = [{ name: 'À propos', path }];
+---
+<Base title="SEREPI, spécialiste de la paillote en chaume | SEREPI" description="SEREPI fournit depuis une vingtaine d’années des paillotes en chaume à monter soi-même et les tuiles de roseau pour les renouveler." path={path} pageType="AboutPage" crumbs={crumbs}>
+  <PageHead crumbs={crumbs} title="SEREPI, la paillote en chaume" lead={`SEREPI fournit ${SITE.since} des paillotes en chaume à monter soi-même et le chaume pour les entretenir, aux particuliers comme aux campings, plages, parcs de loisirs et résidences.`}>
+    <Facts rows={[
+      ['Entreprise', 'SEREPI, marque « La paillote en chaume » [À COMPLÉTER : année de création]'],
+      ['Produits', 'Paillote Bora, tuiles de chaume, cônes de faîtage, tuiles d’angle, faîtières'],
+      ['Matière', 'Roseau Thamnochortus d’Afrique du Sud'],
+      ['Vente', 'En ligne uniquement, aux particuliers et aux professionnels'],
+      ['Livraison', 'France entière, Corse comprise ; autres pays sur devis'],
+    ]} />
+  </PageHead>
+  <section class="sec tight"><div class="wrap two">
+    <div class="prose">
+      <h2 class="t">Des paillotes faites pour durer</h2>
+      <p>Une paillote SEREPI se monte et se démonte sans professionnel. Sa structure, en acier ou en aluminium sur un mât en pin traité, est faite pour rester en place des années ; sa couverture en chaume se renouvelle quand elle a vieilli, en moyenne tous les 8 à 12 ans selon le climat.</p>
+      <p>C’est le principe de nos tuiles : des panneaux de roseau qui se posent et se remplacent un à un. On ne jette pas la paillote, on change son chaume.</p>
+      <h2 class="t">Un roseau d’Afrique du Sud</h2>
+      <p>Le chaume SEREPI vient d’Afrique du Sud : des tiges de roseau Thamnochortus, rigides et pleines, assemblées en tuiles souples par une capsule en polyuréthane et une maille nylon. Les pièces sont stockées en France et expédiées sous 8 jours.</p>
+      <h2 class="t">Nos anciens modèles, toujours suivis</h2>
+      <p>Bora, Moorea, Acapulco, bar Santa Cruz, pergolas Bahia ou Laurencia : nous connaissons les modèles vendus depuis les débuts et fournissons le chaume pour chacun. Une photo suffit pour identifier le vôtre.</p>
+      <p><span class="todo">[À VALIDER : présentation de l’équipe et de la reprise]</span></p>
+      <div class="ctas" style="margin-top:22px"><a class="btn gold" href={u('/devis/?projet=identifier')}>Faire identifier ma paillote</a><a class="arrow" href={u('/paillotes-en-chaume/anciens-modeles/')}>Les anciens modèles</a></div>
+    </div>
+    <figure class="figure"><Img name="paillote-terrasse-oliviers" alt="Paillote en chaume sur une terrasse en bois, au milieu des oliviers" sizes="(max-width:900px) 100vw, 45vw" /><figcaption>Paillote SEREPI sur une terrasse · photo SEREPI</figcaption></figure>
+  </div></section>
+</Base>

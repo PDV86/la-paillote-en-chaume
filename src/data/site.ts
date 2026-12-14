@@ -49,12 +49,15 @@ export const FOOTER_LINKS = [
   { label: 'Renouveler son chaume', path: '/renouvellement-chaume/' },
   { label: 'Paillote Bora', path: '/paillotes-en-chaume/bora/' },
   { label: 'Paillote Moorea', path: '/paillotes-en-chaume/moorea/' },
+  { label: 'Anciens modèles', path: '/paillotes-en-chaume/anciens-modeles/' },
+  { label: 'Chaume pour pergola', path: '/chaume-pour-pergola/' },
   { label: 'Professionnels', path: '/professionnels/' },
   { label: 'Réalisations', path: '/realisations/' },
   { label: 'Conseils et guides', path: '/conseils/' },
   { label: 'Notices de montage', path: '/notices-de-montage/' },
   { label: 'Livraison', path: '/livraison/' },
   { label: 'Questions fréquentes', path: '/faq/' },
+  { label: 'À propos de SEREPI', path: '/a-propos/' },
   { label: 'Contact', path: '/contact/' },
 ] as const;
 

@@ -1,0 +1,19 @@
+---
+// Kit de renouvellement Bora : 8 tuiles standard + 1 cône, ajoutés au panier comme lignes ordinaires.
+// Pas de référence ni de remise propre au kit : le prix est la somme des prix unitaires.
+import { byId, ttc, eur, MODELS } from '../data/catalogue';
+const bora = MODELS.find((m) => m.id === 'bora')!;
+const t = byId('tuile'); const c = byId('cone');
+const ht = bora.tiles! * t.unitHT! + bora.cones * c.unitHT!;
+---
+<div class="kit">
+  <div>
+    <b>Kit chaume Bora</b>
+    <span>{bora.tiles} tuiles standard + {bora.cones} cône de faîtage, pour renouveler une Bora Ø 2 m</span>
+  </div>
+  <div class="kit-buy">
+    <b data-ht-short={ht}>{eur(ttc(ht))} TTC</b>
+    <button type="button" class="btn gold sm" data-kit={JSON.stringify([['tuile', bora.tiles], ['cone', bora.cones]])}>Ajouter le kit</button>
+  </div>
+  <p class="small muted">Hors frais de port. Le prix est celui des pièces à l’unité, sans supplément.</p>
+</div>

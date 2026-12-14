@@ -11,12 +11,12 @@ import { u } from '../lib/url';
 const path = '/professionnels/';
 const faq = [FAQ_COMMANDE[2], FAQ_PAILLOTE[1], FAQ_COMMANDE[4], FAQ_COMMANDE[3]];
 ---
-<Base title="Paillotes en chaume pour campings, plages et hôtels | SEREPI" description="Paillotes et tuiles de chaume pour campings, bars de plage, parcs, résidences et golfs : prix HT, tuiles de rechange sous 8 jours, devis dès 4 paillotes." path={path} crumbs={[{ name: 'Professionnels', path }]} ld={[faqLd(faq), { '@type': 'Service', name: 'Paillotes en chaume pour les professionnels', serviceType: 'Fourniture de paillotes et de tuiles de chaume', provider: { '@id': `${SITE.url}/#organization` }, areaServed: { '@type': 'Country', name: 'France' }, audience: { '@type': 'BusinessAudience', name: 'Campings, bars de plage, parcs de loisirs, résidences hôtelières, golfs' } }]}>
+<Base title="Paillotes en chaume pour campings, plages et hôtels | SEREPI" description="Paillotes et tuiles de chaume pour campings, bars de plage, parcs, résidences et golfs : prix HT, tuiles de rechange sous 8 jours, devis pour équiper un site." path={path} crumbs={[{ name: 'Professionnels', path }]} ld={[faqLd(faq), { '@type': 'Service', name: 'Paillotes en chaume pour les professionnels', serviceType: 'Fourniture de paillotes et de tuiles de chaume', provider: { '@id': `${SITE.url}/#organization` }, areaServed: { '@type': 'Country', name: 'France' }, audience: { '@type': 'BusinessAudience', name: 'Campings, bars de plage, parcs de loisirs, résidences hôtelières, golfs' } }]}>
   <PageHead crumbs={[{ name: 'Professionnels', path }]} title="Paillotes en chaume pour les professionnels" lead="Campings, bars de plage, parcs de loisirs, résidences hôtelières, golfs : SEREPI fournit des paillotes complètes et les tuiles de chaume pour renouveler les toitures existantes. Les tuiles de remplacement se commandent en ligne, prix hors taxes affichés ; pour équiper un site, nous établissons un devis selon le volume.">
     <Facts label="Commander en tant que professionnel" rows={[
       ['Prix', 'Hors taxes sur tout le site : choisissez « Pro » en haut de page'],
       ['Tuiles de remplacement', 'En ligne, à l’unité, expédiées sous 8 jours'],
-      ['Équipement d’un site', 'Devis dédié à partir de 4 paillotes'],
+      ['Équipement d’un site', 'Devis dédié, conseillé dès plusieurs paillotes [À VALIDER : seuil de 4 paillotes]'],
       ['Facturation', 'Raison sociale et SIRET à la commande, facture avec TVA'],
       ['Paiement', 'Carte bancaire ou virement [À VALIDER : prestataire de paiement]'],
     ]} />

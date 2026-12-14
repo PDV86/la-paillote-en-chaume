@@ -40,7 +40,7 @@ export const PRODUCTS: Product[] = [
     tier: { min: 12, unitHT: 19 },
     image: 'produit-tuile-standard',
     alt: 'Tuile de chaume standard en roseau, 80 × 42 cm, vue de face',
-    intro: 'La tuile de chaume standard est un panneau souple de roseau d’Afrique du Sud, prêt à fixer sur la structure d’une paillote. Elle sert à couvrir un toit neuf comme à renouveler le chaume d’une paillote existante, quel que soit son modèle.',
+    intro: 'La tuile de chaume standard est un panneau souple de roseau d’Afrique du Sud, prêt à fixer sur la structure d’une paillote. Elle sert à couvrir un toit neuf comme à renouveler le chaume d’une paillote existante, SEREPI ou d’une autre marque compatible.',
     details: [
       'Tiges de roseau Thamnochortus liées entre elles par une capsule en polyuréthane renforcée d’une maille nylon : la tuile reste souple et épouse la forme du toit.',
       'Chaque tuile est munie en partie haute de crochets en nylon pour une pose rapide. Elle peut aussi être clouée ou agrafée.',

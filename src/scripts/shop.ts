@@ -52,16 +52,25 @@ function add(id: string, qty: number) {
 }
 function setQty(id: string, qty: number) { cart = cart.map((l) => (l.id === id ? { ...l, qty: Math.max(0, Math.min(999, Math.round(qty))) } : l)).filter((l) => l.qty > 0); save(); }
 // Palier de la tuile standard, calculé sur le total de tuiles standard du panier.
-// On n'affiche le bouton « Passer à 12 » que si 12 tuiles coûtent moins cher que la quantité actuelle ; sinon, simple information.
+// Message propre à chaque quantité : de 8 à 11 tuiles, on indique ce que coûtent les tuiles de plus (ou ce qu'elles font
+// économiser) pour atteindre le palier. Le client reste maître : le bouton ne s'ajoute qu'à sa demande.
+function tierAdvice(q: number, show: (ht: number) => string): string {
+  const p = P.tuile; if (!p?.tier || p.unitHT == null) return '';
+  const min = p.tier.min; const add = min - q;
+  if (q >= min) return `Tarif dégressif appliqué : <b>${show(p.tier.unitHT)}</b> la tuile à partir de ${min} tuiles.`;
+  const now = p.unitHT * q; const at = p.tier.unitHT * min; const s = add > 1 ? 's' : '';
+  if (q < min - 4) return `Tarif dégressif dès ${min} tuiles : ${show(p.tier.unitHT)} la tuile au lieu de ${show(p.unitHT)}.`;
+  if (at < now) return `<b>${min} tuiles coûtent ${show(now - at)} de moins que ${q}.</b> ${min} tuiles : ${show(at)}, contre ${show(now)} pour ${q} tuiles, avec ${add} tuile${s} de rechange en plus.`;
+  if (at === now) return `<b>${min} tuiles coûtent le même prix que ${q}.</b> Vous auriez ${add} tuile${s} de rechange en plus, sans supplément.`;
+  return `<b>${add} tuile${s} de rechange pour ${show(at - now)} de plus.</b> À ${min} tuiles, toute la commande passe à ${show(p.tier.unitHT)} la tuile : ${show(at)} au lieu de ${show(now)} pour ${q}.`;
+}
 function nudge(): string {
   const t = cart.find((l) => l.id === 'tuile'); const p = P.tuile;
   if (!t || !p?.tier || p.unitHT == null) return '';
   const show = (ht: number) => (mode === 'pro' ? fmt(ht) + ' HT' : fmt(ttc(ht)) + ' TTC');
-  const min = p.tier.min;
-  if (t.qty >= min) return `<p class="nudge">Tarif dégressif appliqué : <b>${show(p.tier.unitHT)}</b> la tuile à partir de ${min} tuiles.</p>`;
-  const now = p.unitHT * t.qty; const at = p.tier.unitHT * min;
-  if (at < now) return `<div class="nudge"><p><b>Tarif dégressif dès ${min} tuiles.</b> ${min} tuiles coûtent ${show(at)}, contre ${show(now)} pour vos ${t.qty} tuiles : ${show(now - at)} de moins, avec ${min - t.qty} tuile${min - t.qty > 1 ? 's' : ''} de plus.</p><button type="button" class="btn line sm" data-cart-fill>Passer à ${min} tuiles</button></div>`;
-  return `<p class="nudge">Tarif dégressif dès ${min} tuiles dans la commande : ${show(p.tier.unitHT)} la tuile au lieu de ${show(p.unitHT)}.</p>`;
+  const min = p.tier.min; const msg = tierAdvice(t.qty, show);
+  if (t.qty >= min || t.qty < min - 4) return `<p class="nudge">${msg}</p>`;
+  return `<div class="nudge"><p>${msg}</p><button type="button" class="btn line sm" data-cart-fill>Passer à ${min} tuiles</button></div>`;
 }
 function linesHTML(): string {
   if (!cart.length) return `<p class="empty">Votre panier est vide. <a href="${DATA.base}tuiles-de-chaume/">Voir les tuiles de chaume</a></p>`;
@@ -73,7 +82,7 @@ function totalsHTML(): string {
   const main = mode === 'pro'
     ? `<div class="sumline"><span>Total HT</span><b>${fmt(t.ht)}</b></div><div class="sumline small muted"><span>TVA 20 %</span><span>${fmt(t.tva)}</span></div><div class="sumline big"><span>Total TTC</span><span>${fmt(t.ttc)}</span></div>`
     : `<div class="sumline big"><span>Total TTC</span><span>${fmt(t.ttc)}</span></div><div class="sumline small muted"><span>dont TVA 20 %</span><span>${fmt(t.tva)}</span></div>`;
-  return main + `<div class="sumline small"><span>Livraison</span><span>${todo('[À VALIDER : grille de frais de port]')}</span></div><p class="small muted">Expédition sous 8 jours sur palette filmée.</p>`;
+  return main + `<div class="sumline small"><span>Livraison</span><span>${todo('[À VALIDER : grille de frais de port]')}</span></div><p class="small muted">Expédition sous 8 jours sur palette filmée. Hors de France : livraison sur devis.</p>`;
 }
 function renderCart() {
   const t = totals();
@@ -87,6 +96,8 @@ document.addEventListener('click', (e) => {
   const rm = t.closest<HTMLElement>('[data-cart-rm]'); if (rm) return setQty(rm.dataset.cartRm!, 0);
   const cq = t.closest<HTMLElement>('[data-cq]'); if (cq) { const id = cq.closest<HTMLElement>('[data-line]')!.dataset.line!; const l = cart.find((x) => x.id === id); if (l) setQty(id, l.qty + Number(cq.dataset.cq)); return; }
   if (t.closest('[data-cart-fill]')) { const l = cart.find((x) => x.id === 'tuile'); if (l && P.tuile.tier) setQty('tuile', P.tuile.tier.min); return; }
+  const kit = t.closest<HTMLElement>('[data-kit]');
+  if (kit) { (JSON.parse(kit.dataset.kit || '[]') as [string, number][]).forEach(([id, q]) => add(id, q)); openCart(); return; }
   const addBtn = t.closest<HTMLElement>('[data-add]');
   if (addBtn) {
     const box = addBtn.closest('[data-buy]') || addBtn.parentElement!;
@@ -142,7 +153,7 @@ function renderCalc() {
     if (s.mode === 'model') {
       const m = models.find((x) => x.id === s.model);
       if (m && m.tiles) { tiles = m.tiles; note = `${m.name} : ${m.tiles} tuiles et ${m.cones} cône de faîtage.`; }
-      else note = m ? `${m.name} : ${todo('[À COMPLÉTER : nombre de tuiles]')} <a href="${DATA.base}devis/">Envoyez-nous une demande</a>, nous vous indiquons la quantité.` : `Autre modèle : choisissez « La surface du toit » ci-dessus, ou <a href="${DATA.base}devis/">envoyez-nous une photo de la paillote</a> pour un compte exact.`;
+      else note = m ? `${m.name} : ${todo('[À COMPLÉTER : nombre de tuiles]')} <a href="${DATA.base}devis/?projet=identifier">Envoyez-nous une photo</a>, nous vous indiquons la quantité.` + ` <a href="${DATA.base}paillotes-en-chaume/anciens-modeles/">Voir les anciens modèles</a>` : `Autre modèle : <a href="${DATA.base}devis/?projet=identifier">envoyez-nous une photo de votre paillote</a>, nous vous indiquons les pièces et la quantité exactes. Pour un toit rond, vous pouvez aussi partir de la surface du toit.`;
     } else {
       const v = Number(($<HTMLInputElement>('[data-calc-surface]', root)!).value.replace(',', '.'));
       if (v > 0) { tiles = Math.ceil(v * 4); note = `Estimation : ${v.toLocaleString('fr-FR')} m² × 4 tuiles par m² = ${tiles} tuiles ${todo('[À VALIDER : règle]')}. <a href="${DATA.base}devis/">Faire vérifier ma toiture</a>`; } else note = 'Indiquez une surface supérieure à 0 m².';
@@ -155,12 +166,7 @@ function renderCalc() {
     const show = (n: number) => (mode === 'pro' ? fmt(n) + ' HT' : fmt(ttc(n)) + ' TTC');
     out.innerHTML = `<p class="small">${note}</p>` +
       (tiles ? `<div class="line"><span>${tiles} tuile${tiles > 1 ? 's' : ''} standard × ${show(tu)}</span><b>${show(tu * tiles)}</b></div>` : '') +
-      (tiles && tile.tier && tiles < tile.tier.min
-        ? (tile.tier.unitHT * tile.tier.min < tu * tiles
-          ? `<p class="nudge">${tile.tier.min} tuiles coûtent ${show(tile.tier.unitHT * tile.tier.min)} : ${show(tu * tiles - tile.tier.unitHT * tile.tier.min)} de moins que ${tiles} tuiles.</p>`
-          : `<p class="nudge">Dès ${tile.tier.min} tuiles dans la commande : ${show(tile.tier.unitHT)} la tuile.</p>`)
-        : '') +
-      (tiles && tile.tier && tiles >= tile.tier.min ? `<p class="nudge">Prix dégressif appliqué dès ${tile.tier.min} tuiles.</p>` : '') +
+      (tiles && tile.tier ? `<p class="nudge">${tierAdvice(tiles, show)}</p>` : '') +
       (cones ? `<div class="line"><span>${cones} cône de faîtage Ø 85 cm</span><b>${show((cone.unitHT ?? 0) * cones)}</b></div>` : '') +
       `<div class="line total"><span>Total ${mode === 'pro' ? 'HT' : 'TTC'}</span><b>${show(ht)}</b></div><p class="small muted">${mode === 'pro' ? 'soit ' + fmt(ttc(ht)) + ' TTC' : 'soit ' + fmt(ht) + ' HT'}, livraison en sus ${todo('[À VALIDER : grille]')}</p>`;
     root.dataset.tiles = String(tiles || 0); root.dataset.cones = String(cones); root.dataset.ready = '1';
@@ -186,6 +192,12 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => { if (lb && !lb.hidden) { if (e.key === 'ArrowLeft') showLb(lbI - 1); if (e.key === 'ArrowRight') showLb(lbI + 1); } });
 
 /* ---------- Formulaires (devis, contact) ---------- */
+// Préremplissage depuis l'adresse : /devis/?projet=identifier, /devis/?profil=pro
+{
+  const q = new URLSearchParams(location.search);
+  const pj = q.get('projet'); if (pj) $$<HTMLInputElement>(`input[name="projet"][value="${CSS.escape(pj)}"]`).forEach((i) => (i.checked = true));
+  const pf = q.get('profil'); if (pf) $$<HTMLInputElement>(`input[name="profil"][value="${pf === 'pro' ? 'professionnel' : 'particulier'}"]`).forEach((i) => (i.checked = true));
+}
 $$<HTMLFormElement>('form[data-form]').forEach((f) => {
   f.addEventListener('submit', async (e) => {
     e.preventDefault();

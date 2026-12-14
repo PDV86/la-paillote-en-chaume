@@ -9,9 +9,11 @@ const { full = true } = Astro.props;
   <form class="form" data-form action={u('/api/devis.php')} method="post" enctype="multipart/form-data" novalidate>
     <fieldset class="field"><legend>Votre projet *</legend>
       <div class="choices">
-        <label><input type="radio" name="projet" value="renouvellement" required checked /> Renouveler mon chaume</label>
+        <label><input type="radio" name="projet" value="identifier" required /> Faire identifier ma paillote (photo)</label>
+        <label><input type="radio" name="projet" value="renouvellement" checked /> Renouveler mon chaume</label>
+        <label><input type="radio" name="projet" value="pergola" /> Couvrir une pergola ou une structure</label>
         <label><input type="radio" name="projet" value="bora" /> Une paillote Bora complète</label>
-        <label><input type="radio" name="projet" value="volume" /> Paillotes en volume (4 et plus)</label>
+        <label><input type="radio" name="projet" value="volume" /> Équiper un site (camping, plage, parc)</label>
         <label><input type="radio" name="projet" value="question" /> Une question</label>
       </div>
     </fieldset>
@@ -35,9 +37,12 @@ const { full = true } = Astro.props;
       <div class="field"><label for="q-mail">E-mail *</label><input id="q-mail" name="email" type="email" autocomplete="email" required /></div>
       <div class="field"><label for="q-tel">Téléphone</label><input id="q-tel" name="telephone" type="tel" autocomplete="tel" /></div>
     </div>
-    <div class="field" style="max-width:240px"><label for="q-cp">Code postal de livraison *</label><input id="q-cp" name="cp" required pattern="[0-9]{5}" inputmode="numeric" autocomplete="postal-code" /></div>
-    <div class="field"><label for="q-msg">Votre message</label><textarea id="q-msg" name="message" placeholder="Dimensions, état du chaume, délai souhaité…"></textarea></div>
-    {full && <div class="field"><label for="q-photos">Photos de votre paillote (facultatif)</label><input id="q-photos" name="photos[]" type="file" accept="image/*" multiple /><span class="small muted">Elles nous aident à identifier le modèle et l’état du chaume.</span></div>}
+    <div class="row2">
+      <div class="field"><label for="q-pays">Pays de livraison *</label><select id="q-pays" name="pays" autocomplete="country-name"><option>France</option><option>Belgique</option><option>Suisse</option><option>Luxembourg</option><option>Espagne</option><option>Italie</option><option>Autre pays</option></select></div>
+      <div class="field"><label for="q-cp">Code postal de livraison *</label><input id="q-cp" name="cp" required pattern="[0-9A-Za-z \-]{3,10}" autocomplete="postal-code" /></div>
+    </div>
+    <div class="field"><label for="q-msg">Votre message</label><textarea id="q-msg" name="message" placeholder="Dimensions, forme du toit, état du chaume, délai souhaité…"></textarea></div>
+    {full && <div class="field"><label for="q-photos">Photos de votre paillote (facultatif)</label><input id="q-photos" name="photos[]" type="file" accept="image/*" multiple /><span class="small muted">Une vue d’ensemble et une vue de dessous du toit suffisent : nous identifions le modèle, les pièces et la quantité.</span></div>}
     <label class="check"><input type="checkbox" name="rgpd" value="1" required /> <span>J’accepte que SEREPI utilise ces informations pour répondre à ma demande. <a href={u('/confidentialite/')}>Confidentialité</a></span></label>
     <input type="text" name="site_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
     <p class="err" data-err role="alert"></p>

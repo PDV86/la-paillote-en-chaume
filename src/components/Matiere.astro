@@ -1,0 +1,24 @@
+---
+// La matière : faits vérifiables uniquement (pas d'allégation générique « écologique » ou « 100 % naturel »,
+// cf. directive (UE) 2024/825). La tuile associe des tiges de roseau à une capsule polyuréthane et une maille nylon.
+import Img from './Img.astro';
+import { u } from '../lib/url';
+const items = [
+  ['Un roseau authentique', 'Des tiges de roseau Thamnochortus d’Afrique du Sud, à tige rigide et pleine, assemblées en tuiles souples.'],
+  ['Une ombre végétale', 'Un toit en tiges de roseau de 5 cm d’épaisseur, pour profiter de son extérieur à l’abri du soleil.'],
+  ['Une couverture réparable', 'La structure reste en place : on remplace les tuiles usées, toutes ou une seule, sans racheter de paillote.'],
+  ['Des années d’usage', 'Une durée de vie indicative de 8 à 12 ans, selon le climat et l’exposition.'],
+];
+---
+<section class="sec lin" aria-labelledby="matiere-t">
+  <div class="wrap two">
+    <div>
+      <h2 class="t" id="matiere-t">Du vrai chaume, une couverture qui se répare</h2>
+      <p class="lead" style="margin-bottom:22px">Pas de chaume synthétique : chaque tuile SEREPI est faite de tiges de roseau, et chaque pièce se remplace séparément.</p>
+      <dl class="mat">{items.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+      <p class="small muted" style="margin-top:18px">Composition : tiges de roseau Thamnochortus, liées par une capsule en polyuréthane renforcée d’une maille nylon ; crochets de fixation en nylon.</p>
+      <p style="margin-top:16px"><a class="arrow" href={u('/conseils/chaume-naturel-ou-synthetique/')}>Chaume naturel ou synthétique ?</a></p>
+    </div>
+    <figure class="figure"><Img name="tuiles-de-chaume-gros-plan" alt="Tiges de roseau d’une tuile de chaume, vues de près" sizes="(max-width:900px) 100vw, 45vw" /><figcaption>Les tiges de roseau d’une tuile SEREPI · photo SEREPI</figcaption></figure>
+  </div>
+</section>

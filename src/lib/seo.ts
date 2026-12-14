@@ -27,7 +27,7 @@ export function orgGraph() {
       logo: { '@type': 'ImageObject', url: abs('/images/logo-serepi.png'), width: 720, height: 720 },
       image: abs(SITE.ogImage),
       telephone: SITE.telIntl,
-      description: 'SEREPI fournit des paillotes en chaume à monter soi-même et vend en ligne des tuiles de chaume naturel (roseau d’Afrique du Sud) pour couvrir ou renouveler tout modèle de paillote. Livraison France entière.',
+      description: 'SEREPI fournit des paillotes en chaume à monter soi-même et vend en ligne des tuiles de chaume naturel (roseau d’Afrique du Sud) pour couvrir ou renouveler la couverture d’une paillote, SEREPI ou d’une autre marque compatible. Livraison France entière.',
       areaServed: { '@type': 'Country', name: 'France' },
       knowsAbout: ['tuiles de chaume', 'chaume naturel', 'paillote en chaume', 'parasol en chaume', 'roseau Thamnochortus', 'renouvellement de toiture en chaume'],
       contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: SITE.telIntl, availableLanguage: ['French'], areaServed: 'FR' }],

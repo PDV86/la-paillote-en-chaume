@@ -1,0 +1,79 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Img from '../../components/Img.astro';
+import { itemListLd } from '../../lib/seo';
+import { u, pdf } from '../../lib/url';
+// Page unique des modèles SEREPI qui ne sont plus fabriqués : leurs propriétaires sont la clientèle du renouvellement.
+// Reçoit la redirection de santacruz.htm. Caractéristiques reprises de l'ancien site (2009).
+const path = '/paillotes-en-chaume/anciens-modeles/';
+const crumbs = [{ name: 'Paillotes en chaume', path: '/paillotes-en-chaume/' }, { name: 'Anciens modèles', path }];
+type M = { id: string; name: string; kind: string; dims: string; rows: string; specs: string[]; parts: string; img?: string; notice?: string };
+const models: M[] = [
+  { id: 'acapulco', name: 'Paillote Acapulco', kind: 'Paillote', dims: 'Ø 3,80 m', rows: '6 rangées de tuiles', img: 'realisation-acapulco', notice: 'montage3.80m.pdf',
+    specs: ['Structure en aluminium anodisé en 4 parties', 'Repose sur 4 mâts en pin Ø 120 mm traité autoclave classe 4'],
+    parts: 'Tuiles standard, tuiles d’angle sur les arêtes et 1 cône de faîtage [À COMPLÉTER : quantités]' },
+  { id: 'bora-2009', name: 'Bora, première génération', kind: 'Paillote', dims: 'Ø 2,00 m', rows: '2 rangées de tuiles [À VALIDER : génération]', notice: 'montage2m.pdf',
+    specs: ['Structure acier d’un seul montant, peinture polyzinc couleur chaume', 'Mât central en pin Ø 100 mm traité autoclave classe 4'],
+    parts: 'Tuiles standard et 1 cône de faîtage [À VALIDER : quantité pour cette génération]' },
+  { id: 'moorea-2009', name: 'Moorea, première génération', kind: 'Paillote', dims: 'Ø 2,80 m', rows: '4 rangées de tuiles [À VALIDER : génération]', notice: 'montage2.80m.pdf',
+    specs: ['Structure en aluminium anodisé en 3 parties', 'Mât central en pin Ø 120 mm traité autoclave classe 4'],
+    parts: 'Tuiles standard et 1 cône de faîtage [À COMPLÉTER : quantités]' },
+  { id: 'miami', name: 'Paillote et table pique-nique Miami', kind: 'Paillote', dims: 'Ø 2,00 m, table de 1,70 m', rows: 'Toit de paillote Ø 2 m',
+    specs: ['Table ronde en pin traité autoclave classe 4 avec assises incorporées', 'Pieds métal reliés au mât de la paillote'],
+    parts: 'Tuiles standard et 1 cône de faîtage [À VALIDER : quantités]' },
+  { id: 'santa-cruz', name: 'Bar paillote Santa Cruz', kind: 'Bar en chaume', dims: 'Ø 3,20 m ou Ø 3,80 m', rows: '6 rangées de tuiles',
+    specs: ['6 poteaux en bois dur exotique Ø 125 mm, tablettes et panneaux bois', 'Charpente en acier galvanisé'],
+    parts: 'Tuiles standard, tuiles d’angle et 1 cône de faîtage [À COMPLÉTER : quantités]' },
+  { id: 'bahia', name: 'Pergola Bahia', kind: 'Pergola ronde', dims: 'Ø 2,80 m', rows: '4 rangées de tuiles',
+    specs: ['6 poteaux en bois dur exotique Ø 100 mm, balustrade', 'Charpente de toit en acier galvanisé'],
+    parts: 'Tuiles standard et 1 cône de faîtage [À COMPLÉTER : quantités]' },
+  { id: 'laurencia', name: 'Pergola Laurencia', kind: 'Pergola hexagonale', dims: 'Ø 2,80 m intérieur, 3,20 m extérieur', rows: '5 rangées de tuiles',
+    specs: ['6 poteaux en bois dur exotique Ø 125 mm, balustrade', 'Charpente de toit en acier galvanisé'],
+    parts: 'Tuiles standard, tuiles d’angle sur les 6 arêtes et 1 cône [À COMPLÉTER : quantités]' },
+  { id: 'ipanema', name: 'Pergola Ipanema', kind: 'Pergola ronde', dims: 'Ø 3,30 m intérieur, 3,80 m extérieur', rows: '6 rangées de tuiles',
+    specs: ['6 poteaux en bois dur exotique Ø 125 mm, balustrade', 'Charpente de toit en acier galvanisé'],
+    parts: 'Tuiles standard et 1 cône de faîtage [À COMPLÉTER : quantités]' },
+  { id: 'nocibe', name: 'Pergola Nocibe pour spa', kind: 'Pergola', dims: 'Ø 3,80 m extérieur, spa jusqu’à 2,20 × 2,20 m', rows: '6 rangées de tuiles',
+    specs: ['4 poteaux en bois dur exotique Ø 120 mm, balustrade', 'Charpente en acier galvanisé'],
+    parts: 'Tuiles standard, tuiles d’angle et 1 cône [À COMPLÉTER : quantités]' },
+  { id: 'noumea', name: 'Kiosque Noumea', kind: 'Kiosque ovale', dims: '3,20 × 5,00 m', rows: '6 rangées de tuiles',
+    specs: ['8 poteaux en bois dur exotique Ø 120 mm', 'Charpente en acier galvanisé'],
+    parts: 'Tuiles standard et pièces de faîtage [À COMPLÉTER : quantités]' },
+  { id: 'tonga', name: 'Kiosque Tonga', kind: 'Kiosque ovale', dims: '4,20 × 6,00 m', rows: '7 rangées de tuiles',
+    specs: ['8 poteaux en bois dur exotique Ø 120 mm', 'Charpente en acier galvanisé'],
+    parts: 'Tuiles standard et pièces de faîtage [À COMPLÉTER : quantités]' },
+];
+const todo = (s: string) => s.replace(/\[(À (?:VALIDER|COMPLÉTER)[^\]]*)\]/g, '<span class="todo">[$1]</span>');
+---
+<Base title="Anciens modèles SEREPI : Acapulco, Santa Cruz, pergolas | SEREPI" description="Acapulco, bar Santa Cruz, pergolas Bahia et Laurencia, kiosques : retrouvez votre ancien modèle SEREPI, sa notice et le chaume pour le renouveler." path={path} pageType="CollectionPage" crumbs={crumbs} ld={[itemListLd(path, models.map((m) => ({ name: m.name, path: `${path}#${m.id}` })))]}>
+  <PageHead crumbs={crumbs} title="Anciens modèles de paillotes et pergolas SEREPI" lead="Ces modèles ne sont plus fabriqués, mais leur couverture se renouvelle : la structure reste en place, seules les tuiles de chaume se changent. Retrouvez votre modèle, ses dimensions, sa notice et les pièces à commander.">
+    <div class="ctas" style="margin-top:22px"><a class="btn gold" href={u('/devis/?projet=identifier')}>Je ne reconnais pas mon modèle</a><a class="arrow" href={u('/renouvellement-chaume/')}>Renouveler le chaume</a></div>
+  </PageHead>
+  <nav class="wrap" aria-label="Modèles" style="margin-bottom:24px"><p class="small">{models.map((m, i) => <>{i > 0 && ' · '}<a href={`#${m.id}`}>{m.name}</a></>)}</p></nav>
+  <section class="sec tight" style="padding-top:0"><div class="wrap models">
+    {models.map((m) => (
+      <article class="model" id={m.id}>
+        {m.img ? <figure><Img name={m.img} alt={m.name} sizes="(max-width:760px) 100vw, 320px" style="border-radius:6px" /></figure> : <div class="ph">Photo à venir <span class="todo">[À COMPLÉTER : photo]</span></div>}
+        <div>
+          <p class="meta">{m.kind} · {m.dims}</p>
+          <h2 class="t" style="font-size:26px">{m.name}</h2>
+          <table class="specs"><tbody>
+            <tr><th scope="row">Couverture</th><td set:html={todo(m.rows)} /></tr>
+            {m.specs.map((s, i) => <tr><th scope="row">{i === 0 ? 'Structure' : 'Détail'}</th><td>{s}</td></tr>)}
+            <tr><th scope="row">Pièces pour le chaume</th><td set:html={todo(m.parts)} /></tr>
+          </tbody></table>
+          <div class="ctas" style="margin-top:16px">
+            <a class="btn solid sm" href={u('/tuiles-de-chaume/')}>Commander le chaume</a>
+            {m.notice && <a class="btn line sm" href={pdf(m.notice)}>Notice (PDF)</a>}
+            <a class="arrow" href={u(`/devis/?projet=identifier`)}>Confirmer les quantités</a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div></section>
+  <section class="sec creme"><div class="wrap narrow prose">
+    <h2 class="t">Les modèles actuels</h2>
+    <p>La <a href={u('/paillotes-en-chaume/bora/')}>paillote Bora</a> (Ø 2 m) est le modèle fabriqué aujourd’hui ; la <a href={u('/paillotes-en-chaume/moorea/')}>Moorea</a> (Ø 2,80 m) reviendra plus tard. Pour couvrir votre propre structure, voyez le <a href={u('/chaume-pour-pergola/')}>chaume pour pergola</a>.</p>
+  </div></section>
+</Base>

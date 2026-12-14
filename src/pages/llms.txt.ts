@@ -11,7 +11,7 @@ export const GET = () => {
   const lines = [
     `# ${SITE.brand}`,
     '',
-    `> SEREPI vend en ligne des tuiles de chaume naturel (roseau Thamnochortus d’Afrique du Sud) pour couvrir ou renouveler le toit de toute paillote, SEREPI ou d’une autre marque, et fournit sur demande la paillote en chaume Bora (Ø 2 m) à monter soi-même. Vente à distance uniquement, aux particuliers (prix TTC) et aux professionnels (prix HT), livraison France entière, Corse comprise. Commandes expédiées sous 8 jours sur palette filmée.`,
+    `> SEREPI vend en ligne des tuiles de chaume naturel (roseau Thamnochortus d’Afrique du Sud) pour couvrir ou renouveler le toit d’une paillote SEREPI ou de nombreuses structures d’autres marques, et fournit sur demande la paillote en chaume Bora (Ø 2 m) à monter soi-même. Vente à distance uniquement, aux particuliers (prix TTC) et aux professionnels (prix HT), livraison France entière, Corse comprise. Commandes expédiées sous 8 jours sur palette filmée.`,
     '',
     '## Faits clés',
     `- Entreprise : SEREPI, marque « La paillote en chaume », ${SITE.since}.`,

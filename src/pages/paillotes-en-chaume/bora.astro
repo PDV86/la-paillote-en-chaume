@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import Img from '../../components/Img.astro';
 import Faq from '../../components/Faq.astro';
+import KitBora from '../../components/KitBora.astro';
 import { FAQ_PAILLOTE, FAQ_CHAUME } from '../../data/faq';
 import { faqLd, abs, imgAbs } from '../../lib/seo';
 import { u, pdf } from '../../lib/url';
@@ -26,8 +27,8 @@ const product = {
   additionalProperty: specs.map(([n, v]) => ({ '@type': 'PropertyValue', name: n, value: v })),
 };
 ---
-<Base title="Paillote en chaume Bora Ø 2 m à monter soi-même | SEREPI" description="Paillote en chaume Bora : Ø 2 m, 3 rangées de tuiles de roseau, structure acier et mât en pin traité. À monter soi-même, prix et délai sur devis." path={path} pageType="ItemPage" crumbs={crumbs} image="/images/paillote-bora-piscine-1000.webp" ld={[product, faqLd(faq)]}>
-  <PageHead crumbs={crumbs} title="Paillote en chaume Bora" lead="La Bora est le parasol en chaume le plus compact de la gamme SEREPI : 2 mètres de diamètre, pour une terrasse, un bord de piscine ou un emplacement de camping. Elle se monte et se démonte sans professionnel." />
+<Base title="Parasol paillote en chaume naturel Ø 2 m - Bora | SEREPI" description="Parasol paillote Bora en chaume de roseau : Ø 2 m, 3 rangées de tuiles, structure acier et mât en pin traité. À monter soi-même, couverture remplaçable." path={path} pageType="ItemPage" crumbs={crumbs} image="/images/paillote-bora-piscine-1000.webp" ld={[product, faqLd(faq)]}>
+  <PageHead crumbs={crumbs} title="Paillote Bora, parasol en chaume naturel Ø 2 m" lead="La Bora est le parasol en chaume le plus compact de la gamme SEREPI : 2 mètres de diamètre, pour une terrasse, un bord de piscine ou un emplacement de camping. Elle se monte et se démonte sans professionnel." />
   <section class="sec tight"><div class="wrap two top">
     <figure class="figure"><Img name="paillote-bora-piscine" alt="Paillote en chaume Bora neuve sur mât en bois, au bord d’une piscine" eager sizes="(max-width:900px) 100vw, 45vw" /><figcaption>Bora au bord d’une piscine · photo SEREPI</figcaption></figure>
     <div>
@@ -41,7 +42,8 @@ const product = {
     <div>
             <h2 class="t">Renouveler le chaume d’une Bora</h2>
       <p>Une Bora se recouvre avec 8 tuiles de chaume standard et 1 cône de faîtage. La structure reste en place : il suffit de retirer les anciennes tuiles et de poser les neuves, rangée par rangée.</p>
-      <div class="ctas" style="margin-top:22px"><a class="btn gold" href={u('/renouvellement-chaume/')}>Commander le chaume d’une Bora</a></div>
+      <KitBora />
+      <p class="small" style="margin-top:14px">Une Bora plus ancienne ? <a href={u('/paillotes-en-chaume/anciens-modeles/#bora-2009')}>Voir la première génération</a>.</p>
     </div>
     <div class="ba">
       <figure><Img name="renouvellement-avant" alt="Structure de paillote nue avant la pose du chaume" sizes="(max-width:900px) 50vw, 25vw" /><span class="tag">Avant</span></figure>

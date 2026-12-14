@@ -5,6 +5,7 @@ import Img from '../components/Img.astro';
 import Facts from '../components/Facts.astro';
 import Calculator from '../components/Calculator.astro';
 import Faq from '../components/Faq.astro';
+import KitBora from '../components/KitBora.astro';
 import { FAQ_CHAUME } from '../data/faq';
 import { faqLd, howToLd } from '../lib/seo';
 import { u } from '../lib/url';
@@ -18,9 +19,9 @@ const steps = [
   { name: 'Poser les tuiles neuves', text: 'Posez les rangées du bas vers le haut, par crochets en nylon, clous ou agrafes, puis coiffez le sommet du cône de faîtage.' },
 ];
 ---
-<Base title="Renouveler le chaume d’une paillote : tuiles de rechange | SEREPI" description="Changez seulement la couverture de votre paillote : tuiles de chaume, cône et tuiles d’angle pour tous les modèles et toutes les marques, expédiés sous 8 jours." path={path} crumbs={[{ name: 'Renouveler son chaume', path }]} ld={[howToLd({ path, name: 'Renouveler le chaume d’une paillote', description: 'Les étapes pour remplacer la couverture en chaume d’une paillote sans changer sa structure.', steps, supply: ['Tuiles de chaume standard', 'Cône de faîtage', 'Crochets nylon, clous ou agrafes'] }), faqLd(faq)]}>
-  <PageHead crumbs={[{ name: 'Renouveler son chaume', path }]} title="Renouveler le chaume de votre paillote" lead="La structure d’une paillote dure ; sa couverture en chaume, elle, se change au bout de 8 à 12 ans selon le climat. SEREPI fournit les tuiles pour tous les modèles, SEREPI ou d’une autre marque : vous gardez votre structure et ne remplacez que le chaume.">
-    <Facts rows={[['Modèles', 'Tous les modèles de paillote, toutes marques'], ['Bora', '8 tuiles standard et 1 cône de faîtage'], ['Prix', 'Tuile 23 € HT, 19 € HT dès 12 tuiles ; cône de faîtage 65 € HT'], ['Expédition', 'Sous 8 jours, sur palette filmée']]} />
+<Base title="Renouveler le chaume d’une paillote : tuiles de rechange | SEREPI" description="Changez seulement la couverture de votre paillote : tuiles de chaume, cône et tuiles d’angle, SEREPI ou autres marques compatibles, expédiés sous 8 jours." path={path} crumbs={[{ name: 'Renouveler son chaume', path }]} ld={[howToLd({ path, name: 'Renouveler le chaume d’une paillote', description: 'Les étapes pour remplacer la couverture en chaume d’une paillote sans changer sa structure.', steps, supply: ['Tuiles de chaume standard', 'Cône de faîtage', 'Crochets nylon, clous ou agrafes'] }), faqLd(faq)]}>
+  <PageHead crumbs={[{ name: 'Renouveler son chaume', path }]} title="Renouveler le chaume de votre paillote" lead="La structure d’une paillote dure ; sa couverture en chaume, elle, se change au bout de 8 à 12 ans selon le climat. SEREPI fournit les tuiles pour ses paillotes et pour de nombreuses structures d’autres marques : vous gardez votre structure et ne remplacez que le chaume.">
+    <Facts rows={[['Modèles', 'Paillotes SEREPI et nombreuses autres marques (un doute : envoyez une photo)'], ['Bora', '8 tuiles standard et 1 cône de faîtage'], ['Prix', 'Tuile 23 € HT, 19 € HT dès 12 tuiles ; cône de faîtage 65 € HT'], ['Expédition', 'Sous 8 jours, sur palette filmée']]} />
   </PageHead>
   <section class="sec tight"><div class="wrap two">
     <div class="ba">
@@ -35,7 +36,8 @@ const steps = [
         <li><b>Toit à deux pans</b><span>Faîtage horizontal : tuiles standard et <a href={u('/tuiles-de-chaume/faitiere-en-v/')}>faîtières en V</a></span></li>
       </ul>
       <p class="small" style="margin-top:10px"><span class="todo">[À VALIDER : règles de pose par type de toit]</span></p>
-      <p style="margin-top:16px">Vous ne connaissez pas le modèle ? Envoyez-nous une photo de votre paillote avec une <a href={u('/devis/')}>demande de devis</a> : nous identifions les pièces et la quantité.</p>
+      <KitBora />
+      <div class="notice" style="margin-top:18px"><b>Vous ne connaissez pas le modèle ?</b> Envoyez-nous une photo de votre paillote : nous identifions le modèle, les pièces et la quantité, puis vous commandez en ligne. <a href={u('/devis/?projet=identifier')}>Faire identifier ma paillote</a> · <a href={u('/paillotes-en-chaume/anciens-modeles/')}>Anciens modèles</a></div>
     </div>
   </div></section>
   <section class="sec creme" id="calcul"><div class="wrap"><Calculator heading="h2" title="Calculez le chaume de votre paillote" /></div></section>

@@ -8,16 +8,16 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo json_
 if (!empty($_POST['site_web'])) { echo json_encode(['ok' => true]); exit; } // robot
 
 $f = fn(string $k, int $max = 2000) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
-$nom = $f('nom', 120); $email = $f('email', 160); $cp = $f('cp', 5);
-if ($nom === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/^\d{5}$/', $cp) || empty($_POST['rgpd'])) {
+$nom = $f('nom', 120); $email = $f('email', 160); $cp = $f('cp', 10); $pays = $f('pays', 40) ?: 'France';
+if ($nom === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match($pays === 'France' ? '/^\d{5}$/' : '/^[0-9A-Za-z \-]{3,10}$/', $cp) || empty($_POST['rgpd'])) {
   http_response_code(422); echo json_encode(['error' => 'champs obligatoires']); exit;
 }
-$projets = ['renouvellement' => 'Renouveler le chaume', 'bora' => 'Paillote Bora complète', 'volume' => 'Paillotes en volume', 'question' => 'Question'];
+$projets = ['identifier' => 'Identifier ma paillote (photo)', 'renouvellement' => 'Renouveler le chaume', 'pergola' => 'Couvrir une pergola ou une structure', 'bora' => 'Paillote Bora complète', 'volume' => 'Équiper un site', 'question' => 'Question'];
 $body = "Nouvelle demande depuis le site\n\n"
   . 'Projet : ' . ($projets[$f('projet', 20)] ?? '?') . "\n"
   . 'Profil : ' . $f('profil', 20) . "\n"
   . 'Modèle : ' . $f('modele', 20) . ' · Quantité : ' . $f('quantite', 6) . "\n"
-  . "Nom : $nom\nÉtablissement : " . $f('societe', 160) . "\nE-mail : $email\nTéléphone : " . $f('telephone', 30) . "\nCode postal : $cp\n\n"
+  . "Nom : $nom\nÉtablissement : " . $f('societe', 160) . "\nE-mail : $email\nTéléphone : " . $f('telephone', 30) . "\nCode postal : $cp\nPays : $pays\n\n"
   . "Message :\n" . $f('message', 5000) . "\n";
 
 $boundary = 'b' . bin2hex(random_bytes(12));
