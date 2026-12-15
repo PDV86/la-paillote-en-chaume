@@ -10,3 +10,8 @@
 /montage.htm          /notices-de-montage/                          301
 /contact.htm          /contact/                                     301
 /tuile.htm            /tuiles-de-chaume/                            301
+# Anciennes notices PDF (2009) → nouvelles notices.
+/pics/montage2m.pdf     /notices/notice-montage-bora.pdf      301
+/pics/montage2.80m.pdf  /notices/notice-montage-moorea.pdf    301
+/pics/montage3.80m.pdf  /notices/notice-montage-acapulco.pdf  301
+/pics/chaume.pdf        /notices/notice-pose-chaume.pdf       301

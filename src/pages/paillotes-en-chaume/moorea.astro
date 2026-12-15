@@ -21,7 +21,7 @@ const specs: [string, string][] = [
       <h2 class="t" style="font-size:22px">Caractéristiques</h2>
       <table class="specs"><tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
       <p style="margin-top:18px">Nombre de tuiles pour renouveler une Moorea : <span class="todo">[À COMPLÉTER : nombre de tuiles]</span></p>
-      <div class="ctas" style="margin-top:20px"><a class="btn solid" href={u('/renouvellement-chaume/')}>Renouveler le chaume d’une Moorea</a><a class="btn line" href={pdf('montage2.80m.pdf')}>Notice de montage (PDF)</a></div>
+      <div class="ctas" style="margin-top:20px"><a class="btn solid" href={u('/renouvellement-chaume/')}>Renouveler le chaume d’une Moorea</a><a class="btn line" href={u('/notices/notice-montage-moorea.pdf')}>Notice de montage (PDF)</a></div>
       <p style="margin-top:18px"><a class="arrow" href={u('/contact/')}>Être prévenu de sa disponibilité</a></p>
     </div>
   </div></section>

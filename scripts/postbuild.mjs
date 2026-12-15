@@ -31,6 +31,7 @@ writeFileSync(join(dist, 'robots.txt'), robots);
 // Pages de renvoi des anciennes adresses (utile quand l'hébergeur ne lit pas .htaccess, ex. GitHub Pages).
 const rules = readFileSync(new URL('../public/_redirects', import.meta.url), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#')).map((l) => l.split(/\s+/));
 for (const [from, to] of rules) {
+  if (!from.endsWith('.htm')) continue; // les PDF déplacés sont redirigés par .htaccess, pas par une page HTML
   const target = BASE + to;
   writeFileSync(join(dist, from.replace(/^\//, '')), `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Page déplacée</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0; url=${target}"></head><body><p>Cette page a déménagé : <a href="${target}">${SITE}${to}</a></p></body></html>\n`);
 }
