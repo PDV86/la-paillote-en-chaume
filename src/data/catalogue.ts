@@ -31,15 +31,15 @@ export const PRODUCTS: Product[] = [
     id: 'tuile',
     slug: 'tuile-standard',
     name: 'Tuile de chaume standard',
-    cartName: 'Tuile de chaume standard 80 × 42 cm',
+    cartName: 'Tuile de chaume standard 80 × 45 cm',
     short: 'La tuile qui couvre l’essentiel du toit, en roseau d’Afrique du Sud.',
-    spec: '80 × 42 cm · ép. 5 cm',
+    spec: '80 × 45 cm · ép. 5 cm',
     pack: 'Vendue à l’unité · 4 tuiles ≈ 1 m²',
     per: 'la tuile',
     unitHT: 23,
     tier: { min: 12, unitHT: 19 },
     image: 'produit-tuile-standard',
-    alt: 'Tuile de chaume standard en roseau, 80 × 42 cm, vue de face',
+    alt: 'Tuile de chaume standard en roseau, 80 × 45 cm, vue de face',
     intro: 'La tuile de chaume standard est un panneau souple de roseau d’Afrique du Sud, prêt à fixer sur la structure d’une paillote. Elle sert à couvrir un toit neuf comme à renouveler le chaume d’une paillote existante, SEREPI ou d’une autre marque : elle convient à presque tous les modèles.',
     details: [
       'Tiges de roseau Thamnochortus liées entre elles par une capsule en polyuréthane renforcée d’une maille nylon : la tuile reste souple et épouse la forme du toit.',
@@ -47,7 +47,7 @@ export const PRODUCTS: Product[] = [
       'Les rangées se superposent du bas vers le haut ; le sommet du toit se coiffe d’un cône de faîtage.',
     ],
     specs: [
-      ['Dimensions', '80 × 42 cm'],
+      ['Dimensions', '80 × 45 cm'],
       ['Épaisseur', '5 cm'],
       ['Matière', 'Roseau Thamnochortus d’Afrique du Sud, capsule polyuréthane et maille nylon'],
       ['Fixation', 'Crochets nylon fournis, ou clous, ou agrafes'],
@@ -118,7 +118,7 @@ export const PRODUCTS: Product[] = [
     name: 'Faîtière en V',
     cartName: 'Faîtière en V',
     short: 'Pour le faîtage horizontal des toits à deux pans.',
-    spec: '80 × 42 cm · ép. 5 cm',
+    spec: '80 × 45 cm · ép. 5 cm',
     pack: 'Vendue à l’unité',
     per: 'la faîtière',
     unitHT: 65,
@@ -126,7 +126,7 @@ export const PRODUCTS: Product[] = [
     intro: 'La faîtière en V couvre la ligne de faîtage horizontale des toits à deux pans. Elle se pose à cheval sur le sommet, après les tuiles standard des deux pans.',
     details: ['Elle se pose à cheval sur la ligne de faîtage.'],
     specs: [
-      ['Dimensions', '80 × 42 cm'],
+      ['Dimensions', '80 × 45 cm'],
       ['Épaisseur', '5 cm'],
       ['Matière', 'Roseau Thamnochortus d’Afrique du Sud'],
       ['Usage', 'Faîtage horizontal des toits à deux pans'],
@@ -140,12 +140,12 @@ export const byId = (id: string) => PRODUCTS.find((p) => p.id === id)!;
 
 /** Modèles de paillote : utilisés par le calculateur et les pages paillotes. */
 export const MODELS = [
-  { id: 'bora', name: 'Bora', diam: '2,00 m', rows: 3, tiles: 8 as number | null, cones: 1, available: true, slug: 'bora' },
-  { id: 'moorea', name: 'Moorea', diam: '2,80 m', rows: 5, tiles: null as number | null, cones: 1, available: false, slug: 'moorea' },
-  { id: 'acapulco', name: 'Acapulco', diam: '3,80 m', rows: 6, tiles: null as number | null, cones: 1, available: false, slug: '' },
+  { id: 'bora', name: 'Bora', diam: '2,00 m', rows: 2, tiles: 8 as number | null, cones: 1, available: true, slug: 'bora' },
+  { id: 'moorea', name: 'Moorea', diam: '2,80 m', rows: 5, tiles: 22 as number | null, cones: 1, available: false, slug: 'moorea' },
+  { id: 'acapulco', name: 'Acapulco', diam: '3,80 m', rows: 6, tiles: 44 as number | null, cones: 1, available: false, slug: '' },
 ] as const;
 
-export const TILES_PER_M2 = 4; // [À VALIDER : règle] - le site actuel indique « boîte de 6 ≈ 1,5 m² »
+export const TILES_PER_M2 = 4; // - le site actuel indique « boîte de 6 ≈ 1,5 m² »
 
 export const unitPrice = (p: Product, qty: number) => (p.tier && qty >= p.tier.min ? p.tier.unitHT : p.unitHT ?? 0);
 export const ttc = (ht: number) => Math.round(ht * (1 + TVA) * 100) / 100;

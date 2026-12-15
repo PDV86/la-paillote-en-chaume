@@ -13,7 +13,7 @@ const d12 = 12 * t.tier!.unitHT;
   brief={[`Bora (Ø 2 m) : ${eur(ttc(bora))} TTC, 8 tuiles et 1 cône`, `Tuile standard : ${eur(ttc(t.unitHT!))} TTC, ${eur(ttc(t.tier!.unitHT))} TTC dès 12 tuiles`, `Cône de faîtage : ${eur(ttc(c.unitHT!))} TTC`, 'Frais de port en plus, selon la destination [À VALIDER : grille]']}>
   <h2 class="t">Le prix des pièces</h2>
   <table class="specs"><tbody>
-    <tr><th scope="row">Tuile de chaume standard 80 × 42 cm</th><td>{eur(ttc(t.unitHT!))} TTC ({eur(t.unitHT!)} HT) l’unité ; {eur(ttc(t.tier!.unitHT))} TTC ({eur(t.tier!.unitHT)} HT) dès 12 tuiles</td></tr>
+    <tr><th scope="row">Tuile de chaume standard 80 × 45 cm</th><td>{eur(ttc(t.unitHT!))} TTC ({eur(t.unitHT!)} HT) l’unité ; {eur(ttc(t.tier!.unitHT))} TTC ({eur(t.tier!.unitHT)} HT) dès 12 tuiles</td></tr>
     <tr><th scope="row">Cône de faîtage Ø 85 cm</th><td>{eur(ttc(c.unitHT!))} TTC ({eur(c.unitHT!)} HT)</td></tr>
     <tr><th scope="row">Tuile d’angle</th><td>{eur(ttc(a.unitHT!))} TTC ({eur(a.unitHT!)} HT)</td></tr>
     <tr><th scope="row">Faîtière en V</th><td>{eur(ttc(f.unitHT!))} TTC ({eur(f.unitHT!)} HT)</td></tr>
@@ -25,7 +25,7 @@ const d12 = 12 * t.tier!.unitHT;
   <p>À partir de 12 tuiles dans la commande, toutes les tuiles standard passent à {eur(t.tier!.unitHT)} HT. Douze tuiles coûtent ainsi {eur(d12)} HT : moins que 10 tuiles ({eur(10 * t.unitHT!)} HT) ou 11 tuiles ({eur(11 * t.unitHT!)} HT). Pour une Bora, 4 tuiles de rechange en plus ne coûtent que {eur(d12 - 8 * t.unitHT!)} HT de plus : de quoi remplacer plus tard une tuile abîmée.</p>
   <p>Pour deux Bora, 16 tuiles et 2 cônes reviennent à {eur(16 * t.tier!.unitHT + 2 * c.unitHT!)} HT au lieu de {eur(2 * bora)} HT.</p>
   <h2 class="t">Pour les autres paillotes</h2>
-  <p>Pour un toit rond d’un autre modèle, comptez environ 4 tuiles par m² de toiture mesurée dans la pente <span class="todo">[À VALIDER : règle]</span>, plus le cône. Les toits à pans demandent aussi des tuiles d’angle, les toits à deux pans des faîtières. Le plus sûr : <a href={u('/devis/?projet=identifier')}>envoyer une photo de votre paillote</a>, nous vous répondons avec la liste et le prix.</p>
+  <p>Pour un toit rond d’un autre modèle, comptez environ 4 tuiles par m² de toiture mesurée dans la pente, plus le cône. Les toits à pans demandent aussi des tuiles d’angle, les toits à deux pans des faîtières. Le plus sûr : <a href={u('/devis/?projet=identifier')}>envoyer une photo de votre paillote</a>, nous vous répondons avec la liste et le prix.</p>
   <h2 class="t">Ce qu’il faut ajouter</h2>
   <p>Les frais de port dépendent de la destination et du volume <span class="todo">[À VALIDER : grille de frais de port]</span>. La pose se fait soi-même, sans outil particulier : les tuiles s’accrochent à la structure par leurs crochets en nylon. Voir le <a href={u('/conseils/poser-des-tuiles-de-chaume/')}>guide de pose</a>.</p>
 </Guide>

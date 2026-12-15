@@ -7,7 +7,7 @@ export const SITE = {
   company: 'SEREPI',
   brand: 'SEREPI - La paillote en chaume',
   tagline: 'Paillotes et tuiles de chaume naturel',
-  since: 'depuis une vingtaine d’années',
+  since: 'depuis 2008',
   // Même numéro que la fiche Google Business Profile « La Paillote en Chaume » (cohérence NAP).
   tel: '06 37 10 94 63',
   telIntl: '+33637109463',

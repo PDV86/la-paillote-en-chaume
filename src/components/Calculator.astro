@@ -18,7 +18,7 @@ const models = JSON.stringify(MODELS.map((m) => ({ id: m.id, name: m.name, tiles
     </div>
     <div class="step" data-calc-pane="surface" hidden><span class="lbl">Surface de toiture à couvrir</span>
       <div class="field" style="max-width:220px"><label for={`${id}-m2`}>Surface en m²</label><input id={`${id}-m2`} type="number" min="0" step="0.5" value="4" inputmode="decimal" data-calc-surface /></div>
-      <p class="hint">Mesurez la toiture elle-même, en pente, et non la surface au sol. Base de calcul : environ 4 tuiles par m² <span class="todo">[À VALIDER : règle]</span></p>
+      <p class="hint">Mesurez la toiture elle-même, en pente, et non la surface au sol. Base de calcul : environ 4 tuiles par m²</p>
     </div>
     <div class="step"><span class="lbl">Faîtage</span>
       <label class="check"><input type="checkbox" checked data-calc-cone /> <span>Ajouter un cône de faîtage Ø 85 cm (<span data-ht-short={cone.unitHT}>{eur(ttc(cone.unitHT!))} TTC</span>)</span></label>

@@ -119,7 +119,7 @@ def bora():
             ('b', 'Baleines', 4, 'Relient l’armature au collier du bas', I.part_rib()),
             ('c', 'Colliers', 2, 'S’emboîtent sur le mât', I.part_collar()),
             ('d', 'Mât', 1, 'Pin traité autoclave classe 4, Ø 10 cm, 3,00 m', I.part_mast()),
-            ('e', 'Chaume', 9, '8 tuiles standard 80 × 42 cm + 1 cône de faîtage', svg(220, 90, tile(50, 25, 120, 55))),
+            ('e', 'Chaume', 9, '8 tuiles standard 80 × 45 cm + 1 cône de faîtage', svg(220, 90, tile(50, 25, 120, 55))),
             ('f', 'Visserie', '—', f'Boulons et vis fournis {TODO("À COMPLÉTER : nombre et dimensions")}', I.part_bolts()),
         ], ['Pelle et bêche', 'Niveau à bulle', 'Clé plate ou visseuse', 'Scie (pour recouper le mât)', 'Mètre', 'Béton prêt à l’emploi : ≈ 0,11 m³, soit une dizaine de sacs de 25 kg', '2 ronds d’acier Ø 10 mm, 30 cm', '2 étais ou chevrons', 'Couteau et fil (pose du chaume)', 'Mastic silicone (facultatif)'],
            ['Montez la paillote à deux si possible, gants aux mains.', 'Évitez de travailler par vent fort.', 'Vérifiez l’absence de réseaux enterrés avant de creuser.', 'Choisissez un sol stable et plat, à au moins 1,50 m d’un mur.'],
@@ -134,7 +134,7 @@ def bora():
             (5, 'Emboîter l’armature', 'Posez l’armature sur le haut du mât : son collier soudé s’emboîte sur le mât. Une seule personne suffit.', '', I.step_fit_frame()),
             (6, 'Visser les baleines', 'Vissez les 4 baleines à l’armature, puis au collier du bas. Remontez ce collier jusqu’à ce que les baleines soient tendues, et serrez.', '', I.step_ribs_bora()),
             (7, 'Contrôler', 'Vérifiez que l’armature est horizontale et que tous les boulons sont serrés.', '', svg(320, 230, mast(150, 110, 230, 14) + cone_frame(150, 30, 120, 26, 100, 3, 8) + level(150, 120, 90))),
-            (8, 'Poser le chaume', '3 rangées de tuiles, du bas vers le haut, puis le cône de faîtage : voir la page suivante.', '', svg(320, 230, '<g transform="translate(0,10)">' + mast(160, 120, 220, 12) + thatch(160, 30, 130, 28, 120, 3) + '</g>')),
+            (8, 'Poser le chaume', '2 rangées de tuiles (5 puis 3), du bas vers le haut, puis le cône de faîtage : voir la page suivante.', '', svg(320, 230, '<g transform="translate(0,10)">' + mast(160, 120, 220, 12) + thatch(160, 30, 130, 28, 120, 3) + '</g>')),
         ]),
         chaume_page('une Bora : 8 tuiles standard et 1 cône de faîtage'),
         contact_page(),
@@ -144,7 +144,7 @@ def bora():
 def moorea():
     t = 'Notice de montage Moorea'
     pages = [
-        cover('Moorea', '2,80 m', I.finished_moorea(), [('Montage', 'À deux'), ('Durée', f'≈ 3 h {TODO("À VALIDER")}'), ('Fondation', '1 trou 50 × 50 × 45 cm'), ('Chaume', f'5 rangées {TODO("À COMPLÉTER : tuiles")}')],
+        cover('Moorea', '2,80 m', I.finished_moorea(), [('Montage', 'À deux'), ('Durée', f'≈ 3 h {TODO("À VALIDER")}'), ('Fondation', '1 trou 50 × 50 × 45 cm'), ('Chaume', '22 tuiles + 1 cône')],
               'Une armature en aluminium en trois éléments, conçue par un bureau d’études, qui s’assemble au sol comme un jeu de construction avant d’être dressée sur son mât.'),
         parts_page([
             ('a', 'Éléments d’armature', 3, 'Aluminium anodisé, chacun un tiers du toit', I.part_sector(3)),
@@ -168,7 +168,7 @@ def moorea():
             (7, 'Sceller', 'Remplissez de béton en vérifiant la hauteur et l’horizontalité de l’armature. Étayez pendant la prise, au moins 24 h.', '', I.step_concrete()),
             (8, 'Poser le chaume', '5 rangées de tuiles, du bas vers le haut, puis le cône : voir la page suivante.', '', svg(320, 230, '<g transform="translate(0,10)">' + mast(160, 120, 220, 12) + thatch(160, 20, 140, 30, 120, 5) + '</g>')),
         ]),
-        chaume_page('une Moorea : tuiles standard et 1 cône de faîtage ' + TODO('À COMPLÉTER : nombre de tuiles')),
+        chaume_page('une Moorea : 22 tuiles standard et 1 cône de faîtage'),
         contact_page(),
     ]
     return t, pages
@@ -176,7 +176,7 @@ def moorea():
 def acapulco():
     t = 'Notice de montage Acapulco'
     pages = [
-        cover('Acapulco', '3,80 m', I.finished_acapulco(), [('Montage', 'À deux ou trois'), ('Durée', f'≈ ½ journée {TODO("À VALIDER")}'), ('Fondation', '4 trous 50 × 50 × 45 cm'), ('Chaume', f'6 rangées {TODO("À COMPLÉTER : tuiles")}')],
+        cover('Acapulco', '3,80 m', I.finished_acapulco(), [('Montage', 'À deux ou trois'), ('Durée', f'≈ ½ journée {TODO("À VALIDER")}'), ('Fondation', '4 trous 50 × 50 × 45 cm'), ('Chaume', '44 tuiles + 1 cône')],
               'La grande paillote sur quatre poteaux : une armature en aluminium en quatre éléments, réunis par un axe central, qui couvre une table de 8 à 10 personnes.'),
         parts_page([
             ('a', 'Éléments d’armature', 4, 'Aluminium anodisé, chacun un quart du toit', I.part_sector(4)),
@@ -201,7 +201,7 @@ def acapulco():
             (7, 'Régler et sceller', 'Vérifiez l’horizontalité de l’armature, les écarts et l’aplomb des poteaux, puis coulez le béton. Laissez durcir au moins 24 h.', '', I.step_level_posts()),
             (8, 'Poser le chaume', '6 rangées de tuiles, du bas vers le haut, tuiles d’angle sur les arêtes, puis le cône : voir la page suivante.', '', svg(320, 230, '<g transform="translate(0,10)">' + thatch(160, 20, 145, 32, 130, 6) + '</g>')),
         ]),
-        chaume_page('une Acapulco : tuiles standard, tuiles d’angle et 1 cône ' + TODO('À COMPLÉTER : quantités')),
+        chaume_page('une Acapulco : 44 tuiles standard et 1 cône de faîtage'),
         contact_page(),
     ]
     return t, pages
@@ -211,7 +211,7 @@ def chaume():
     p1 = cover('', '', I.finished_bora(), [('Pose', 'Seul ou à deux'), ('Outils', 'Couteau, fil'), ('Sens', 'Du bas vers le haut'), ('Pente', '30° à 40°')],
                'Couvrir une paillote neuve ou renouveler un chaume usé : les tuiles de roseau s’accrochent rangée par rangée, puis un cône de faîtage coiffe le sommet. Tous modèles.')
     p1 = p1.replace('<h1>Paillote </h1>', '<h1>Pose du chaume</h1>').replace('<p class="kicker">Notice de montage</p>', '<p class="kicker">Notice de pose</p>').replace("<p style=\"font-family:'DM Serif Display';font-size:20pt;color:#8B6914;margin:1mm 0 0\">Ø </p>", "<p style=\"font-family:'DM Serif Display';font-size:20pt;color:#8B6914;margin:1mm 0 0\">Tuiles et cône de faîtage</p>")
-    qty = '''<div class="card" style="margin-top:6mm"><h3>Quantités par modèle</h3><table class="h"><tr><td>Bora Ø 2,00 m · 3 rangées</td><td>8 tuiles + 1 cône</td></tr><tr><td>Moorea Ø 2,80 m · 5 rangées</td><td>''' + TODO('À COMPLÉTER') + '''</td></tr><tr><td>Acapulco Ø 3,80 m · 6 rangées</td><td>''' + TODO('À COMPLÉTER') + '''</td></tr><tr><td>Autre toit rond</td><td>≈ 4 tuiles / m² + 1 cône</td></tr></table><p class="tip">Toit à pans : ajoutez une tuile d’angle par arête. Toit à deux pans : des faîtières en V sur le faîtage.</p></div>'''
+    qty = '''<div class="card" style="margin-top:6mm"><h3>Quantités par modèle</h3><table class="h"><tr><td>Bora Ø 2,00 m · 2 rangées</td><td>8 tuiles + 1 cône</td></tr><tr><td>Moorea Ø 2,80 m · 5 rangées</td><td>22 tuiles + 1 cône</td></tr><tr><td>Acapulco Ø 3,80 m · 6 rangées</td><td>44 tuiles + 1 cône</td></tr><tr><td>Autre toit rond</td><td>≈ 4 tuiles / m² + 1 cône</td></tr></table><p class="tip">Toit à pans : ajoutez une tuile d’angle par arête. Toit à deux pans : des faîtières en V sur le faîtage.</p></div>'''
     renew = '''<div class="card" style="margin-top:5mm"><h3>Renouveler un chaume usé</h3><p style="margin:0">Décrochez les anciennes tuiles et le cône : la structure reste en place. Vérifiez au passage le serrage de l’armature, puis posez les tuiles neuves comme ci-dessous.</p></div>'''
     pages = [p1, chaume_page('commander vos pièces').replace('<h2>Poser le chaume</h2>', '<h2>Les cinq étapes de la pose</h2>'), contact_page(qty + renew)]
     return t, pages
