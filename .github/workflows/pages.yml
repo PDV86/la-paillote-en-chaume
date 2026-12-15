@@ -4,12 +4,11 @@
 name: Version de test (GitHub Pages)
 on:
   push:
-    branches: [main, version-bis]
+    branches: [main]
   # Une modification de version-bis ne peut pas publier elle-même (environnement réservé à main) :
-  # sa fin de construction relance ce workflow depuis main, qui publie les deux versions.
+  # le workflow « Version bis (signal) » se lance, puis ce workflow-ci repart de main et publie les deux versions.
   workflow_run:
-    workflows: ['Version de test (GitHub Pages)']
-    branches: [version-bis]
+    workflows: ['Version bis (signal)']
     types: [completed]
   workflow_dispatch:
 permissions:
@@ -17,7 +16,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages
   cancel-in-progress: true
 jobs:
   build:
@@ -54,7 +53,6 @@ jobs:
           path: main/dist
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

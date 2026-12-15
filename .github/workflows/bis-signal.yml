@@ -1,0 +1,10 @@
+# Signal : une modification de version-bis relance la publication depuis main (voir pages.yml).
+name: Version bis (signal)
+on:
+  push:
+    branches: [version-bis]
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "version-bis modifiée"
