@@ -12,7 +12,7 @@ export const FAQ_COMMANDE: QA[] = [
 ];
 
 export const FAQ_CHAUME: QA[] = [
-  ['Vendez-vous des tuiles pour une paillote d’une autre marque ?', 'Oui, dans la plupart des cas. Conçues pour les paillotes SEREPI, nos tuiles s’adaptent aussi à de nombreuses structures d’autres marques : elles se posent sur la structure existante, par crochets en nylon, clous ou agrafes. En cas de doute, envoyez-nous une photo de votre paillote : nous vous indiquons les pièces et la quantité.'],
+  ['Vendez-vous des tuiles pour une paillote d’une autre marque ?', 'Oui. Nos tuiles sont très adaptables : elles conviennent à presque tous les modèles de paillotes, y compris la plupart de ceux vendus par d’autres marques : elles se posent sur la structure existante, par crochets en nylon, clous ou agrafes. En cas de doute, envoyez-nous une photo de votre paillote : nous vous indiquons les pièces et la quantité.'],
   ['Combien de tuiles faut-il pour une paillote Bora ?', 'Une paillote Bora de 2 m de diamètre demande 8 tuiles de chaume standard et 1 cône de faîtage.'],
   ['Combien de temps dure le chaume ?', 'De 8 à 12 ans selon le climat. Il peut dépasser 12 ans dans les régions ensoleillées ou les endroits abrités ; en climat tempéré et humide, comptez plutôt 6 à 12 ans. Démonter les tuiles pendant l’hiver prolonge leur durée de vie.'],
   ['Puis-je remplacer seulement le chaume ?', 'Oui. La structure de la paillote dure : seule la couverture se remplace. Tuiles, cônes de faîtage et tuiles d’angle sont vendus à l’unité et expédiés sous 8 jours.'],
