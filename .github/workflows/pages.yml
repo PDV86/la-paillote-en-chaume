@@ -1,9 +1,10 @@
-# Version de test publiée sur GitHub Pages à chaque modification de la branche main.
+# Version de test publiée sur GitHub Pages à chaque modification de main ou de version-bis.
+# main → https://pdv86.github.io/la-paillote-en-chaume/ ; version-bis → https://pdv86.github.io/la-paillote-en-chaume/bis/
 # Préversion : noindex, robots.txt fermé, formulaires et commandes simulés, notices PDF servies par le site actuel.
 name: Version de test (GitHub Pages)
 on:
   push:
-    branches: [main]
+    branches: [main, version-bis]
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,20 +18,34 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PREVIEW: '1'
-      BASE_PATH: /la-paillote-en-chaume
       PDF_BASE: https://www.la-paillote-en-chaume.com
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+      - uses: actions/checkout@v4
+        with:
+          ref: version-bis
+          path: bis
+        continue-on-error: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm run check
+      - name: Version principale
+        working-directory: main
+        env:
+          BASE_PATH: /la-paillote-en-chaume
+        run: npm ci && npm run build && npm run check
+      - name: Version bis
+        if: hashFiles('bis/package.json') != ''
+        working-directory: bis
+        env:
+          BASE_PATH: /la-paillote-en-chaume/bis
+        run: npm ci && npm run build && npm run check && cp -r dist ../main/dist/bis
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: main/dist
   deploy:
     needs: build
     runs-on: ubuntu-latest
