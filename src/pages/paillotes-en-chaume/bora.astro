@@ -22,8 +22,9 @@ const specs: [string, string][] = [
 ];
 const product = {
   '@type': 'Product', '@id': `${abs(path)}#product`, name: 'Paillote en chaume Bora Ø 2 m', brand: { '@type': 'Brand', name: 'SEREPI' },
-  description: 'Paillote en chaume naturel de 2 m de diamètre, structure acier, mât en pin traité autoclave, à monter soi-même. Vendue sur devis.',
+  description: 'Paillote en chaume naturel de 2 m de diamètre, structure acier, mât en pin traité autoclave, à monter soi-même. 678 € TTC (565 € HT), hors livraison.',
   image: [imgAbs('paillote-bora-piscine')], category: 'Paillotes en chaume',
+  offers: { '@type': 'Offer', price: '678.00', priceCurrency: 'EUR', url: abs(path) },
   additionalProperty: specs.map(([n, v]) => ({ '@type': 'PropertyValue', name: n, value: v })),
 };
 ---
@@ -34,8 +35,8 @@ const product = {
     <div>
       <h2 class="t" style="font-size:22px">Caractéristiques</h2>
       <table class="specs"><tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
-      <div class="notice" style="margin-top:22px"><b>Sur demande.</b> La paillote complète ne se commande pas en ligne : nous établissons un prix, avec une livraison sous une semaine environ. <span class="todo">[À VALIDER : prix 490 € ou 565 € HT]</span></div>
-      <div class="ctas" style="margin-top:20px"><a class="btn solid" href={u('/devis/')}>Demander un prix</a><a class="btn line" href={u('/notices/notice-montage-bora.pdf')}>Notice de montage (PDF)</a></div>
+      <div class="notice" style="margin-top:22px"><b>678,00 € TTC</b> soit 565,00 € HT, hors livraison. La paillote complète se commande sur demande : nous vous confirmons le prix du transport, pour une livraison sous une semaine environ.</div>
+      <div class="ctas" style="margin-top:20px"><a class="btn solid" href={u('/devis/')}>Commander ou demander un devis</a><a class="btn line" href={u('/notices/notice-montage-bora.pdf')}>Notice de montage (PDF)</a></div>
     </div>
   </div></section>
   <section class="sec creme"><div class="wrap two">
