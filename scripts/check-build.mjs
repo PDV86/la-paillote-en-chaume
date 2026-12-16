@@ -27,7 +27,13 @@ for (const file of pages) {
   for (const m of html.matchAll(/<script type="application\/(?:ld\+)?json"[^>]*>([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { problems.push(`${path} : JSON invalide`); } }
   const n = (html.replace(/<script[\s\S]*?<\/script>/g, '').match(/\[À (VALIDER|COMPLÉTER)/g) || []).length; if (n) todos[path] = n;
 }
-for (const f of ['sitemap.xml', 'robots.txt', 'llms.txt', '404.html', '.htaccess', 'api/catalogue.json']) if (!existsSync(join(dist, f))) problems.push(`fichier manquant : ${f}`);
+for (const f of ['sitemap.xml', 'robots.txt', 'llms.txt', '404.html', '.htaccess', 'api/catalogue.json', 'chatbot.json']) if (!existsSync(join(dist, f))) problems.push(`fichier manquant : ${f}`);
+// Assistant du site : ses réponses vivent dans chatbot.json, hors des pages. Mêmes contrôles : mentions à valider et liens internes.
+if (existsSync(join(dist, 'chatbot.json'))) {
+  const bot = readFileSync(join(dist, 'chatbot.json'), 'utf8');
+  const n = (bot.match(/\[À (VALIDER|COMPLÉTER)/g) || []).length; if (n) todos['/chatbot.json'] = n;
+  for (const m of bot.matchAll(/"href":"([^"#?]*)/g)) { let h = m[1]; if (BASE && h.startsWith(BASE + '/')) h = h.slice(BASE.length); if (h.startsWith('/') && !paths.has(h)) problems.push(`/chatbot.json : lien interne cassé ${h}`); }
+}
 const nTodo = Object.values(todos).reduce((a, b) => a + b, 0);
 console.log(`${pages.length} pages contrôlées · ${nTodo} mentions à valider sur ${Object.keys(todos).length} pages`);
 if (PROD && nTodo) problems.push(...Object.entries(todos).map(([p, n]) => `${p} : ${n} mention(s) [À VALIDER] restantes`));

@@ -1,0 +1,25 @@
+---
+// Assistant du site : bulle en bas à droite, réponses guidées sans IA (src/data/chatbot.ts, src/scripts/chatbot.ts).
+import { u } from '../lib/url';
+import { SITE } from '../data/site';
+---
+<div class="bot" data-bot data-src={u('/chatbot.json')}>
+  <button type="button" class="bot-fab" data-bot-open aria-expanded="false" aria-controls="bot-panel">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L5.5 19.5V16H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <span>Une question ?</span>
+  </button>
+  <section class="bot-panel" id="bot-panel" role="dialog" aria-label="Assistant SEREPI" hidden>
+    <header>
+      <div><b>Assistant SEREPI</b><span>Réponses automatiques aux questions courantes</span></div>
+      <button type="button" class="ibtn" data-bot-close aria-label="Fermer l’assistant"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
+    </header>
+    <div class="bot-log" data-bot-log role="log" aria-live="polite"></div>
+    <form class="bot-form" data-bot-form autocomplete="off">
+      <label class="sr" for="bot-q">Votre question</label>
+      <input id="bot-q" name="q" type="text" maxlength="200" placeholder="Votre question, ou une surface : 10 m2" enterkeyhint="send" />
+      <button type="submit" class="btn solid sm">Envoyer</button>
+    </form>
+    <p class="bot-foot">Une personne vous répond au <a href={`tel:${SITE.telIntl}`}>{SITE.tel}</a></p>
+  </section>
+</div>
+<script>import '../scripts/chatbot.ts';</script>

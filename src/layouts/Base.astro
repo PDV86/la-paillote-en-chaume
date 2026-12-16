@@ -6,9 +6,11 @@ import '@fontsource/dm-serif-display/latin-400.css';
 import '@fontsource/dm-sans/latin-600.css';
 import '../styles/global.css';
 import '../styles/bis.css';
+import '../styles/chatbot.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CartDrawer from '../components/CartDrawer.astro';
+import Chatbot from '../components/Chatbot.astro';
 import { SITE } from '../data/site';
 import { PRODUCTS, TVA } from '../data/catalogue';
 import { IMAGES } from '../data/images';
@@ -76,6 +78,7 @@ const robots = noindex || PREVIEW ? 'noindex, nofollow' : 'index, follow, max-im
     <main id="main"><slot /></main>
     <Footer />
     <CartDrawer />
+    <Chatbot />
     <script>import '../scripts/shop.ts';</script>
   </body>
 </html>
