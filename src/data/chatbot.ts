@@ -27,7 +27,8 @@ const INTENTS: BotIntent[] = [
     keys: ['ma commande', 'la commande', 'de commande', 'suivi!', 'suivre', 'facture!', 'confirmation', 'reference', 'expedie', 'colis', 'ou en est', 'recu mon', 'bien recu'],
     html: p(
       'Après votre commande, vous recevez un e-mail avec votre référence. Les commandes sont expédiées sous 8 jours, sur palette filmée ; pour un règlement par virement, l’expédition suit la réception du virement.',
-      `Pour savoir où en est une commande, vérifier un virement ou recevoir une facture : appelez le ${tel} ou écrivez-nous avec votre référence de commande. [À VALIDER : envoi de la facture et avis d’expédition]`,
+      'Nous vous prévenons par e-mail du départ de votre commande, et la facture vous est envoyée à l’expédition.',
+      `Une question sur une commande en cours, un virement ou une facture ? Appelez le ${tel} ou écrivez-nous avec votre référence de commande.`,
     ),
     links: [link('Nous écrire', '/contact/')], next: ['livraison', 'paiement'],
   },
@@ -53,7 +54,7 @@ const INTENTS: BotIntent[] = [
     id: 'structure', chip: 'Structure seule',
     keys: ['structure seule', 'sans chaume', 'sans le chaume', 'sans mat', 'sans le mat', 'armature!', 'que la structure', 'uniquement la structure'],
     html: p(
-      'La paillote Bora est proposée complète : structure, mât et chaume. Pour une structure seule ou une paillote sans mât, décrivez votre besoin dans une demande de devis. [À VALIDER : vente de la structure seule]',
+      'Oui, la structure de la paillote Bora se vend seule, sans le chaume ni le mât. Son prix est établi sur demande : décrivez votre besoin dans une demande de devis. [À VALIDER : prix de la structure seule, autour de 300 € HT]',
     ),
     links: [link('Demander un devis', '/devis/'), link('La paillote Bora', '/paillotes-en-chaume/bora/')], next: ['paillote'],
   },
@@ -70,9 +71,9 @@ const INTENTS: BotIntent[] = [
     id: 'fixation', chip: 'Pose et fixation',
     keys: ['fixer', 'fixation!', 'crochet!', 'pose', 'poser', 'monter', 'montage', 'clips', 'clipser', 'attache', 'agrafe', 'clou', 'notice!', 'installer', 'installation', 'accrocher', 'fournis'],
     html: p(
-      'Oui, les crochets sont fournis : chaque tuile porte en partie haute des crochets en nylon qui s’accrochent à la structure. Sur une charpente en bois, les tuiles peuvent aussi être clouées ou agrafées.',
+      'Oui, les crochets sont fournis : chaque tuile porte en partie haute 6 crochets en nylon, qui se clipsent sur les cercles de la structure. Sur une charpente en bois, les tuiles peuvent aussi être clouées ou agrafées.',
+      'Pour votre propre structure : prévoyez une tige de 8 mm de diamètre pour accrocher les tuiles, et 30 cm entre deux rangées.',
       'Les rangées se posent du bas vers le haut et se recouvrent ; un cône de faîtage coiffe le sommet. Pente conseillée : 30° à 40°. Aucune compétence particulière n’est nécessaire.',
-      '[À VALIDER : préciser 6 crochets par tuile, tige de 8 mm, 30 cm entre deux rangées, comme dans les réponses de Bruno]',
     ),
     links: [link('Guide de pose', '/conseils/poser-des-tuiles-de-chaume/'), link('Notices de montage', '/notices-de-montage/')], next: ['quantite', 'structure-perso'],
   },
