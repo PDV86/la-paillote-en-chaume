@@ -11,5 +11,4 @@ export const WALL = [
   { img: 'realisation-terrasse-privee', title: 'Paillote sur une terrasse privée', todo: '[À VALIDER : modèle, lieu]' },
   { img: 'realisation-renouvellement-avant', title: 'Renouvellement du chaume : avant', todo: '[À VALIDER : lieu, accord du client]' },
   { img: 'realisation-renouvellement-apres', title: 'Renouvellement du chaume : après', todo: '[À VALIDER : lieu, accord du client]' },
-  { img: 'realisation-chaume-de-pres', title: 'Les tuiles de chaume vues de près', todo: '' },
 ];

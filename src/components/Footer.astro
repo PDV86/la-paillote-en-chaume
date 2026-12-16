@@ -12,7 +12,6 @@ const half = Math.ceil(FOOTER_LINKS.length / 2);
         <Logo variant="clair" width={160} />
         <p style="margin-top:16px;max-width:380px">SEREPI fournit {SITE.since} des paillotes en chaume à monter soi-même et les tuiles de chaume naturel pour renouveler la couverture de votre paillote. Vente en ligne aux particuliers et aux professionnels.</p>
         <p style="margin-top:14px"><a href={`tel:${SITE.telIntl}`}>{SITE.tel}</a><br />{SITE.area}</p>
-        <p class="small" style="margin-top:8px" set:html={rich(`Réponse sous ${SITE.responseTime}`)} />
       </div>
       <div><h2>Le site</h2><ul>{FOOTER_LINKS.slice(0, half).map((l) => <li><a href={u(l.path)}>{l.label}</a></li>)}</ul></div>
       <div><h2>Aide</h2><ul>{FOOTER_LINKS.slice(half).map((l) => <li><a href={u(l.path)}>{l.label}</a></li>)}</ul></div>

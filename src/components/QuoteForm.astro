@@ -48,5 +48,5 @@ const { full = true } = Astro.props;
     <p class="err" data-err role="alert"></p>
     <div><button type="submit" class="btn solid">Envoyer ma demande</button></div>
   </form>
-  <div class="ok" data-ok hidden role="status"><b>Demande envoyée.</b> SEREPI vous répond sous <span class="todo">{SITE.responseTime}</span>. Pour une question urgente : <a href={`tel:${SITE.telIntl}`}>{SITE.tel}</a>.</div>
+  <div class="ok" data-ok hidden role="status"><b>Demande envoyée.</b> SEREPI revient vers vous par e-mail. Pour une question urgente : <a href={`tel:${SITE.telIntl}`}>{SITE.tel}</a>.</div>
 </div>

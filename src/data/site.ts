@@ -14,7 +14,6 @@ export const SITE = {
   email: 'info@la-paillote-en-chaume.com',
   emailTodo: '[À VALIDER : adresse e-mail qui reçoit les commandes]',
   hours: '[À VALIDER : horaires de réponse]',
-  responseTime: '[À VALIDER : délai de réponse]',
   // Entreprise sans adresse affichée (livraison uniquement), comme sur la fiche Google.
   area: 'Livraison France entière, Corse comprise',
   ogImage: '/images/og-la-paillote-en-chaume.jpg',

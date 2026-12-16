@@ -22,6 +22,7 @@ export type Product = {
   specs: [string, string][];
   usage: string;
   faq: [string, string][];
+  material?: 'acier';     // pièce non chaume (pied) : pas de mention roseau sur la fiche
 };
 
 export const TVA = 0.2;
@@ -98,7 +99,7 @@ export const PRODUCTS: Product[] = [
     spec: '74 × 56 cm · ép. 5 cm',
     pack: 'Vendue à l’unité',
     per: 'la tuile',
-    unitHT: 28,
+    unitHT: 30, // 36 € TTC
     image: 'produit-tuile-d-angle',
     alt: 'Tuile d’angle en chaume de 74 × 56 cm, vue de face',
     intro: 'La tuile d’angle couvre les arêtes des toits à plusieurs pans, là où deux pans se rejoignent. Elle complète les tuiles standard sur les paillotes et kiosques à toit pyramidal.',
@@ -133,6 +134,37 @@ export const PRODUCTS: Product[] = [
     ],
     usage: 'Le nombre de faîtières dépend de la longueur du faîtage. [À VALIDER : règle de pose]',
     faq: [],
+  },
+  {
+    id: 'pied',
+    slug: 'pied-de-paillote',
+    material: 'acier',
+    name: 'Pied de paillote en acier',
+    cartName: 'Pied de paillote en acier, mât Ø 100 mm',
+    short: 'Le socle qui reçoit le mât de la paillote, sans creuser de trou dans le sol.',
+    spec: 'Platine 40 × 40 cm · mât Ø 100 mm',
+    pack: 'Vendu à l’unité',
+    per: 'le pied',
+    unitHT: 95,
+    image: 'produit-pied-paillote',
+    alt: 'Pied de paillote en acier thermolaqué brun : platine carrée et fourreau qui reçoit le mât',
+    intro: 'Le pied en acier remplace le trou de fondation : sa platine se fixe sur une dalle ou une terrasse, et le mât de la paillote s’emboîte dans son fourreau. La paillote se pose ainsi sur un sol dur, et se déplace en fin de saison.',
+    details: [
+      'Platine carrée en acier de 40 × 40 cm, épaisseur 6 mm, percée de 4 trous pour la fixer au sol.',
+      'Fourreau tubulaire de 40 cm de haut, soudé sur la platine et renforcé par 3 goussets ; il est percé pour bloquer le mât.',
+      'Acier peint, finition thermolaquée brune.',
+    ],
+    specs: [
+      ['Platine', '400 × 400 mm, épaisseur 6 mm'],
+      ['Fourreau', 'Tube Ø 114,3 mm, hauteur 400 mm'],
+      ['Mât accepté', 'Ø 100 mm (paillote Bora)'],
+      ['Fixation au sol', '4 perçages Ø 8,5 mm'],
+      ['Finition', 'Acier thermolaqué brun'],
+    ],
+    usage: 'Un pied par paillote Bora. Version pour mât Ø 120 mm (Moorea) sur demande. [À VALIDER : caractéristiques de la nouvelle série]',
+    faq: [
+      ['Faut-il creuser pour installer la paillote ?', 'Pas avec le pied en acier : la platine se fixe sur une dalle ou une terrasse et le mât s’emboîte dans le fourreau. Sans pied, le mât se scelle au béton dans un trou de fondation.'],
+    ],
   },
 ];
 

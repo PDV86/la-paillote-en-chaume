@@ -15,7 +15,7 @@ Les mentions en jaune « [À VALIDER] » / « [À COMPLÉTER] » restent à tran
 - Version de test en local : `PREVIEW=1 BASE_PATH=/la-paillote-en-chaume npm run build`.
 
 ## Où est quoi
-- `src/data/catalogue.ts` - produits et prix HT (tuile 22,50 € (27 € TTC) / 19 € dès 12, cône 65 €, tuile d’angle 28 €), modèles, frais de port.
+- `src/data/catalogue.ts` - produits et prix HT (tuile 22,50 € (27 € TTC) / 19 € dès 12, cône 65 €, tuile d’angle 30 € (36 € TTC), pied acier 95 €), modèles, frais de port.
   Source unique : pages, panier, `api/catalogue.json` (prix recalculés par le serveur) et `llms.txt`.
 - `src/data/site.ts` - coordonnées (même téléphone que la fiche Google), mentions légales, menus, références clients.
 - `src/data/faq.ts`, `src/data/guides.ts`, `src/data/realisations.ts` - FAQ, guides, mur de réalisations.

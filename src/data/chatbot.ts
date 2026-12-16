@@ -12,7 +12,7 @@ import { u } from '../lib/url';
 export type BotLink = { label: string; href: string };
 export type BotIntent = { id: string; chip: string; keys: string[]; html: string; links: BotLink[]; next: string[] };
 
-const t = byId('tuile'); const c = byId('cone'); const a = byId('angle'); const f = byId('faitiere');
+const t = byId('tuile'); const c = byId('cone'); const a = byId('angle'); const f = byId('faitiere'); const pd = byId('pied');
 const both = (ht: number) => `${eur(ttc(ht))} TTC (${eur(ht)} HT)`;
 const tier = t.tier!;
 // Prix de la paillote Bora complète : le même que sur les pages paillotes (où il est écrit en clair). À changer aux deux endroits.
@@ -59,6 +59,15 @@ const INTENTS: BotIntent[] = [
       'Oui, la structure de la paillote Bora se vend seule, sans le chaume ni le mât. Son prix est établi sur demande : décrivez votre besoin dans une demande de devis. [À VALIDER : prix de la structure seule, autour de 300 € HT]',
     ),
     links: [link('Demander un devis', '/devis/'), link('La paillote Bora', '/paillotes-en-chaume/bora/')], next: ['paillote'],
+  },
+  {
+    id: 'pied', chip: 'Pied en acier',
+    keys: ['pied!', 'socle!', 'platine', 'sans creuser', 'pas creuser', 'un trou', 'dalle', 'terrasse beton', 'beton', 'sceller', 'fondation'],
+    html: p(
+      `SEREPI vend un pied en acier pour la paillote Bora : ${both(pd.unitHT!)}. Sa platine de 40 × 40 cm se fixe sur une dalle ou une terrasse, et le mât de 100 mm s’emboîte dans le fourreau : pas de trou à creuser.`,
+      'Sans pied, le mât se scelle au béton dans un trou de fondation. Pour une Moorea (mât de 120 mm), le pied se commande sur demande.',
+    ),
+    links: [link('Le pied de paillote', '/tuiles-de-chaume/pied-de-paillote/'), link('La paillote Bora', '/paillotes-en-chaume/bora/')], next: ['paillote', 'fixation'],
   },
   {
     id: 'modeles', chip: 'Anciens modèles',
