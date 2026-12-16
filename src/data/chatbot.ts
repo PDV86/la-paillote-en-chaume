@@ -15,6 +15,8 @@ export type BotIntent = { id: string; chip: string; keys: string[]; html: string
 const t = byId('tuile'); const c = byId('cone'); const a = byId('angle'); const f = byId('faitiere');
 const both = (ht: number) => `${eur(ttc(ht))} TTC (${eur(ht)} HT)`;
 const tier = t.tier!;
+// Prix de la paillote Bora complète : le même que sur les pages paillotes (où il est écrit en clair). À changer aux deux endroits.
+const BORA_HT = 565;
 const tel = `<a href="tel:${SITE.telIntl}">${SITE.tel}</a>`;
 const model = (id: string) => MODELS.find((m) => m.id === id)!;
 const kit = (id: string) => { const m = model(id); return `${m.tiles} tuiles standard et ${m.cones} cône de faîtage`; };
@@ -128,17 +130,17 @@ const INTENTS: BotIntent[] = [
     id: 'paillote', chip: 'Acheter une paillote',
     keys: ['paillote', 'bora!', 'moorea!', 'parasol', 'acheter', 'complete', 'neuve', 'sur mesure', 'carre'],
     html: p(
-      'La Bora (Ø 2 m) est le modèle fabriqué aujourd’hui. La paillote complète ne se commande pas en ligne : nous établissons un prix sur demande, avec une livraison sous une semaine environ.',
+      `La Bora (Ø 2 m) est le modèle fabriqué aujourd’hui : ${both(BORA_HT)}, hors livraison. Elle se commande sur demande : nous vous confirmons le prix du transport, pour une livraison sous une semaine environ.`,
       'La Moorea (Ø 2,80 m) n’est pas disponible en paillote complète pour le moment ; ses tuiles de rechange sont en vente. Nous ne fabriquons pas de paillotes sur mesure.',
     ),
-    links: [link('La paillote Bora', '/paillotes-en-chaume/bora/'), link('Demander un prix', '/devis/')], next: ['modeles', 'structure'],
+    links: [link('La paillote Bora', '/paillotes-en-chaume/bora/'), link('Commander ou demander un devis', '/devis/')], next: ['modeles', 'structure'],
   },
   {
     id: 'commander', chip: 'Comment commander ?',
     keys: ['commander!', 'passer commande', 'passer une commande', 'acheter des tuiles', 'en ligne', 'panier'],
     html: p(
       'Les tuiles de chaume, cônes de faîtage, tuiles d’angle et faîtières se commandent en ligne, à l’unité : ajoutez-les au panier, indiquez l’adresse de livraison puis réglez par carte ou par virement.',
-      'La paillote Bora complète se commande sur demande : envoyez une demande de devis ou appelez-nous, nous établissons un prix et un délai.',
+      `La paillote Bora complète (${both(BORA_HT)}, hors livraison) se commande sur demande : envoyez une demande ou appelez-nous, nous vous confirmons le prix du transport et le délai.`,
     ),
     links: [link('Voir les tuiles', '/tuiles-de-chaume/'), link('Demander un devis', '/devis/')], next: ['prix', 'paiement'],
   },
