@@ -26,6 +26,7 @@ const GALLERY: Record<string, [string, string][]> = {
   tuile: [['tuile-de-chaume-standard', 'Tuile de chaume standard, 80 × 45 cm'], ['chaume-structure-acier', 'Tuiles posées sur la structure acier d’une Bora']],
   cone: [['realisation-bora-piscine', 'Cône de faîtage au sommet d’une Bora'], ['realisation-bora-jardin-piscine', 'Bora coiffée de son cône'], ['realisation-moorea-jardin', 'Cône de faîtage sur une Moorea']],
   angle: [['realisation-acapulco', 'Toit à pans d’une Acapulco, vu de dessous']],
+  pied: [['pied-paillote-photo', 'Le pied posé au sol']],
 };
 const gallery = GALLERY[p.id] ?? [];
 const full = (k: string) => u(`/images/${k}-${IMAGES[k].widths[IMAGES[k].widths.length - 1]}.webp`);
