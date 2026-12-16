@@ -1,0 +1,45 @@
+---
+// Teasing des deux accessoires bois à venir : table pique-nique ronde et tablette de mât.
+// Photos SEREPI des modèles d'origine ; dimensions tirées des fiches et factures d'origine, à confirmer pour la nouvelle série.
+import Img from './Img.astro';
+import { u } from '../lib/url';
+---
+<section class="sec lin soon" aria-labelledby="soon-t">
+  <div class="wrap">
+    <div class="head">
+      <span class="soon-tag">Bientôt disponible</span>
+      <h2 class="t" id="soon-t">Le bois arrive au pied de la paillote</h2>
+      <p>Deux accessoires en bois se préparent pour la paillote Bora : une table ronde avec ses assises et une tablette qui se fixe sur le mât. <span class="todo">[À VALIDER : dimensions définitives, prix et date de sortie]</span></p>
+    </div>
+    <div class="soon-grid">
+      <article class="soon-card">
+        <div class="soon-pics">
+          <figure class="main"><Img name="table-bois-paillote-jardin" alt="Table ronde en bois avec quatre assises, montée autour du mât d’une paillote en chaume" sizes="(max-width:900px) 100vw, 40vw" /><span class="soon-badge">Bientôt</span></figure>
+          <figure><Img name="table-bois-paillote-piscine" alt="Table ronde en bois sous une paillote en chaume, près d’une piscine" sizes="(max-width:900px) 50vw, 20vw" /></figure>
+          <figure><Img name="table-bois-paillote-haut" alt="Paillote en chaume et sa table en bois dans un jardin" sizes="(max-width:900px) 50vw, 20vw" /></figure>
+        </div>
+        <h3 class="t">La table ronde en bois</h3>
+        <p>Une table pique-nique qui s’enfile sur le mât de la paillote, avec quatre assises fixées au piètement. On s’installe à l’ombre du chaume, sans mobilier à ajouter.</p>
+        <ul class="soon-facts">
+          <li><b>Plateau</b> rond, environ 1 m de diamètre</li>
+          <li><b>Places</b> 4 assises</li>
+          <li><b>Emprise au sol</b> environ 1,75 × 1,75 m</li>
+          <li><b>Mât</b> Ø 100 mm, celui de la Bora</li>
+        </ul>
+      </article>
+      <article class="soon-card">
+        <div class="soon-pics one">
+          <figure class="main"><Img name="tablette-mat-paillote" alt="Tablettes rondes en bois fixées sur le mât de paillotes en chaume, au bord d’une piscine" sizes="(max-width:900px) 100vw, 40vw" /><span class="soon-badge">Bientôt</span></figure>
+        </div>
+        <h3 class="t">La tablette de mât</h3>
+        <p>Un petit plateau rond en bois qui se fixe directement sur le mât, à la hauteur voulue : de quoi poser un verre, un livre ou un téléphone à portée de transat.</p>
+        <ul class="soon-facts">
+          <li><b>Plateau</b> rond en pin, Ø 50 cm</li>
+          <li><b>Fixation</b> sur le mât, sans toucher au sol</li>
+          <li><b>Mât</b> Ø 100 mm, celui de la Bora</li>
+        </ul>
+      </article>
+    </div>
+    <div class="ctas soon-cta"><a class="btn solid" href={u('/devis/?projet=question')}>Être prévenu de la sortie</a><span class="small muted">Photos SEREPI des modèles d’origine.</span></div>
+  </div>
+</section>

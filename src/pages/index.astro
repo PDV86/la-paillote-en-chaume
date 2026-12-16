@@ -9,6 +9,7 @@ import Facts from '../components/Facts.astro';
 import Faq from '../components/Faq.astro';
 import KitBora from '../components/KitBora.astro';
 import Matiere from '../components/Matiere.astro';
+import Bientot from '../components/Bientot.astro';
 import { PRODUCTS, byId, ttc, eur } from '../data/catalogue';
 import { FAQ_ALL } from '../data/faq';
 import { SITE, REFS } from '../data/site';
@@ -100,6 +101,8 @@ const tier = t.tier!;
       </div>
     </div>
   </section>
+
+  <Bientot />
 
   <section class="pro-split" aria-labelledby="pros-t">
     <Img name="paillotes-bora-coucher-de-soleil" alt="Paillotes Bora en chaume sur une terrasse de bar de plage, au coucher du soleil" sizes="(max-width:900px) 100vw, 55vw" />
