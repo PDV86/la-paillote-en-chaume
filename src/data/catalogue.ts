@@ -36,7 +36,7 @@ export const PRODUCTS: Product[] = [
     spec: '80 × 45 cm · ép. 5 cm',
     pack: 'Vendue à l’unité · 4 tuiles ≈ 1 m²',
     per: 'la tuile',
-    unitHT: 23,
+    unitHT: 22.5, // 27 € TTC
     tier: { min: 12, unitHT: 19 },
     image: 'produit-tuile-standard',
     alt: 'Tuile de chaume standard en roseau, 80 × 45 cm, vue de face',
@@ -57,7 +57,7 @@ export const PRODUCTS: Product[] = [
     ],
     usage: 'Une paillote Bora (Ø 2 m) demande 8 tuiles standard et 1 cône de faîtage.',
     faq: [
-      ['Le prix est-il plus bas à partir de 12 tuiles ?', 'Oui. En dessous de 12 tuiles, la tuile standard est à 23 € HT. À partir de 12 tuiles, elle passe à 19 € HT, pour toutes les tuiles de la commande.'],
+      ['Le prix est-il plus bas à partir de 12 tuiles ?', 'Oui. En dessous de 12 tuiles, la tuile standard est à 22,50 € HT (27 € TTC). À partir de 12 tuiles, elle passe à 19 € HT, pour toutes les tuiles de la commande.'],
       ['Combien de tuiles pour ma paillote ?', 'Une Bora (Ø 2 m) demande 8 tuiles et 1 cône. Pour un autre toit, comptez environ 4 tuiles par m² de toiture mesurée en pente : le calculateur fait le compte.'],
     ],
   },

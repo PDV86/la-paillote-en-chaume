@@ -5,7 +5,7 @@ export type QA = readonly [string, string];
 
 export const FAQ_COMMANDE: QA[] = [
   ['Puis-je commander une paillote complète en ligne ?', 'Pas pour le moment. La paillote Bora se commande sur demande : appelez-nous ou envoyez une demande de devis, nous établissons un prix et un délai. La Moorea sera de nouveau proposée prochainement. Les tuiles de chaume, cônes de faîtage et tuiles d’angle se commandent en ligne et sont expédiés sous 8 jours.'],
-  ['Le prix de la tuile est-il plus bas à partir de 12 tuiles ?', 'Oui. La tuile de chaume standard est à 23 € HT l’unité en dessous de 12 tuiles, puis à 19 € HT à partir de 12 tuiles, pour toutes les tuiles de la commande.'],
+  ['Le prix de la tuile est-il plus bas à partir de 12 tuiles ?', 'Oui. La tuile de chaume standard est à 22,50 € HT (27 € TTC) l’unité en dessous de 12 tuiles, puis à 19 € HT à partir de 12 tuiles, pour toutes les tuiles de la commande.'],
   ['Les professionnels voient-ils les prix hors taxes ?', 'Oui. Le sélecteur « Pro » en haut de page affiche tous les prix hors taxes. La commande professionnelle demande la raison sociale et le numéro SIRET, et la facture fait apparaître la TVA. À partir de 4 paillotes, un devis dédié est établi.'],
   ['Comment puis-je payer ?', 'Par carte bancaire sur une page de paiement sécurisé, ou par virement. [À VALIDER : prestataire de paiement]'],
   ['Livrez-vous partout en France ?', 'Oui, France entière, Corse comprise. Les commandes sont expédiées sous 8 jours, sur palette filmée ; le délai de transport dépend ensuite de la destination. [À VALIDER : délai de transport et grille de frais de port par zone]'],
