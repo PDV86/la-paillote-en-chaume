@@ -1,7 +1,6 @@
 // Généré à partir des photos SEREPI (public/images/<nom>-<largeur>.webp).
 export const IMAGES: Record<string, { w: number; h: number; widths: number[] }> = {
   'bar-de-plage-paillotes-bora': { w: 2000, h: 1125, widths: [480, 960, 1600, 2000] },
-  'tuiles-de-chaume-gros-plan': { w: 900, h: 1125, widths: [480, 900] },
   'paillote-bora-piscine-vignette': { w: 900, h: 1125, widths: [480, 900] },
   'terrasse-bar-de-plage-paillotes': { w: 900, h: 1125, widths: [480, 900] },
   'renouvellement-avant': { w: 640, h: 800, widths: [480, 640] },
