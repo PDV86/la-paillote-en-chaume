@@ -17,11 +17,8 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
         run: |
           if [ -z "$LFTP_PASSWORD" ]; then echo "Secret OVH_FTP_PASSWORD absent"; exit 1; fi
-          lftp --env-password -u lapaillo sftp://ssh.cluster110.hosting.ovh.net -e "
-            set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20;
-            echo '--- racine'; cls -1 --sort=name;
-            echo '--- www'; cls -1 --sort=name www;
-            echo '--- www/cgi-bin'; cls -1 www/cgi-bin;
-            echo '--- www/pics (nombre de fichiers)'; cls -1 www/pics | wc -l;
-            echo '--- fichiers .htaccess'; cls -1 -a www | grep -i htaccess;
-            bye"
+          echo "Longueur du mot de passe : ${#LFTP_PASSWORD} caracteres"
+          echo "=== essai FTP (port 21, chiffre)"
+          lftp --env-password -u lapaillo ftp://ftp.cluster110.hosting.ovh.net -e "set ftp:ssl-force true; set ssl:verify-certificate no; set net:max-retries 1; set net:timeout 20; cls -1 --sort=name; echo '--- www'; cls -1 --sort=name www; echo '--- cgi-bin'; cls -1 www/cgi-bin; bye" || echo "FTP : echec"
+          echo "=== essai SFTP (port 22)"
+          lftp --env-password -u lapaillo sftp://ssh.cluster110.hosting.ovh.net -e "set sftp:auto-confirm yes; set net:max-retries 1; set net:timeout 20; cls -1 --sort=name; bye" || echo "SFTP : echec"
