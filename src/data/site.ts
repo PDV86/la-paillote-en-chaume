@@ -28,7 +28,7 @@ export const SITE = {
     siren: '330 726 795',
     rcs: 'Versailles',
     tvaNumber: 'FR86 330726795',
-    address: '[À COMPLÉTER : adresse du siège social]',
+    address: '14 rue de Péronne, 78500 Sartrouville',
     director: 'Bruno de Changy, gérant',
     host: 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France',
   },

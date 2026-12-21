@@ -34,7 +34,7 @@ dans `src/pages/` et `public/api/`, puis passer `SHOP` à `true`.
 - `public/images/` - photos SEREPI en WebP (480 à 2000 px).
 
 ## Mise en ligne (à faire le moment venu)
-1. Trancher la dernière mention à valider (adresse du siège dans les mentions légales).
+1. Plus aucune mention à valider (siège : Sartrouville, décidé le 21/12/2026). Reste à trancher le prix de la tuile.
 2. `npm run build` sans `PREVIEW` ni `BASE_PATH`, puis `npm run check -- --prod`.
 3. Déposer `dist/` chez l’hébergeur (Apache/PHP, ex. Hostinger comme Pépites de Vin) ; créer `api/config.php`.
 4. Copier le dossier `pics/` de l’ancien site (notices PDF) à la racine : leurs adresses ne changent pas.
