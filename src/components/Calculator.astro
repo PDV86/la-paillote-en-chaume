@@ -1,6 +1,7 @@
 ---
 import { MODELS, byId, ttc, eur } from '../data/catalogue';
 import { u } from '../lib/url';
+import { SHOP } from '../data/site';
 interface Props { id?: string; heading?: 'h2' | 'h3'; title?: string }
 const { id = 'calculateur', heading = 'h2', title = 'Combien de tuiles pour votre paillote ?' } = Astro.props;
 const H = heading;
@@ -26,7 +27,7 @@ const models = JSON.stringify(MODELS.map((m) => ({ id: m.id, name: m.name, tiles
   </div>
   <div class="out-col">
     <div class="out" data-calc-out aria-live="polite"><p class="small">Bora : 8 tuiles et 1 cône de faîtage.</p></div>
-    <button type="button" class="btn gold block" style="margin-top:14px" data-calc-add>Ajouter au panier</button>
+    {SHOP ? <button type="button" class="btn gold block" style="margin-top:14px" data-calc-add>Ajouter au panier</button> : <a class="btn gold block" style="margin-top:14px" href={u('/devis/?projet=renouvellement')}>Demander un devis pour cette quantité</a>}
     <p class="small" style="margin-top:12px">Un doute sur votre modèle ? <a href={u('/devis/?projet=identifier')}>Faites-le identifier par photo</a> ou voyez les <a href={u('/paillotes-en-chaume/anciens-modeles/')}>anciens modèles</a>.</p>
   </div>
 </div>

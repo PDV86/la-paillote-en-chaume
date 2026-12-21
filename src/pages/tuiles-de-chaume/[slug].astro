@@ -9,6 +9,7 @@ import { productLd, faqLd } from '../../lib/seo';
 import { rich, plain } from '../../lib/text';
 import { u } from '../../lib/url';
 import { IMAGES } from '../../data/images';
+import { SHOP } from '../../data/site';
 
 export function getStaticPaths() { return PRODUCTS.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props as { p: Product };
@@ -36,7 +37,7 @@ if (p.faq.length) ld.push(faqLd(p.faq));
   <div class="wrap" style="padding-top:28px"><Breadcrumbs crumbs={crumbs} /></div>
   <section class="sec tight" style="padding-top:24px"><div class="wrap pdp">
     <div class="media">
-      <div class="pic">{p.image ? <Img name={p.image} alt={p.alt} eager sizes="(max-width:860px) 100vw, 45vw" /> : <span class="muted">Photo à venir <span class="todo">[À COMPLÉTER : photo]</span></span>}</div>
+      <div class="pic">{p.image ? <Img name={p.image} alt={p.alt} eager sizes="(max-width:860px) 100vw, 45vw" /> : <span class="muted">Photo à venir</span>}</div>
       {gallery.length > 0 && <>
         <div class="thumbs" data-lb-group>{gallery.map(([k, cap]) => <button type="button" data-full={full(k)} data-cap={`${cap} · photo SEREPI`} data-cap-html={`${cap} · photo SEREPI`}><Img name={k} alt={cap} sizes="(max-width:860px) 33vw, 14vw" /></button>)}</div>
         <p class="thumbs-cap">En situation, photos SEREPI</p>
@@ -50,13 +51,13 @@ if (p.faq.length) ld.push(faqLd(p.faq));
           <>
             <div class="price"><b data-ht={p.unitHT} data-per={p.per}>{eur(ttc(p.unitHT))} TTC · {p.per}</b><span data-ht-alt={p.unitHT}>soit {eur(p.unitHT)} HT</span></div>
             {p.tier && <div class="tier"><span>Dès {p.tier.min} tuiles, pour toute la commande&#160;:</span><b data-ht-short={p.tier.unitHT}>{eur(ttc(p.tier.unitHT))} TTC</b><i>−{pct}&#160;%</i></div>}
-            <div class="row">
+            {SHOP ? <><div class="row">
               <div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><input type="number" min="1" max="999" value={p.tier ? p.tier.min : 1} aria-label="Quantité" inputmode="numeric" /><button type="button" data-step="1" aria-label="Plus">+</button></div>
               <button type="button" class="btn solid" data-add={p.id}>Ajouter au panier</button>
             </div>
             {p.tier && <p class="small muted" style="margin-top:10px" data-line-total></p>}
-            <p class="added" data-added></p>
-            <p class="small muted">{p.pack} · Expédition sous 8 jours sur palette filmée · Livraison <span class="todo">[À VALIDER : grille]</span></p>
+            <p class="added" data-added></p></> : <div class="row"><a class="btn solid" href={u('/devis/')}>Demander un devis</a></div>}
+            <p class="small muted">{p.pack} · Expédition sous 8 jours sur palette filmée · Prix du transport confirmé sur devis</p>
           </>
         ) : (
           <>

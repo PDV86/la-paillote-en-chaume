@@ -21,7 +21,6 @@ const steps = [
   <p>Sur une structure de paillote métallique, les tuiles s’accrochent par leurs crochets en nylon. Sur une charpente en bois, elles peuvent aussi être clouées ou agrafées.</p>
   <h2 class="t">Les six étapes de la pose</h2>
   <ol class="steps" style="list-style:none;padding:0">{steps.map((s, i) => <li id={`etape-${i + 1}`}><b>{s.name}</b>{s.text}</li>)}</ol>
-  <p><span class="todo">[À VALIDER : dernière rangée en tuiles plus denses, repérées par des attaches blanches, comme dans l’ancienne notice ?]</span></p>
   <h2 class="t">Renouveler un chaume existant</h2>
   <p>Pour changer un chaume usé, retirez les anciennes tuiles et le cône : la structure reste en place. Posez ensuite les tuiles neuves en suivant les mêmes étapes. Voir <a href={u('/renouvellement-chaume/')}>le renouvellement du chaume</a>.</p>
   <h2 class="t">La notice d’origine</h2>

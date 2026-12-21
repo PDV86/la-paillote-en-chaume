@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { SITE, FOOTER_LINKS } from '../data/site';
+import { SITE, FOOTER_LINKS, SHOP } from '../data/site';
 import { u } from '../lib/url';
 import { rich } from '../lib/text';
 const half = Math.ceil(FOOTER_LINKS.length / 2);
@@ -10,7 +10,7 @@ const half = Math.ceil(FOOTER_LINKS.length / 2);
     <div class="cols">
       <div>
         <Logo variant="clair" width={160} />
-        <p style="margin-top:16px;max-width:380px">SEREPI fournit {SITE.since} des paillotes en chaume à monter soi-même et les tuiles de chaume naturel pour renouveler la couverture de votre paillote. Vente en ligne aux particuliers et aux professionnels.</p>
+        <p style="margin-top:16px;max-width:380px">SEREPI fournit {SITE.since} des paillotes en chaume à monter soi-même et les tuiles de chaume naturel pour renouveler la couverture de votre paillote. Vente à distance, sur devis, aux particuliers et aux professionnels.</p>
         <p style="margin-top:14px"><a href={`tel:${SITE.telIntl}`}>{SITE.tel}</a><br />{SITE.area}</p>
       </div>
       <div><h2>Le site</h2><ul>{FOOTER_LINKS.slice(0, half).map((l) => <li><a href={u(l.path)}>{l.label}</a></li>)}</ul></div>
@@ -19,7 +19,7 @@ const half = Math.ceil(FOOTER_LINKS.length / 2);
     <div class="legal">
       <span>© SEREPI · La paillote en chaume</span>
       <a href={u('/mentions-legales/')}>Mentions légales</a>
-      <a href={u('/cgv/')}>Conditions générales de vente</a>
+      {SHOP && <a href={u('/cgv/')}>Conditions générales de vente</a>}
       <a href={u('/confidentialite/')}>Confidentialité</a>
     </div>
   </div>

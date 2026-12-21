@@ -14,7 +14,7 @@ const faq = [FAQ_CHAUME[0], FAQ_CHAUME[3], FAQ_CHAUME[1], FAQ_CHAUME[2], FAQ_CHA
 const steps = [
   { name: 'Identifier le toit', text: 'Notez le modèle de la paillote ou mesurez la surface de toiture en pente. Toit rond : tuiles standard et cône. Toit à pans : tuiles d’angle sur les arêtes. Toit à deux pans : faîtières en V.' },
   { name: 'Calculer les quantités', text: 'Une Bora demande 8 tuiles et 1 cône. Pour un autre toit, comptez environ 4 tuiles par m² de toiture.' },
-  { name: 'Commander en ligne', text: 'Les tuiles, cônes et tuiles d’angle sont vendus à l’unité, avec un prix dégressif dès 12 tuiles, et expédiés sous 8 jours.' },
+  { name: 'Demander un devis', text: 'Les tuiles, cônes et tuiles d’angle sont vendus à l’unité, avec un prix dégressif dès 12 tuiles. Le devis indique le prix du transport ; l’expédition suit sous 8 jours.' },
   { name: 'Déposer l’ancien chaume', text: 'Retirez les anciennes tuiles et le cône ; la structure reste en place.' },
   { name: 'Poser les tuiles neuves', text: 'Posez les rangées du bas vers le haut, par crochets en nylon, clous ou agrafes, puis coiffez le sommet du cône de faîtage.' },
 ];
@@ -35,9 +35,8 @@ const steps = [
         <li><b>Toit à plusieurs pans</b><span>Acapulco, toit à arêtes : tuiles standard, <a href={u('/tuiles-de-chaume/tuile-d-angle/')}>tuiles d’angle</a> sur les arêtes et 1 cône</span></li>
         <li><b>Toit à deux pans</b><span>Faîtage horizontal : tuiles standard et <a href={u('/tuiles-de-chaume/faitiere-en-v/')}>faîtières en V</a></span></li>
       </ul>
-      <p class="small" style="margin-top:10px"><span class="todo">[À VALIDER : règles de pose par type de toit]</span></p>
       <KitBora />
-      <div class="notice" style="margin-top:18px"><b>Vous ne connaissez pas le modèle ?</b> Envoyez-nous une photo de votre paillote : nous identifions le modèle, les pièces et la quantité, puis vous commandez en ligne. <a href={u('/devis/?projet=identifier')}>Faire identifier ma paillote</a> · <a href={u('/paillotes-en-chaume/anciens-modeles/')}>Anciens modèles</a></div>
+      <div class="notice" style="margin-top:18px"><b>Vous ne connaissez pas le modèle ?</b> Envoyez-nous une photo de votre paillote : nous identifions le modèle, les pièces et la quantité, et nous vous envoyons un devis. <a href={u('/devis/?projet=identifier')}>Faire identifier ma paillote</a> · <a href={u('/paillotes-en-chaume/anciens-modeles/')}>Anciens modèles</a></div>
     </div>
   </div></section>
   <section class="sec creme" id="calcul"><div class="wrap"><Calculator heading="h2" title="Calculez le chaume de votre paillote" /></div></section>

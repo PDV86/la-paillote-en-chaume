@@ -11,7 +11,7 @@ const full = (k: string) => u(`/images/${k}-${IMAGES[k].widths[IMAGES[k].widths.
 ---
 <div class:list={['wall', { mosaic }]} data-lb-group>
   {items.map((w, i) => (
-    <button type="button" class="wcell" data-full={full(w.img)} data-cap={`${w.title} · photo SEREPI`} data-cap-html={`${w.title} · photo SEREPI ${w.todo ? `<span class="todo">${w.todo}</span>` : ''}`}>
+    <button type="button" class="wcell" data-full={full(w.img)} data-cap={`${w.title} · photo SEREPI`} data-cap-html={`${w.title} · photo SEREPI`}>
       <Img name={w.img} alt={w.title} sizes={mosaic && i === 0 ? '(max-width:900px) 100vw, 50vw' : '(max-width:560px) 50vw, (max-width:900px) 33vw, 25vw'} />
       {!mosaic && <span>{w.title}</span>}
     </button>

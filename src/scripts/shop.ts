@@ -73,7 +73,7 @@ function totalsHTML(): string {
   const main = mode === 'pro'
     ? `<div class="sumline"><span>Total HT</span><b>${fmt(t.ht)}</b></div><div class="sumline small muted"><span>TVA 20 %</span><span>${fmt(t.tva)}</span></div><div class="sumline big"><span>Total TTC</span><span>${fmt(t.ttc)}</span></div>`
     : `<div class="sumline big"><span>Total TTC</span><span>${fmt(t.ttc)}</span></div><div class="sumline small muted"><span>dont TVA 20 %</span><span>${fmt(t.tva)}</span></div>`;
-  return main + `<div class="sumline small"><span>Livraison</span><span>${todo('[À VALIDER : grille de frais de port]')}</span></div><p class="small muted">Expédition sous 8 jours sur palette filmée. Hors de France : livraison possible partout, sur devis.</p>`;
+  return main + `<div class="sumline small"><span>Livraison</span><span>sur devis</span></div><p class="small muted">Expédition sous 8 jours sur palette filmée. Hors de France : livraison possible partout, sur devis.</p>`;
 }
 function renderCart() {
   const t = totals();
@@ -144,7 +144,7 @@ function renderCalc() {
     if (s.mode === 'model') {
       const m = models.find((x) => x.id === s.model);
       if (m && m.tiles) { tiles = m.tiles; note = `${m.name} : ${m.tiles} tuiles et ${m.cones} cône de faîtage.`; }
-      else note = m ? `${m.name} : ${todo('[À COMPLÉTER : nombre de tuiles]')} <a href="${DATA.base}devis/?projet=identifier">Envoyez-nous une photo</a>, nous vous indiquons la quantité.` + ` <a href="${DATA.base}paillotes-en-chaume/anciens-modeles/">Voir les anciens modèles</a>` : `Autre modèle : <a href="${DATA.base}devis/?projet=identifier">envoyez-nous une photo de votre paillote</a>, nous vous indiquons les pièces et la quantité exactes. Pour un toit rond, vous pouvez aussi partir de la surface du toit.`;
+      else note = m ? `${m.name} : <a href="${DATA.base}devis/?projet=identifier">Envoyez-nous une photo</a>, nous vous indiquons la quantité.` + ` <a href="${DATA.base}paillotes-en-chaume/anciens-modeles/">Voir les anciens modèles</a>` : `Autre modèle : <a href="${DATA.base}devis/?projet=identifier">envoyez-nous une photo de votre paillote</a>, nous vous indiquons les pièces et la quantité exactes. Pour un toit rond, vous pouvez aussi partir de la surface du toit.`;
     } else {
       const v = Number(($<HTMLInputElement>('[data-calc-surface]', root)!).value.replace(',', '.'));
       if (v > 0) { tiles = Math.ceil(v * 4); note = `Estimation : ${v.toLocaleString('fr-FR')} m² × 4 tuiles par m² = ${tiles} tuiles. <a href="${DATA.base}devis/">Faire vérifier ma toiture</a>`; } else note = 'Indiquez une surface supérieure à 0 m².';
@@ -164,7 +164,7 @@ function renderCalc() {
         : '') +
       (tiles && tile.tier && tiles >= tile.tier.min ? `<p class="nudge">Prix dégressif appliqué dès ${tile.tier.min} tuiles.</p>` : '') +
       (cones ? `<div class="line"><span>${cones} cône de faîtage Ø 85 cm</span><b>${show((cone.unitHT ?? 0) * cones)}</b></div>` : '') +
-      `<div class="line total"><span>Total ${mode === 'pro' ? 'HT' : 'TTC'}</span><b>${show(ht)}</b></div><p class="small muted">${mode === 'pro' ? 'soit ' + fmt(ttc(ht)) + ' TTC' : 'soit ' + fmt(ht) + ' HT'}, livraison en sus ${todo('[À VALIDER : grille]')}</p>`;
+      `<div class="line total"><span>Total ${mode === 'pro' ? 'HT' : 'TTC'}</span><b>${show(ht)}</b></div><p class="small muted">${mode === 'pro' ? 'soit ' + fmt(ttc(ht)) + ' TTC' : 'soit ' + fmt(ht) + ' HT'}, hors transport (confirmé sur devis)</p>`;
     root.dataset.tiles = String(tiles || 0); root.dataset.cones = String(cones); root.dataset.ready = '1';
   });
 }
@@ -226,7 +226,7 @@ co?.addEventListener('submit', async (e) => {
   const fd = Object.fromEntries(new FormData(co).entries());
   const payload = { client: mode, customer: fd, lines: cart };
   const done = $('[data-done]')!;
-  if (DATA.preview) { co.dataset.sent = '1'; co.hidden = true; done.hidden = false; done.innerHTML = `<h2 class="t" style="font-size:22px">Commande de test enregistrée</h2><p>Version de test : aucune commande n’est transmise et aucun paiement n’est demandé.</p><p class="small muted">En production, le paiement par carte s’ouvre sur une page sécurisée ${todo('[À VALIDER : prestataire de paiement]')} ; le virement affiche les coordonnées bancaires ${todo('[À COMPLÉTER : RIB]')}.</p>`; done.scrollIntoView({ block: 'center' }); return; }
+  if (DATA.preview) { co.dataset.sent = '1'; co.hidden = true; done.hidden = false; done.innerHTML = `<h2 class="t" style="font-size:22px">Commande de test enregistrée</h2><p>Version de test : aucune commande n’est transmise et aucun paiement n’est demandé.</p><p class="small muted">En production, le paiement par carte s’ouvre sur une page sécurisée (prestataire à choisir) ; le virement affiche les coordonnées bancaires (coordonnées bancaires à renseigner).</p>`; done.scrollIntoView({ block: 'center' }); return; }
   try {
     const r = await fetch(co.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
     const j = await r.json();

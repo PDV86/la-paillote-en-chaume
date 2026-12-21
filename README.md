@@ -4,9 +4,15 @@ Site de SEREPI - La paillote en chaume : boutique de tuiles de chaume (particuli
 paillotes Bora et Moorea, renouvellement du chaume, guides, devis. Site statique Astro + TypeScript,
 construit pour le référencement Google (SEO) et les moteurs IA (GEO), sur le modèle de pepitesdevin-site.
 
-**Version de test** : https://pdv86.github.io/la-paillote-en-chaume/ - publiée automatiquement à chaque modification
-de `main` (`.github/workflows/pages.yml`). Non indexée, commandes et formulaires simulés.
-Les mentions en jaune « [À VALIDER] » / « [À COMPLÉTER] » restent à trancher avant la mise en ligne.
+**Version de test** : https://pdv86.github.io/la-paillote-en-chaume/ (branche `main`) et https://pdv86.github.io/la-paillote-en-chaume/bis/
+(branche `version-bis`), publiées automatiquement (`.github/workflows/pages.yml`). Non indexées, formulaires simulés.
+Les mentions en jaune « à valider » / « à compléter » restent à trancher avant la mise en ligne.
+
+**Version sans boutique (branche `version-bis`, 21/12/2026)** : `SHOP = false` dans `src/data/site.ts`. Le site présente les produits
+et les prix ; la commande passe par une demande de devis (transport confirmé sur devis, règlement par virement). Panier, commande,
+paiement et CGV sont gardés dans `src/boutique-en-attente/` (pages `panier`, `commande`, `commande-confirmee`, `cgv` et `commande.php`).
+Pour rouvrir la boutique : arrêter la grille de frais de port, choisir le prestataire de paiement, rédiger les CGV, remettre ces fichiers
+dans `src/pages/` et `public/api/`, puis passer `SHOP` à `true`.
 
 ## Commandes
 - `npm install` puis `npm run build` → `dist/` prêt à déposer (sitemap, robots, llms.txt, `.htaccess`, renvois des anciennes pages).
@@ -23,13 +29,14 @@ Les mentions en jaune « [À VALIDER] » / « [À COMPLÉTER] » restent à tran
   expédition, retours 14 jours), FAQPage, HowTo, Article, ItemList.
 - `src/scripts/shop.ts` - affichage TTC/HT, panier, calculateur, visionneuse, formulaires.
 - `public/_redirects` - anciennes pages `.htm` → nouvelles adresses (301). `scripts/build-htaccess.mjs` en tire `.htaccess`.
-- `public/api/` - `devis.php` (demande par e-mail avec photos) et `commande.php` (Stripe Checkout ou virement),
-  secrets dans `config.php` (non versionné, modèle `config.example.php`).
+- `public/api/` - `devis.php` (demande par e-mail avec photos) ; réglages dans `config.php` (non versionné, modèle `config.example.php`).
+  `mail_from` doit être une adresse du domaine : Outlook refuse les mails signés par le serveur d'hébergement (constat du 21/12/2026).
 - `public/images/` - photos SEREPI en WebP (480 à 2000 px).
 
 ## Mise en ligne (à faire le moment venu)
-1. Trancher les mentions à valider, rédiger les CGV et les mentions légales, arrêter la grille de frais de port.
+1. Trancher la dernière mention à valider (adresse du siège dans les mentions légales).
 2. `npm run build` sans `PREVIEW` ni `BASE_PATH`, puis `npm run check -- --prod`.
 3. Déposer `dist/` chez l’hébergeur (Apache/PHP, ex. Hostinger comme Pépites de Vin) ; créer `api/config.php`.
 4. Copier le dossier `pics/` de l’ancien site (notices PDF) à la racine : leurs adresses ne changent pas.
 5. Search Console : soumettre `sitemap.xml`, vérifier les redirections des anciennes pages `.htm`.
+6. Remplir le formulaire de devis avec une demande marquée TEST et vérifier qu'elle arrive dans la boîte de réception de serepi@outlook.fr.

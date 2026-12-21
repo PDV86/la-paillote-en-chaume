@@ -1,5 +1,9 @@
-// Coordonnées et réglages généraux. Toute valeur entre crochets « [À VALIDER] » / « [À COMPLÉTER] »
+// Coordonnées et réglages généraux. Toute valeur entre crochets « à valider » / « à compléter »
 // s'affiche en jaune sur le site de test et bloque la mise en production (npm run check -- --prod).
+
+/** Boutique en ligne (panier, commande, paiement). false : le site présente les produits et les prix, la commande passe par une demande de devis.
+ *  Pour rouvrir la boutique : passer à true et remettre dans src/pages/ et public/api/ les fichiers gardés dans src/boutique-en-attente/. */
+export const SHOP = false;
 
 export const SITE = {
   url: 'https://www.la-paillote-en-chaume.com',
@@ -12,24 +16,21 @@ export const SITE = {
   tel: '06 37 10 94 63',
   telIntl: '+33637109463',
   email: 'info@la-paillote-en-chaume.com',
-  emailTodo: '[À VALIDER : adresse e-mail qui reçoit les commandes]',
-  hours: '[À VALIDER : horaires de réponse]',
   // Entreprise sans adresse affichée (livraison uniquement), comme sur la fiche Google.
   area: 'Livraison France entière, Corse comprise',
   ogImage: '/images/og-la-paillote-en-chaume.jpg',
   logo: '/images/logo-serepi.png',
-  googleProfile: '', // [À COMPLÉTER : lien de la fiche Google]
+  googleProfile: '', // lien de la fiche Google, à renseigner quand elle sera vérifiée
   tva: 0.2,
   shipDelay: 'expédiées sous 8 jours',
   legal: {
-    form: '[À COMPLÉTER : forme juridique et capital]',
-    siren: '[À COMPLÉTER : SIREN]',
-    rcs: '[À COMPLÉTER : RCS]',
-    tvaNumber: '[À COMPLÉTER : n° de TVA intracommunautaire]',
+    form: 'société à responsabilité limitée au capital de 7 622,45 €',
+    siren: '330 726 795',
+    rcs: 'Versailles',
+    tvaNumber: 'FR86 330726795',
     address: '[À COMPLÉTER : adresse du siège social]',
-    director: '[À COMPLÉTER : directeur de la publication]',
-    host: '[À COMPLÉTER : hébergeur]',
-    mediator: '[À COMPLÉTER : médiateur de la consommation]',
+    director: 'Bruno de Changy, gérant',
+    host: 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France',
   },
 } as const;
 

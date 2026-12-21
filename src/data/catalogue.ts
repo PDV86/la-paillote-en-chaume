@@ -110,7 +110,7 @@ export const PRODUCTS: Product[] = [
       ['Matière', 'Roseau Thamnochortus d’Afrique du Sud'],
       ['Usage', 'Arêtes des toits à plusieurs pans'],
     ],
-    usage: 'Une tuile d’angle par rangée et par arête. [À VALIDER : règle de pose]',
+    usage: 'Une tuile d’angle par rangée et par arête.',
     faq: [],
   },
   {
@@ -132,7 +132,7 @@ export const PRODUCTS: Product[] = [
       ['Matière', 'Roseau Thamnochortus d’Afrique du Sud'],
       ['Usage', 'Faîtage horizontal des toits à deux pans'],
     ],
-    usage: 'Le nombre de faîtières dépend de la longueur du faîtage. [À VALIDER : règle de pose]',
+    usage: 'Le nombre de faîtières dépend de la longueur du faîtage.',
     faq: [],
   },
   {
@@ -161,7 +161,7 @@ export const PRODUCTS: Product[] = [
       ['Fixation au sol', '4 perçages Ø 8,5 mm'],
       ['Finition', 'Acier thermolaqué brun'],
     ],
-    usage: 'Un pied par paillote Bora. Version pour mât Ø 120 mm (Moorea) sur demande. Visuel principal : image de synthèse réalisée d’après le plan de fabrication. [À VALIDER : caractéristiques de la nouvelle série]',
+    usage: 'Un pied par paillote Bora. Version pour mât Ø 120 mm (Moorea) sur demande. Visuel principal : image de synthèse réalisée d’après le plan de fabrication.',
     faq: [
       ['Faut-il creuser pour installer la paillote ?', 'Pas avec le pied en acier : la platine se fixe sur une dalle ou une terrasse et le mât s’emboîte dans le fourreau. Sans pied, le mât se scelle au béton dans un trou de fondation.'],
     ],
@@ -183,8 +183,7 @@ export const unitPrice = (p: Product, qty: number) => (p.tier && qty >= p.tier.m
 export const ttc = (ht: number) => Math.round(ht * (1 + TVA) * 100) / 100;
 export const eur = (n: number) => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 
-/** Frais de port : la grille par zone n'est pas encore arrêtée (classeur « SEREPI_frais_de_livraison.xlsx »). */
+/** Frais de port : la grille par zone n'est pas encore arrêtée (classeur « SEREPI_frais_de_livraison.xlsx »). Le transport est confirmé sur devis. */
 export const SHIPPING = {
   ready: false,
-  todo: '[À VALIDER : grille de frais de port par zone]',
 };

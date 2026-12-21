@@ -4,6 +4,7 @@ import type { Product } from '../data/catalogue';
 import { ttc, eur } from '../data/catalogue';
 import { u } from '../lib/url';
 import { rich } from '../lib/text';
+import { SHOP } from '../data/site';
 interface Props { p: Product; level?: 'h2' | 'h3' }
 const { p, level = 'h3' } = Astro.props;
 const H = level;
@@ -18,10 +19,10 @@ const pct = p.tier && p.unitHT ? Math.round((1 - p.tier.unitHT / p.unitHT) * 100
     <>
       <div class="price"><b data-ht={p.unitHT} data-per={p.per}>{eur(ttc(p.unitHT))} TTC · {p.per}</b><span data-ht-alt={p.unitHT}>soit {eur(p.unitHT)} HT</span></div>
       {p.tier && <div class="tier"><span>Dès {p.tier.min} tuiles&#160;:</span><b data-ht-short={p.tier.unitHT}>{eur(ttc(p.tier.unitHT))} TTC</b><i>−{pct}&#160;%</i></div>}
-      <div class="actions" data-buy>
+      {SHOP ? <div class="actions" data-buy>
         <div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><input type="number" min="1" max="999" value="1" aria-label={`Quantité de ${p.name}`} inputmode="numeric" /><button type="button" data-step="1" aria-label="Plus">+</button></div>
         <button type="button" class="btn solid sm" data-add={p.id}>Ajouter</button>
-      </div>
+      </div> : <div class="actions"><a class="btn solid sm" href={u('/devis/')}>Demander un devis</a></div>}
     </>
   ) : (
     <>

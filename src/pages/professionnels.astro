@@ -12,19 +12,19 @@ const path = '/professionnels/';
 const faq = [FAQ_COMMANDE[2], FAQ_PAILLOTE[1], FAQ_COMMANDE[4], FAQ_COMMANDE[3]];
 ---
 <Base title="Paillotes en chaume pour campings, plages et hôtels | SEREPI" description="Paillotes et tuiles de chaume pour campings, bars de plage, parcs, résidences et golfs : prix HT, tuiles de rechange sous 8 jours, devis pour équiper un site." path={path} crumbs={[{ name: 'Professionnels', path }]} ld={[faqLd(faq), { '@type': 'Service', name: 'Paillotes en chaume pour les professionnels', serviceType: 'Fourniture de paillotes et de tuiles de chaume', provider: { '@id': `${SITE.url}/#organization` }, areaServed: { '@type': 'Country', name: 'France' }, audience: { '@type': 'BusinessAudience', name: 'Campings, bars de plage, parcs de loisirs, résidences hôtelières, golfs' } }]}>
-  <PageHead crumbs={[{ name: 'Professionnels', path }]} title="Paillotes en chaume pour les professionnels" lead="Campings, bars de plage, parcs de loisirs, résidences hôtelières, golfs : SEREPI fournit des paillotes complètes et les tuiles de chaume pour renouveler les toitures existantes. Les tuiles de remplacement se commandent en ligne, prix hors taxes affichés ; pour équiper un site, nous établissons un devis selon le volume.">
+  <PageHead crumbs={[{ name: 'Professionnels', path }]} title="Paillotes en chaume pour les professionnels" lead="Campings, bars de plage, parcs de loisirs, résidences hôtelières, golfs : SEREPI fournit des paillotes complètes et les tuiles de chaume pour renouveler les toitures existantes. Les prix des tuiles de remplacement sont affichés hors taxes ; pour équiper un site, nous établissons un devis selon le volume.">
     <Facts label="Commander en tant que professionnel" rows={[
       ['Prix', 'Hors taxes sur tout le site : choisissez « Pro » en haut de page'],
-      ['Tuiles de remplacement', 'En ligne, à l’unité, expédiées sous 8 jours'],
+      ['Tuiles de remplacement', 'À l’unité, sur devis, expédiées sous 8 jours'],
       ['Équipement d’un site', 'Devis conseillé pour équiper un site, sans minimum de quantité'],
       ['Facturation', 'Raison sociale et SIRET à la commande, facture avec TVA'],
-      ['Paiement', 'Carte bancaire ou virement [À VALIDER : prestataire de paiement]'],
+      ['Paiement', 'Par virement, à l’acceptation du devis'],
     ]} />
     <div class="ctas" style="margin-top:26px"><a class="btn gold" href={u('/devis/?profil=pro')}>Demander un devis professionnel</a><a class="arrow" href={u('/tuiles-de-chaume/')}>Commander des tuiles</a></div>
   </PageHead>
 
   <section class="sec tight"><div class="wrap two">
-    <figure class="figure"><Img name="paillote-terrasse-oliviers" alt="Paillote en chaume sur une terrasse en bois, au milieu des oliviers" sizes="(max-width:900px) 100vw, 50vw" /><figcaption>Paillote sur une terrasse en bois, photo SEREPI <span class="todo">[À VALIDER : lieu]</span></figcaption></figure>
+    <figure class="figure"><Img name="paillote-terrasse-oliviers" alt="Paillote en chaume sur une terrasse en bois, au milieu des oliviers" sizes="(max-width:900px) 100vw, 50vw" /><figcaption>Paillote sur une terrasse en bois, photo SEREPI</figcaption></figure>
     <div>
       <h2 class="t">Un devis établi pour votre site</h2>
       <p>Indiquez le type d’établissement, les modèles et les quantités, le lieu de livraison et la date souhaitée ; joignez si possible des photos de l’emplacement. Nous répondons avec un tarif et un délai adaptés à votre volume.</p>
@@ -54,13 +54,13 @@ const faq = [FAQ_COMMANDE[2], FAQ_PAILLOTE[1], FAQ_COMMANDE[4], FAQ_COMMANDE[3]]
     <div>
       <h2 class="t">Ils ont équipé leurs sites</h2>
       <ul class="refs" style="margin-top:20px">{REFS.map((r) => <li>{r}</li>)}</ul>
-      <p class="small muted" style="margin-top:16px">Références clients du site actuel <span class="todo">[À VALIDER : références toujours d’actualité et accord pour les citer]</span></p>
+      <p class="small muted" style="margin-top:16px">Références clients du site actuel</p>
     </div>
     <div>
       <h2 class="t">Comment ça se passe</h2>
       <ol class="steps" style="margin-top:20px">
-        <li><b>Prix hors taxes</b>Sélectionnez « Pro » : tous les prix du site passent en HT, panier compris.</li>
-        <li><b>Commande en ligne</b>Tuiles, cônes et tuiles d’angle : raison sociale et SIRET à la commande, facture avec TVA.</li>
+        <li><b>Prix hors taxes</b>Sélectionnez « Pro » : tous les prix du site passent en HT.</li>
+        <li><b>Commande sur devis</b>Tuiles, cônes et tuiles d’angle : devis transport compris, raison sociale et SIRET à la commande, facture avec TVA.</li>
         <li><b>Projet d’équipement</b>Paillotes complètes ou gros volumes : demande de devis, réponse avec tarif et délai.</li>
       </ol>
     </div>

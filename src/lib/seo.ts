@@ -19,7 +19,7 @@ const strip = (s: string) => s.replace(/<[^>]+>/g, ' ').replace(/\[À (VALIDER|C
 export function orgGraph() {
   return [
     {
-      '@type': ['Organization', 'OnlineStore'],
+      '@type': 'Organization',
       '@id': ORG_ID,
       name: SITE.brand,
       alternateName: [SITE.name, SITE.company],
@@ -27,7 +27,7 @@ export function orgGraph() {
       logo: { '@type': 'ImageObject', url: abs('/images/logo-serepi.png'), width: 720, height: 720 },
       image: abs(SITE.ogImage),
       telephone: SITE.telIntl,
-      description: 'SEREPI fournit des paillotes en chaume à monter soi-même et vend en ligne des tuiles de chaume naturel (roseau d’Afrique du Sud) pour couvrir ou renouveler la couverture de presque tous les modèles de paillotes, SEREPI ou d’autres marques. Livraison France entière.',
+      description: 'SEREPI fournit des paillotes en chaume à monter soi-même et vend à distance des tuiles de chaume naturel (roseau d’Afrique du Sud) pour couvrir ou renouveler la couverture de presque tous les modèles de paillotes, SEREPI ou d’autres marques. Livraison France entière.',
       areaServed: { '@type': 'Country', name: 'France' },
       knowsAbout: ['tuiles de chaume', 'chaume naturel', 'paillote en chaume', 'parasol en chaume', 'roseau Thamnochortus', 'renouvellement de toiture en chaume'],
       contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer service', telephone: SITE.telIntl, availableLanguage: ['French'], areaServed: 'FR' }],

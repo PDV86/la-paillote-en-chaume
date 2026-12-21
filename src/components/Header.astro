@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { NAV, SITE } from '../data/site';
+import { NAV, SITE, SHOP } from '../data/site';
 import { u } from '../lib/url';
 interface Props { current: string; over?: boolean }
 const { current } = Astro.props;
@@ -24,7 +24,7 @@ const burgerIcon = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden=
     <Logo width={136} eager />
     <div class="side r">
       <nav class="mainnav" aria-label="Navigation principale (suite)">{right.map((n) => <a href={u(n.path)} aria-current={cur(n.path)}>{n.label}</a>)}</nav>
-      <button type="button" class="ibtn" data-open-cart aria-label="Ouvrir le panier"><Fragment set:html={cartIcon} /><span class="cart-count" data-cart-count data-n="0">0</span></button>
+      {SHOP && <button type="button" class="ibtn" data-open-cart aria-label="Ouvrir le panier"><Fragment set:html={cartIcon} /><span class="cart-count" data-cart-count data-n="0">0</span></button>}
     </div>
   </div>
 </header>
@@ -37,7 +37,7 @@ const burgerIcon = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden=
     <a href={u('/')} class="sym" tabindex="-1" aria-label="Accueil"><img src={u('/images/symbole-serepi.svg')} width="56" height="30" alt="" /></a>
     <div class="side r">
       <nav class="mainnav">{right.map((n) => <a href={u(n.path)} tabindex="-1" aria-current={cur(n.path)}>{n.label}</a>)}</nav>
-      <button type="button" class="ibtn" data-open-cart aria-label="Ouvrir le panier" tabindex="-1"><Fragment set:html={cartIcon} /><span class="cart-count" data-cart-count data-n="0">0</span></button>
+      {SHOP && <button type="button" class="ibtn" data-open-cart aria-label="Ouvrir le panier" tabindex="-1"><Fragment set:html={cartIcon} /><span class="cart-count" data-cart-count data-n="0">0</span></button>}
     </div>
   </div>
 </div>
@@ -50,5 +50,5 @@ const burgerIcon = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden=
     <li><a href={u('/faq/')}>Questions fréquentes</a></li>
     <li><a href={u('/contact/')}>Contact</a></li>
   </ul>
-  <div class="ctas"><a class="btn gold" href={u('/tuiles-de-chaume/')}>Commander des tuiles</a><a class="btn line" href={`tel:${SITE.telIntl}`}>{SITE.tel}</a></div>
+  <div class="ctas">{SHOP ? <a class="btn gold" href={u('/tuiles-de-chaume/')}>Commander des tuiles</a> : <a class="btn gold" href={u('/devis/')}>Demander un devis</a>}<a class="btn line" href={`tel:${SITE.telIntl}`}>{SITE.tel}</a></div>
 </nav>

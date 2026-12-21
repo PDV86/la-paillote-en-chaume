@@ -7,7 +7,7 @@ type Intent = { id: string; chip: string; keys: string[]; html: string; links: L
 type Model = { id: string; name: string; diam: string; tiles: number | null; cones: number };
 type Data = {
   hello: string; start: string[]; fallback: string; fallbackLinks: Link[]; fallbackNext: string[];
-  tva: number; perM2: number; tile: { unitHT: number; tierMin: number; tierHT: number }; coneHT: number;
+  shop: boolean; tva: number; perM2: number; tile: { unitHT: number; tierMin: number; tierHT: number }; coneHT: number;
   models: Model[]; links: { calc: string; devis: string }; intents: Intent[];
 };
 type Msg = { who: 'bot' | 'me'; html: string };
@@ -54,7 +54,7 @@ if (root) {
     const kit: [string, number][] = [['tuile', tiles]]; if (cones) kit.push(['cone', cones]);
     const hint = tiles < d.tile.tierMin ? `<p>À partir de ${d.tile.tierMin} tuiles, la tuile passe à ${fmt(d.tile.tierHT)} HT.</p>` : '';
     return `<p>${intro}</p><p>${detail}, soit <b>${both(ht)}</b>, hors frais de port.</p>${hint}` +
-      `<p><button type="button" class="btn gold sm" data-kit="${esc(JSON.stringify(kit))}">Ajouter au panier</button></p>`;
+      (d.shop ? `<p><button type="button" class="btn gold sm" data-kit="${esc(JSON.stringify(kit))}">Ajouter au panier</button></p>` : `<p>Le prix du transport vous est confirmé sur devis.</p>`);
   }
 
   function answer(text: string): string {
