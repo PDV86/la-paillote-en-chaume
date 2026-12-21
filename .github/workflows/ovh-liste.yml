@@ -1,0 +1,27 @@
+# Diagnostic sans aucune écriture : vérifie la connexion à l'hébergement OVH et liste les dossiers du site actuel.
+# Se lance à chaque modification de la branche ovh-liste. Le mot de passe vient du secret OVH_FTP_PASSWORD.
+name: OVH - liste des dossiers (lecture seule)
+on:
+  push:
+    branches: [ovh-liste]
+permissions:
+  contents: read
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Installer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+      - name: Lister les dossiers (aucune modification)
+        env:
+          LFTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+        run: |
+          if [ -z "$LFTP_PASSWORD" ]; then echo "Secret OVH_FTP_PASSWORD absent"; exit 1; fi
+          lftp --env-password -u lapaillo sftp://ssh.cluster110.hosting.ovh.net -e "
+            set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 20;
+            echo '--- racine'; cls -1 --sort=name;
+            echo '--- www'; cls -1 --sort=name www;
+            echo '--- www/cgi-bin'; cls -1 www/cgi-bin;
+            echo '--- www/pics (nombre de fichiers)'; cls -1 www/pics | wc -l;
+            echo '--- fichiers .htaccess'; cls -1 -a www | grep -i htaccess;
+            bye"
