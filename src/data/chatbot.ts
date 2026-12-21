@@ -16,7 +16,7 @@ const t = byId('tuile'); const c = byId('cone'); const a = byId('angle'); const 
 const both = (ht: number) => `${eur(ttc(ht))} TTC (${eur(ht)} HT)`;
 const tier = t.tier!;
 // Prix de la paillote Bora complète : le même que sur les pages paillotes (où il est écrit en clair). À changer aux deux endroits.
-const BORA_HT = 565;
+const BORA_HT = 570;
 const tel = `<a href="tel:${SITE.telIntl}">${SITE.tel}</a>`;
 const model = (id: string) => MODELS.find((m) => m.id === id)!;
 const kit = (id: string) => { const m = model(id); return `${m.tiles} tuiles standard et ${m.cones} cône de faîtage`; };
