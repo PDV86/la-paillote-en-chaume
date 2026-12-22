@@ -112,7 +112,7 @@ HEIGHT_TXT = lambda roof, mast_len, note: f'''<p style="margin:0 0 2mm">Le {mast
 def bora():
     t = 'Notice de montage Bora'
     pages = [
-        cover('Bora', '2,00 m', I.finished_bora(), [('Montage', 'Seul ou à deux'), ('Durée', f'≈ 2 h {TODO("À VALIDER")}'), ('Fondation', '1 trou 50 × 50 × 45 cm'), ('Chaume', '8 tuiles + 1 cône')],
+        cover('Bora', '2,00 m', I.finished_bora(), [('Montage', 'Seul ou à deux'), ('Durée', f'≈ 2 h {TODO("À VALIDER")}'), ('Fondation', '1 trou 40 × 40 × 50 cm'), ('Chaume', '8 tuiles + 1 cône')],
               'Une armature acier d’un seul tenant qui s’emboîte sur un mât en pin : la paillote la plus simple à monter. Prévoyez une journée de séchage du béton entre la fondation et la pose du chaume.'),
         parts_page([
             ('a', 'Armature', 1, 'Acier, peinture polyzinc anticorrosion couleur chaume, d’un seul tenant', I.part_armature_bora()),
@@ -121,11 +121,11 @@ def bora():
             ('d', 'Mât', 1, 'Pin traité autoclave classe 4, Ø 10 cm, 3,00 m', I.part_mast()),
             ('e', 'Chaume', 9, '8 tuiles standard 80 × 45 cm + 1 cône de faîtage', svg(220, 90, tile(50, 25, 120, 55))),
             ('f', 'Visserie', '—', f'Boulons et vis fournis {TODO("À COMPLÉTER : nombre et dimensions")}', I.part_bolts()),
-        ], ['Pelle et bêche', 'Niveau à bulle', 'Clé plate ou visseuse', 'Scie (pour recouper le mât)', 'Mètre', 'Béton prêt à l’emploi : ≈ 0,11 m³, soit une dizaine de sacs de 25 kg', '2 ronds d’acier Ø 10 mm, 30 cm', '2 étais ou chevrons', 'Couteau et fil (pose du chaume)', 'Mastic silicone (facultatif)'],
+        ], ['Pelle et bêche', 'Niveau à bulle', 'Clé plate ou visseuse', 'Scie (pour recouper le mât)', 'Mètre', 'Béton prêt à l’emploi : ≈ 0,08 m³, soit environ 7 sacs de 25 kg', '2 ronds d’acier Ø 10 mm, 30 cm', '2 étais ou chevrons', 'Couteau et fil (pose du chaume)', 'Mastic silicone (facultatif)'],
            ['Montez la paillote à deux si possible, gants aux mains.', 'Évitez de travailler par vent fort.', 'Vérifiez l’absence de réseaux enterrés avant de creuser.', 'Choisissez un sol stable et plat, à au moins 1,50 m d’un mur.'],
            I.step_height('40', 'mât', '1,70 m'), HEIGHT_TXT('0,40 m', 'mât', '≈ 2,45 m')),
         steps_page('Fondation et mât', [
-            (1, 'Creuser la fondation', 'Creusez un trou de 50 × 50 cm sur 45 cm de profondeur. Coulez au fond 10 à 15 cm de béton de réglage, bien de niveau.', '', I.step_hole(1)),
+            (1, 'Creuser la fondation', 'Creusez un trou de 40 × 40 cm sur 50 cm de profondeur. Coulez au fond 10 cm de béton de réglage, bien de niveau.', '', I.step_hole(1, side='40 cm', deep='50 cm', bed='10 cm')),
             (2, 'Armer le pied du mât', 'Percez le pied du mât et passez-y 2 ronds d’acier Ø 10 mm en croix, dépassant de 10 cm de chaque côté : ils ancrent le mât dans le béton.', 'Conseil : enduisez de silicone la partie du mât qui sera noyée dans le béton.', I.step_rebar()),
             (3, 'Sceller le mât', 'Placez le mât dans le trou, vérifiez l’aplomb au niveau sur deux faces, étayez-le, puis remplissez de béton. Laissez durcir au moins 24 h.', f'{TODO("À VALIDER : temps de séchage")}', I.step_concrete()),
             (4, 'Glisser le collier libre', 'Faites glisser le collier libre le long du mât, jusqu’à mi-hauteur environ.', '', I.step_slide_collar()),

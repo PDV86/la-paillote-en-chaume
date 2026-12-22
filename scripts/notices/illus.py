@@ -61,10 +61,10 @@ def step_height(roof_cm, mast_m, rec='1,70 m'):
     b += person(270, 300, 155)
     return svg(400, 345, b)
 
-def step_hole(n=1, spacing=None):
+def step_hole(n=1, spacing=None, side='50 cm', deep='45 cm', bed='10 à 15 cm'):
     if n == 1:
-        b = hole(160, 90, 120, 50, 80) + dim_h(100, 220, 205, '50 cm') + dim_v(250, 90, 170, '45 cm') + dim_h(222, 272, 58, '')
-        b += text(160, 230, 'béton de réglage : 10 à 15 cm', 12, MUTED, 'middle', 500)
+        b = hole(160, 90, 120, 50, 80) + dim_h(100, 220, 205, side) + dim_v(250, 90, 170, deep) + dim_h(222, 272, 58, '')
+        b += text(160, 230, f'béton de réglage : {bed}', 12, MUTED, 'middle', 500)
         return svg(320, 245, b)
     b = ''
     pts = [(80, 70), (250, 50), (110, 170), (280, 150)]
