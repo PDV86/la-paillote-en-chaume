@@ -64,7 +64,7 @@ const INTENTS: BotIntent[] = [
     id: 'pied', chip: 'Pied en acier',
     keys: ['pied!', 'socle!', 'platine', 'sans creuser', 'pas creuser', 'un trou', 'dalle', 'terrasse beton', 'beton', 'sceller', 'fondation'],
     html: p(
-      `SEREPI prépare un pied en acier pour la paillote Bora, bientôt disponible : il n’est pas encore en vente et son prix sera communiqué à sa sortie. Sa platine de 40 × 40 cm se fixe sur une dalle ou une terrasse, et le mât de 100 mm s’emboîte dans le fourreau : pas de trou à creuser.`,
+      `SEREPI prépare un pied en acier pour la paillote Bora, bientôt disponible : il n’est pas encore en vente (prix prévu : ${both(pd.unitHT!)}). Sa platine de 40 × 40 cm se fixe sur une dalle ou une terrasse, et le mât de 100 mm s’emboîte dans le fourreau : pas de trou à creuser.`,
       'Sans pied, le mât se scelle au béton dans un trou de fondation. Pour être prévenu de la sortie du pied, laissez-nous un message.',
     ),
     links: [link('Le pied de paillote', '/tuiles-de-chaume/pied-de-paillote/'), link('La paillote Bora', '/paillotes-en-chaume/bora/')], next: ['paillote', 'fixation'],

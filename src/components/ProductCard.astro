@@ -18,7 +18,7 @@ const pct = p.tier && p.unitHT ? Math.round((1 - p.tier.unitHT / p.unitHT) * 100
   <p class="spec">{p.spec}<br />{p.pack}</p>
   {p.soon ? (
     <>
-      <div class="price"><span>Prix communiqué à la sortie</span></div>
+      <div class="price"><b>{eur(ttc(p.unitHT!))} TTC · {p.per}</b><span>soit {eur(p.unitHT!)} HT · prix prévu</span></div>
       <div class="actions"><a class="btn solid sm" href={u('/devis/?projet=question')}>Être prévenu de la sortie</a></div>
     </>
   ) : p.unitHT != null ? (
