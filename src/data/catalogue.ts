@@ -102,7 +102,7 @@ export const PRODUCTS: Product[] = [
     per: 'la tuile',
     unitHT: 30, // 36 € TTC
     image: 'produit-tuile-d-angle',
-    alt: 'Tuile d’angle en chaume de 74 × 56 cm, vue de face',
+    alt: 'Tuile d’angle en chaume de 74 × 56 cm, en forme de V (image de synthèse d’après la photo de la tuile)',
     intro: 'La tuile d’angle couvre les arêtes des toits à plusieurs pans, là où deux pans se rejoignent. Elle complète les tuiles standard sur les paillotes et kiosques à toit pyramidal.',
     details: ['Elle se pose sur les arêtes, après les tuiles standard des pans.'],
     specs: [
