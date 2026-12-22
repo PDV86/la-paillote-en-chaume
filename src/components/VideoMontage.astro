@@ -1,0 +1,25 @@
+---
+// Vidéo de montage de la Bora : « loop » = extrait muet en boucle (accueil), « full » = vidéo complète avec lecteur.
+import { u } from '../lib/url';
+interface Props { mode?: 'loop' | 'full' }
+const { mode = 'full' } = Astro.props;
+const poster = u('/video/montage-bora-affiche.jpg');
+---
+{mode === 'loop' ? (
+  <video class="vid" src={u('/video/montage-bora-boucle.mp4')} poster={poster} width="720" height="900" autoplay muted loop playsinline preload="none" aria-label="La paillote Bora se monte : tuiles de chaume puis chapeau" data-lazy-video></video>
+) : (
+  <figure class="figure vid-full">
+    <video class="vid" src={u('/video/montage-bora.mp4')} poster={poster} width="864" height="1080" controls playsinline preload="none"></video>
+    <figcaption>Montage de la paillote Bora, pas à pas · 2 min 06 · Musique : « Summer Nights », LiQWYD (liqwydmusic.com), CC BY 3.0</figcaption>
+  </figure>
+)}
+<style is:global>
+  .vid{display:block;width:100%;height:auto;max-width:460px;margin-inline:auto;border-radius:10px;background:#efe6d8;aspect-ratio:4/5}
+  .vid-full{max-width:460px;margin-inline:auto}
+</style>
+<script is:inline>
+  // L'extrait ne se charge que lorsqu'il arrive à l'écran.
+  (() => { const vs = document.querySelectorAll('video[data-lazy-video]'); if (!vs.length || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { rootMargin: '200px' });
+    vs.forEach((v) => { v.removeAttribute('autoplay'); io.observe(v); }); })();
+</script>

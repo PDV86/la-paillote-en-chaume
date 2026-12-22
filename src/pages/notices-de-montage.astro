@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { u } from '../lib/url';
+import VideoMontage from '../components/VideoMontage.astro';
+import { abs } from '../lib/seo';
+const videoLd = { '@type': 'VideoObject', name: 'Montage de la paillote en chaume Bora, pas à pas', description: 'Le montage de la paillote Bora de 2 m de diamètre : fondation, mât, structure en acier, pose des tuiles de chaume et du cône de faîtage.', thumbnailUrl: [abs('/video/montage-bora-affiche.jpg')], contentUrl: abs('/video/montage-bora.mp4'), uploadDate: '2026-12-22T17:00:00+01:00', duration: 'PT2M6S' };
 const path = '/notices-de-montage/';
 const docs = [
   { t: 'Notice de montage Bora', d: 'Paillote Bora, Ø 2,00 m · 6 pages', f: 'notice-montage-bora.pdf', img: 'bora' },
@@ -10,12 +13,17 @@ const docs = [
   { t: 'Notice de pose du chaume', d: 'Tuiles et cône de faîtage, tous modèles · 3 pages', f: 'notice-pose-chaume.pdf', img: 'chaume' },
 ];
 ---
-<Base title="Notices de montage des paillotes en chaume (PDF) | SEREPI" description="Téléchargez les notices de montage des paillotes en chaume SEREPI Bora, Moorea et Acapulco, et la notice de mise en place du chaume, en PDF." path={path} crumbs={[{ name: 'Notices de montage', path }]}>
+<Base title="Notices de montage des paillotes en chaume (PDF) | SEREPI" description="Téléchargez les notices de montage des paillotes en chaume SEREPI Bora, Moorea et Acapulco, et la notice de mise en place du chaume, en PDF." path={path} crumbs={[{ name: 'Notices de montage', path }]} ld={[videoLd]}>
   <PageHead crumbs={[{ name: 'Notices de montage', path }]} title="Notices de montage des paillotes" lead="Les paillotes SEREPI se montent et se démontent sans professionnel. Chaque modèle a sa notice illustrée, pas à pas, et une notice commune explique la pose du chaume : tuiles rangée par rangée, puis cône de faîtage." />
   <section class="sec tight" style="padding-top:8px"><div class="wrap grid4">
     {docs.map((x) => <a class="card link" href={u(`/notices/${x.f}`)}><img src={u(`/notices/${x.img}.webp`)} alt="" width="420" height="594" loading="lazy" style="width:100%;height:auto;border-radius:4px;margin-bottom:12px;border:1px solid var(--hair)" /><p class="meta">PDF</p><h2 class="t" style="font-size:18px;margin:0">{x.t}</h2><p class="small muted">{x.d}</p><span class="arrow">Télécharger</span></a>)}
   </div>
   <p class="wrap small muted" style="margin-top:16px">Chaque notice détaille le contenu du colis, les outils, le réglage de la hauteur, le montage pas à pas, la pose du chaume et l’entretien.</p></section>
+  <section class="sec"><div class="wrap narrow">
+    <h2 class="t">La vidéo de montage de la Bora</h2>
+    <p>Le montage de la paillote Bora en deux minutes : la fondation, le mât, la structure, puis les tuiles de chaume et le cône de faîtage.</p>
+    <VideoMontage mode="full" />
+  </div></section>
   <section class="sec creme"><div class="wrap narrow prose">
     <h2 class="t">Poser ou remplacer le chaume</h2>
     <p>Pour couvrir une structure neuve ou renouveler un chaume usé, suivez le <a href={u('/conseils/poser-des-tuiles-de-chaume/')}>guide de pose des tuiles de chaume</a>, puis choisissez les pièces dans les <a href={u('/tuiles-de-chaume/')}>tuiles de chaume</a>. Pergolas, bar Santa Cruz et autres modèles plus anciens : voir les <a href={u('/paillotes-en-chaume/anciens-modeles/')}>anciens modèles</a>.</p>

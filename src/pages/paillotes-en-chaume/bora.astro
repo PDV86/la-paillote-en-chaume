@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro';
 import Img from '../../components/Img.astro';
 import Faq from '../../components/Faq.astro';
 import KitBora from '../../components/KitBora.astro';
+import VideoMontage from '../../components/VideoMontage.astro';
 import { FAQ_PAILLOTE, FAQ_CHAUME } from '../../data/faq';
 import { faqLd, abs, imgAbs } from '../../lib/seo';
 import { u, pdf } from '../../lib/url';
@@ -52,5 +53,6 @@ const product = {
       <figure><Img name="renouvellement-apres" alt="Structure de paillote couverte de tuiles de chaume neuves" sizes="(max-width:900px) 50vw, 25vw" /><span class="tag">Après</span></figure>
     </div>
   </div></section>
-  <section class="sec"><div class="wrap narrow"><h2 class="t">Questions sur la Bora</h2><Faq items={faq} open /></div></section>
+  <section class="sec"><div class="wrap narrow"><h2 class="t">Le montage en vidéo</h2><p>La Bora se monte soi-même. La vidéo montre chaque étape, de la fondation au cône de faîtage.</p><VideoMontage mode="full" /></div></section>
+  <section class="sec creme"><div class="wrap narrow"><h2 class="t">Questions sur la Bora</h2><Faq items={faq} open /></div></section>
 </Base>

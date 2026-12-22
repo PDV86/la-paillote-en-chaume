@@ -10,6 +10,7 @@ import Faq from '../components/Faq.astro';
 import KitBora from '../components/KitBora.astro';
 import Matiere from '../components/Matiere.astro';
 import Bientot from '../components/Bientot.astro';
+import VideoMontage from '../components/VideoMontage.astro';
 import { PRODUCTS, byId, ttc, eur } from '../data/catalogue';
 import { FAQ_ALL } from '../data/faq';
 import { SITE, REFS } from '../data/site';
@@ -80,6 +81,17 @@ const tier = t.tier!;
 
   <section class="sec creme">
     <div class="wrap"><Calculator heading="h2" /></div>
+  </section>
+
+  <section class="sec" aria-labelledby="montage-t">
+    <div class="wrap two">
+      <div>
+        <h2 class="t" id="montage-t">Une paillote qui se monte soi-même</h2>
+        <p>La paillote Bora arrive en kit : un mât en pin, une structure en acier d’un seul tenant, 8 tuiles de chaume et un cône de faîtage. Les tuiles s’accrochent une à une, le chapeau coiffe le sommet.</p>
+        <p><a class="arrow" href={u('/notices-de-montage/')}>Voir la vidéo de montage complète</a></p>
+      </div>
+      <VideoMontage mode="loop" />
+    </div>
   </section>
 
   <section class="sec">
