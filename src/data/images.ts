@@ -31,4 +31,5 @@ export const IMAGES: Record<string, { w: number; h: number; widths: number[] }> 
   'produit-tuile-standard': { w: 1000, h: 1250, widths: [480, 800, 1000] },
   'produit-cone-de-faitage': { w: 1000, h: 1250, widths: [480, 800, 1000] },
   'produit-tuile-d-angle': { w: 1000, h: 1250, widths: [480, 800, 1000] },
+  'produit-faitiere-en-v': { w: 1000, h: 1250, widths: [480, 800, 1000] },
 };

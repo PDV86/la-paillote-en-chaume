@@ -74,7 +74,7 @@ export const PRODUCTS: Product[] = [
     per: 'le cône',
     unitHT: 75,
     image: 'produit-cone-de-faitage',
-    alt: 'Cône de faîtage en chaume de 85 cm de diamètre, vu de trois quarts (image de synthèse d’après les photos du cône)',
+    alt: 'Cône de faîtage en chaume de 85 cm de diamètre, avec sa calotte arrondie au sommet (image de synthèse d’après les photos du cône)',
     intro: 'Le cône de faîtage, aussi appelé chapeau de chaume, se pose en dernier au sommet d’un toit rond ou conique. Il recouvre le haut des dernières rangées de tuiles et assure l’étanchéité du sommet.',
     details: [
       'Il se pose sur le haut de la structure une fois toutes les rangées de tuiles en place.',
@@ -124,7 +124,8 @@ export const PRODUCTS: Product[] = [
     pack: 'Vendue à l’unité',
     per: 'la faîtière',
     unitHT: 65,
-    alt: 'Faîtière en V en chaume',
+    image: 'produit-faitiere-en-v',
+    alt: 'Faîtière en V en chaume, deux pans reliés au faîtage (image de synthèse d’après la description de la pièce)',
     intro: 'La faîtière en V couvre la ligne de faîtage horizontale des toits à deux pans. Elle se pose à cheval sur le sommet, après les tuiles standard des deux pans.',
     details: ['Elle se pose à cheval sur la ligne de faîtage.'],
     specs: [
