@@ -1,0 +1,96 @@
+body,td,th {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #333333;
+}
+body {
+	background-color: #FFFFFF;
+	margin-left: 0px;
+	margin-top: 0px;
+	margin-right: 0px;
+	margin-bottom: 0px;
+}
+a:link {
+	color: #333333;
+	text-decoration: none;
+}
+a:visited {
+	text-decoration: none;
+	color: #333333;
+}
+a:active {
+	text-decoration: none;
+	color: #663200;
+}
+a:hover {
+	text-decoration: none;
+	color: #990000;
+}
+.textebrun {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	color: #006699;
+}
+.texte11 {
+	font-size: 11px;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+}
+abbr {
+	font-size: 12px;
+}
+.boldbrun {
+	font-weight: bold;
+	color: #653200;
+	font-size: 14px;
+}
+.bold {
+	font-weight: bold;
+}
+.texte9 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 9px;
+	color: #333333;
+}
+.textegris11 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	text-decoration: none;
+	color: #333333;
+}
+.texte10 {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+}
+.titrelucida {
+	font-family: "Lucida Sans Typewriter";
+	font-size: 26px;
+	color: #663200;
+}
+.lucida18 {
+	font-family: "Lucida Sans Typewriter";
+	font-size: 18px;
+	color: #663300;
+}
+.titrelucidarouge {
+	font-family: "Lucida Sans Typewriter";
+	font-size: 26px;
+	color: #660000;
+}
+.texterouge {
+	color: #660000;
+}
+.textejustif {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	text-align: justify;
+}
+.lucida20rouge {
+	font-family: "Lucida Sans Typewriter";
+	font-size: 22px;
+	color: #660000;
+}
+.lucida26noire {
+	font-family: "Lucida Sans Typewriter";
+	font-size: 26px;
+	color: #000000;
+	text-decoration: none;
+}
