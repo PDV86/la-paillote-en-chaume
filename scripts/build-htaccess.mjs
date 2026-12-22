@@ -11,12 +11,12 @@ AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
+# Anciennes adresses : une seule redirection, directement vers l'adresse définitive (https + www)
+${rules.map(([from, to, code]) => `RewriteRule ^${esc(from)}$ https://www.la-paillote-en-chaume.com${to} [R=${code || 301},L,NC]`).join('\n')}
 # HTTPS et www
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^www\\. [NC]
 RewriteRule ^ https://www.la-paillote-en-chaume.com%{REQUEST_URI} [R=301,L]
-# Anciennes adresses
-${rules.map(([from, to, code]) => `RewriteRule ^${esc(from)}$ ${to} [R=${code || 301},L]`).join('\n')}
 # Slash final
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_URI} !/$

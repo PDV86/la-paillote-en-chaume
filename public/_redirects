@@ -1,6 +1,6 @@
 # Anciennes adresses du site (pages .htm de 2009) → nouvelles pages. Source unique des redirections :
 # scripts/build-htaccess.mjs en dérive .htaccess (hébergement Apache) et postbuild.mjs des pages de renvoi.
-# Les notices PDF gardent leur adresse /pics/… : copier le dossier pics/ de l'ancien site tel quel.
+# Images de l'ancien site (Google Images, liens entrants) : copier les dossiers pics/ et photos/ de l'ancien site tels quels.
 /index.htm            /                                             301
 /qualite.htm          /conseils/chaume-naturel-roseau-afrique-du-sud/ 301
 /paillotsimples.htm   /paillotes-en-chaume/                         301
@@ -9,6 +9,7 @@
 /realisations.htm     /realisations/                                301
 /montage.htm          /notices-de-montage/                          301
 /contact.htm          /contact/                                     301
+/contact2.htm         /contact/                                     301
 /tuile.htm            /tuiles-de-chaume/                            301
 # Anciennes notices PDF (2009) → nouvelles notices.
 /pics/montage2m.pdf     /notices/notice-montage-bora.pdf      301
