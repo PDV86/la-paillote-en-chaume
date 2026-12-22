@@ -11,15 +11,15 @@ import { u } from '../lib/url';
 // le même produit que la paillote Bora, présenté avec les mots du grand public.
 const path = '/parasol-en-chaume/';
 const crumbs = [{ name: 'Parasol en chaume', path }];
-const t = byId('tuile'); const c = byId('cone'); const pd = byId('pied');
+const t = byId('tuile'); const c = byId('cone');
 const chaume = 8 * t.unitHT! + c.unitHT!;
 const faq: [string, string][] = [
   ['Parasol en chaume, parasol en paille, paillote : quelle différence ?', 'C’est le même objet. On dit souvent « parasol en paille », mais la couverture d’un parasol SEREPI n’est pas en paille : elle est en chaume de roseau d’Afrique du Sud, une tige rigide et pleine, assemblée en tuiles de 5 cm d’épaisseur. « Paillote » est le nom que lui donnent les professionnels.'],
-  ['Quel est le prix d’un parasol en chaume ?', `Le parasol en chaume Bora, de 2 m de diamètre, est à 684 € TTC (570 € HT), hors livraison. Il comprend la structure en acier, le mât en pin traité, 8 tuiles de chaume et le cône de faîtage. Le pied en acier, pour une pose sans trou dans le sol, est à ${eur(ttc(pd.unitHT!))} TTC.`],
+  ['Quel est le prix d’un parasol en chaume ?', `Le parasol en chaume Bora, de 2 m de diamètre, est à 684 € TTC (570 € HT), hors livraison. Il comprend la structure en acier, le mât en pin traité, 8 tuiles de chaume et le cône de faîtage. Un pied en acier, pour une pose sans trou dans le sol, est bientôt disponible.`],
   ['Combien de temps dure un parasol en chaume ?', 'Le chaume dure de 8 à 12 ans selon le climat, parfois davantage dans les régions ensoleillées. La structure, elle, reste en place : quand la couverture est usée, seules les tuiles se remplacent.'],
   ['Peut-on changer la paille d’un parasol ?', `Oui. Les tuiles de chaume et le cône de faîtage sont vendus à l’unité. Pour un parasol Bora, il faut 8 tuiles et 1 cône, soit ${eur(ttc(chaume))} TTC (${eur(chaume)} HT), hors frais de port. Nos tuiles s’adaptent aussi à la plupart des parasols en paille d’autres marques : envoyez-nous une photo.`],
   ['Un parasol en chaume se ferme-t-il comme un parasol classique ?', 'Non. C’est un parasol fixe : il ne se replie pas. Il se monte et se démonte sans professionnel, et les tuiles peuvent être retirées en hiver pour prolonger leur durée de vie.'],
-  ['Comment fixer un parasol en chaume au sol ?', 'De deux façons : le mât se scelle au béton dans un trou de fondation, ou il s’emboîte dans un pied en acier dont la platine de 40 × 40 cm se fixe sur une dalle ou une terrasse, sans creuser.'],
+  ['Comment fixer un parasol en chaume au sol ?', 'De deux façons : le mât se scelle au béton dans un trou de fondation, ou il s’emboîte dans un pied en acier dont la platine de 40 × 40 cm se fixe sur une dalle ou une terrasse, sans creuser. Ce pied est bientôt disponible : il n’est pas encore en vente.'],
   ['Le parasol en chaume convient-il à un camping, une plage ou un hôtel ?', 'Oui. Les campings, plages, hôtels et restaurants en installent autour des piscines et sur les terrasses. Pour un équipement en nombre, le prix et le délai sont établis sur devis.'],
 ];
 const product = {
@@ -58,7 +58,7 @@ const product = {
     <p>Pour l’installer, deux solutions :</p>
     <ul>
       <li><strong>Dans le sol</strong> : le mât se scelle au béton dans un trou de fondation.</li>
-      <li><strong>Sur une terrasse ou une dalle</strong> : le mât s’emboîte dans un <a href={u('/tuiles-de-chaume/pied-de-paillote/')}>pied en acier</a> ({eur(ttc(pd.unitHT!))} TTC), sans creuser.</li>
+      <li><strong>Sur une terrasse ou une dalle</strong> : le mât s’emboîte dans un <a href={u('/tuiles-de-chaume/pied-de-paillote/')}>pied en acier</a>, sans creuser. Ce pied est bientôt disponible : il n’est pas encore en vente.</li>
     </ul>
 
     <h2 class="t">Parasol en chaume pour piscine, jardin, terrasse ou plage</h2>

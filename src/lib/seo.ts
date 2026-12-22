@@ -79,7 +79,7 @@ export function productLd(p: Product, path: string) {
     material: 'Roseau Thamnochortus d’Afrique du Sud',
     ...(p.image ? { image: [imgAbs(p.image)] } : {}),
     additionalProperty: p.specs.map(([n, v]) => ({ '@type': 'PropertyValue', name: n, value: strip(v) })),
-    ...(p.unitHT != null
+    ...(p.unitHT != null && !p.soon
       ? {
           offers: {
             '@type': 'Offer',

@@ -8,10 +8,23 @@ import { u } from '../lib/url';
   <div class="wrap">
     <div class="head">
       <span class="soon-tag">Bientôt disponible</span>
-      <h2 class="t" id="soon-t">Le bois arrive au pied de la paillote</h2>
-      <p>Deux accessoires en bois se préparent pour la paillote Bora : une table ronde avec ses assises et une tablette qui se fixe sur le mât.</p>
+      <h2 class="t" id="soon-t">Trois nouveautés pour la paillote Bora</h2>
+      <p>Un pied en acier pour poser la paillote sans creuser, et deux accessoires en bois : une table ronde avec ses assises et une tablette qui se fixe sur le mât.</p>
     </div>
-    <div class="soon-grid">
+    <div class="soon-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <article class="soon-card">
+        <div class="soon-pics one">
+          <figure class="main"><Img name="pied-paillote-photo" alt="Pied de paillote en acier posé au sol" sizes="(max-width:900px) 100vw, 30vw" /><span class="soon-badge">Bientôt</span></figure>
+        </div>
+        <h3 class="t"><a href={u('/tuiles-de-chaume/pied-de-paillote/')}>Le pied en acier</a></h3>
+        <p>Un socle qui reçoit le mât de la paillote : la platine se fixe sur une dalle ou une terrasse, sans trou de fondation.</p>
+        <ul class="soon-facts">
+          <li><b>Platine</b> acier, 40 × 40 cm</li>
+          <li><b>Fourreau</b> hauteur 40 cm</li>
+          <li><b>Finition</b> thermolaquée brune</li>
+          <li><b>Mât</b> Ø 100 mm, celui de la Bora</li>
+        </ul>
+      </article>
       <article class="soon-card">
         <div class="soon-pics">
           <figure class="main"><Img name="table-bois-paillote-jardin" alt="Table ronde en bois avec quatre assises, montée autour du mât d’une paillote en chaume" sizes="(max-width:900px) 100vw, 40vw" /><span class="soon-badge">Bientôt</span></figure>

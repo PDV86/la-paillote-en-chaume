@@ -15,8 +15,8 @@ export function getStaticPaths() { return PRODUCTS.map((p) => ({ params: { slug:
 const { p } = Astro.props as { p: Product };
 const path = `/tuiles-de-chaume/${p.slug}/`;
 const crumbs = [{ name: 'Tuiles de chaume', path: '/tuiles-de-chaume/' }, { name: p.name, path }];
-const priceTxt = p.unitHT != null ? (p.tier ? `${eur(p.unitHT)} HT l’unité, ${eur(p.tier.unitHT)} HT dès ${p.tier.min}` : `${eur(p.unitHT)} HT l’unité`) : 'prix sur demande';
-const description = `${p.name}${p.material ? '' : ' en roseau d’Afrique du Sud'}, ${p.spec.replace(' · ', ', ')} : ${priceTxt}. ${p.short.replace(/\.$/, '')}, expédition sous 8 jours.`.slice(0, 160);
+const priceTxt = p.soon ? 'prix communiqué à la sortie' : p.unitHT != null ? (p.tier ? `${eur(p.unitHT)} HT l’unité, ${eur(p.tier.unitHT)} HT dès ${p.tier.min}` : `${eur(p.unitHT)} HT l’unité`) : 'prix sur demande';
+const description = `${p.name}${p.material ? '' : ' en roseau d’Afrique du Sud'}, ${p.spec.replace(' · ', ', ')} : ${priceTxt}. ${p.short.replace(/\.$/, '')}, ${p.soon ? 'bientôt disponible' : 'expédition sous 8 jours'}.`.slice(0, 160);
 const title = `${p.name} ${p.spec.split(' · ')[0]} | SEREPI`;
 const others = PRODUCTS.filter((x) => x.id !== p.id);
 const pct = p.tier && p.unitHT ? Math.round((1 - p.tier.unitHT / p.unitHT) * 100) : 0;
@@ -44,10 +44,17 @@ if (p.faq.length) ld.push(faqLd(p.faq));
       </>}
     </div>
     <div>
-      <h1 class="t" style="margin:0 0 12px">{p.name}</h1>
+      {p.soon && <span class="soon-tag">Bientôt disponible</span>}
+      <h1 class="t" style="margin:8px 0 12px">{p.name}</h1>
       <p class="lead">{p.short}</p>
       <div class="buy" data-buy data-tier-for={p.id}>
-        {p.unitHT != null ? (
+        {p.soon ? (
+          <>
+            <div class="price"><span>Prix communiqué à la sortie</span></div>
+            <div class="row"><a class="btn solid" href={u('/devis/?projet=question')}>Être prévenu de la sortie</a></div>
+            <p class="small muted">Ce produit n’est pas encore en vente.</p>
+          </>
+        ) : p.unitHT != null ? (
           <>
             <div class="price"><b data-ht={p.unitHT} data-per={p.per}>{eur(ttc(p.unitHT))} TTC · {p.per}</b><span data-ht-alt={p.unitHT}>soit {eur(p.unitHT)} HT</span></div>
             {p.tier && <div class="tier"><span>Dès {p.tier.min} tuiles, pour toute la commande&#160;:</span><b data-ht-short={p.tier.unitHT}>{eur(ttc(p.tier.unitHT))} TTC</b><i>−{pct}&#160;%</i></div>}

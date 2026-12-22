@@ -15,6 +15,7 @@ export type Product = {
   unitHT: number | null;  // null = prix à confirmer, non commandable en ligne
   tier?: Tier;            // prix dégressif à partir de N unités
   priceTodo?: string;
+  soon?: boolean;         // bientôt disponible : présenté, mais pas encore en vente
   image?: string;         // clé dans IMAGES
   alt: string;
   intro: string;
@@ -146,6 +147,7 @@ export const PRODUCTS: Product[] = [
     pack: 'Vendu à l’unité',
     per: 'le pied',
     unitHT: 95,
+    soon: true,
     image: 'produit-pied-paillote',
     alt: 'Pied de paillote en acier thermolaqué brun, platine carrée et fourreau à trois goussets (image de synthèse d’après le plan de fabrication)',
     intro: 'Le pied en acier remplace le trou de fondation : sa platine se fixe sur une dalle ou une terrasse, et le mât de la paillote s’emboîte dans son fourreau. La paillote se pose ainsi sur un sol dur, et se déplace en fin de saison.',
@@ -161,8 +163,9 @@ export const PRODUCTS: Product[] = [
       ['Fixation au sol', '4 perçages Ø 8,5 mm'],
       ['Finition', 'Acier thermolaqué brun'],
     ],
-    usage: 'Un pied par paillote Bora. Version pour mât Ø 120 mm (Moorea) sur demande. Visuel principal : image de synthèse réalisée d’après le plan de fabrication.',
+    usage: 'Bientôt disponible : le pied n’est pas encore en vente. Un pied par paillote Bora. Version pour mât Ø 120 mm (Moorea) sur demande. Visuel principal : image de synthèse réalisée d’après le plan de fabrication.',
     faq: [
+      ['Quand le pied sera-t-il disponible ?', 'Le pied en acier est en préparation : il n’est pas encore en vente. Laissez-nous vos coordonnées, nous vous prévenons de sa sortie.'],
       ['Faut-il creuser pour installer la paillote ?', 'Pas avec le pied en acier : la platine se fixe sur une dalle ou une terrasse et le mât s’emboîte dans le fourreau. Sans pied, le mât se scelle au béton dans un trou de fondation.'],
     ],
   },

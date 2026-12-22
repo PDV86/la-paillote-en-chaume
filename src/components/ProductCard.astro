@@ -13,9 +13,15 @@ const pct = p.tier && p.unitHT ? Math.round((1 - p.tier.unitHT / p.unitHT) * 100
 ---
 <article class="prod">
   <div class="pic">{p.image ? <Img name={p.image} alt={p.alt} sizes="(max-width:520px) 90vw, (max-width:1050px) 45vw, 22vw" /> : <span class="small muted">Photo à venir</span>}</div>
+  {p.soon && <span class="soon-tag">Bientôt disponible</span>}
   <H class="t" style="font-size:18px"><a href={href}>{p.name}</a></H>
   <p class="spec">{p.spec}<br />{p.pack}</p>
-  {p.unitHT != null ? (
+  {p.soon ? (
+    <>
+      <div class="price"><span>Prix communiqué à la sortie</span></div>
+      <div class="actions"><a class="btn solid sm" href={u('/devis/?projet=question')}>Être prévenu de la sortie</a></div>
+    </>
+  ) : p.unitHT != null ? (
     <>
       <div class="price"><b data-ht={p.unitHT} data-per={p.per}>{eur(ttc(p.unitHT))} TTC · {p.per}</b><span data-ht-alt={p.unitHT}>soit {eur(p.unitHT)} HT</span></div>
       {p.tier && <div class="tier"><span>Dès {p.tier.min} tuiles&#160;:</span><b data-ht-short={p.tier.unitHT}>{eur(ttc(p.tier.unitHT))} TTC</b><i>−{pct}&#160;%</i></div>}
