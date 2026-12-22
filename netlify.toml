@@ -1,0 +1,18 @@
+# Hébergement Netlify : le site public est construit depuis la branche de production réglée dans Netlify.
+[build]
+  command = "npm run build && npm run check -- --prod"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Aperçus et branches secondaires : version de test, fermée aux moteurs, formulaires simulés.
+[context.deploy-preview]
+  command = "npm run build"
+[context.deploy-preview.environment]
+  PREVIEW = "1"
+
+[context.branch-deploy]
+  command = "npm run build"
+[context.branch-deploy.environment]
+  PREVIEW = "1"

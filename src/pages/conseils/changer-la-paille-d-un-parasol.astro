@@ -1,0 +1,34 @@
+---
+import Guide from '../../layouts/Guide.astro';
+import { FAQ_CHAUME } from '../../data/faq';
+import { byId, ttc, eur } from '../../data/catalogue';
+import { u } from '../../lib/url';
+const t = byId('tuile'); const c = byId('cone');
+const bora = 8 * t.unitHT! + c.unitHT!;
+const steps = [
+  { name: 'Identifier le parasol', text: 'Relevez le diamètre du toit et comptez les rangées de chaume. Si vous ne connaissez ni le modèle ni la marque, une photo d’ensemble et une photo du dessous du toit suffisent pour l’identifier.' },
+  { name: 'Compter les pièces', text: 'Un parasol de 2 m de diamètre demande 8 tuiles standard et 1 cône de faîtage. Pour un autre toit rond, comptez environ 4 tuiles par m² de toiture mesurée dans la pente, plus le cône.' },
+  { name: 'Retirer l’ancienne couverture', text: 'Décrochez le cône puis les anciennes tuiles, rangée par rangée. La structure et le mât restent en place.' },
+  { name: 'Poser les tuiles neuves', text: 'Accrochez les tuiles par leurs crochets en nylon, du bas vers le haut, chaque rangée recouvrant la précédente. Recoupez la dernière tuile de chaque rangée au couteau.' },
+  { name: 'Coiffer avec le cône', text: 'Posez le cône de faîtage au sommet, fixez-le à la structure par des fils et ajustez pour qu’aucun jour n’apparaisse.' },
+];
+---
+<Guide slug="changer-la-paille-d-un-parasol" title="Changer la paille d’un parasol en paille : le guide | SEREPI" h1="Changer la paille d’un parasol" description="Comment refaire le toit d’un parasol en paille ou en chaume : pièces à prévoir, prix, dépose et pose des tuiles neuves sur la structure existante."
+  lead="Le toit d’un parasol en paille se change sans remplacer le parasol : la structure et le mât restent en place, seules les tuiles de chaume et le cône du sommet se remplacent. Pour un parasol de 2 m de diamètre, il faut 8 tuiles et 1 cône."
+  brief={['La structure se garde, seule la couverture se change', 'Parasol Ø 2 m : 8 tuiles de chaume et 1 cône de faîtage', `Prix des pièces : ${eur(ttc(bora))} TTC, hors frais de port`, 'Compatible avec la plupart des parasols d’autres marques']}
+  faq={[FAQ_CHAUME[3], FAQ_CHAUME[0], FAQ_CHAUME[2], FAQ_CHAUME[6]]}
+  howto={{ name: 'Changer la paille d’un parasol', description: 'Remplacer la couverture en chaume d’un parasol en gardant sa structure.', steps, supply: ['Tuiles de chaume standard', 'Cône de faîtage', 'Fil de fixation'], tool: ['Couteau'] }}>
+  <h2 class="t">Paille ou chaume : de quoi est fait le toit ?</h2>
+  <p>On parle de « parasol en paille », mais la couverture SEREPI est en chaume : des tiges de roseau d’Afrique du Sud, rigides et pleines, liées en panneaux souples appelés tuiles. Chaque tuile mesure 80 × 45 cm pour 5 cm d’épaisseur. Voir <a href={u('/conseils/chaume-naturel-roseau-afrique-du-sud/')}>le chaume naturel en roseau</a>.</p>
+  <h2 class="t">Quand faut-il changer la paille ?</h2>
+  <p>Le chaume dure de 8 à 12 ans selon le climat : davantage dans les régions ensoleillées ou les endroits abrités, plutôt 6 à 12 ans en climat tempéré et humide. Voir <a href={u('/conseils/duree-de-vie-entretien-chaume/')}>la durée de vie et l’entretien du chaume</a>.</p>
+  <h2 class="t">Les cinq étapes</h2>
+  <ol class="steps" style="list-style:none;padding:0">{steps.map((s, i) => <li id={`etape-${i + 1}`}><b>{s.name}</b>{s.text}</li>)}</ol>
+  <p>La pose est détaillée dans le <a href={u('/conseils/poser-des-tuiles-de-chaume/')}>guide de pose des tuiles de chaume</a>.</p>
+  <h2 class="t">Combien coûte la paille de rechange ?</h2>
+  <p>La tuile de chaume standard est à {eur(ttc(t.unitHT!))} TTC ({eur(t.unitHT!)} HT) l’unité, et à {eur(ttc(t.tier!.unitHT))} TTC ({eur(t.tier!.unitHT)} HT) à partir de {t.tier!.min} tuiles. Le cône de faîtage est à {eur(ttc(c.unitHT!))} TTC ({eur(c.unitHT!)} HT).</p>
+  <p>Pour un parasol de 2 m de diamètre : 8 tuiles et 1 cône, soit {eur(ttc(bora))} TTC ({eur(bora)} HT), hors frais de port. Le détail est dans <a href={u('/conseils/prix-renouvellement-chaume/')}>le prix du renouvellement du chaume</a>.</p>
+  <h2 class="t">Un parasol d’une autre marque ?</h2>
+  <p>Les tuiles SEREPI s’adaptent à presque tous les modèles, y compris la plupart de ceux vendus par d’autres marques : elles se posent sur la structure existante, par crochets en nylon, clous ou agrafes. En cas de doute, <a href={u('/devis/?projet=identifier')}>envoyez-nous une photo de votre parasol</a> : nous vous indiquons les pièces et la quantité.</p>
+  <p><a href={u('/renouvellement-chaume/')}>Renouveler le chaume de mon parasol</a></p>
+</Guide>

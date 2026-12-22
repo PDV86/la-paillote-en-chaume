@@ -202,7 +202,13 @@ $$<HTMLFormElement>('form[data-form]').forEach((f) => {
     if (!f.checkValidity()) { err.textContent = 'Merci de compléter les champs obligatoires.'; f.reportValidity(); return; }
     const btn = $<HTMLButtonElement>('button[type="submit"]', f)!; btn.disabled = true;
     try {
-      if (!DATA.preview) { const r = await fetch(f.action, { method: 'POST', body: new FormData(f) }); if (!r.ok) throw new Error(String(r.status)); }
+      if (!DATA.preview) {
+        const fd = new FormData(f);
+        // Netlify : une photo par champ déclaré (photo_1 à photo_3), prises dans le sélecteur multiple.
+        const pick = $<HTMLInputElement>('[data-photos]', f);
+        if (pick) { ['photo_1', 'photo_2', 'photo_3'].forEach((k) => fd.delete(k)); Array.from(pick.files || []).slice(0, 3).forEach((file, i) => fd.set(`photo_${i + 1}`, file)); }
+        const r = await fetch(f.action, { method: 'POST', body: fd }); if (!r.ok) throw new Error(String(r.status));
+      }
       f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' });
     } catch { err.textContent = 'L’envoi n’a pas abouti. Appelez-nous ou réessayez dans un instant.'; btn.disabled = false; }
   });

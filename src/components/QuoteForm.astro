@@ -1,12 +1,16 @@
 ---
 import { MODELS } from '../data/catalogue';
 import { SITE } from '../data/site';
-import { u } from '../lib/url';
+import { u, NETLIFY } from '../lib/url';
 interface Props { full?: boolean }
 const { full = true } = Astro.props;
+// Netlify : le formulaire est déclaré dans le HTML (data-netlify) et reçu par Netlify, qui prévient SEREPI par e-mail.
+const formName = full ? 'devis' : 'contact';
+const netlifyAttrs = NETLIFY ? { name: formName, 'data-netlify': 'true', 'netlify-honeypot': 'site_web', 'data-netlify-form': formName } : {};
 ---
 <div>
-  <form class="form" data-form action={u('/api/devis.php')} method="post" enctype="multipart/form-data" novalidate>
+  <form class="form" data-form action={NETLIFY ? u('/') : u('/api/devis.php')} method="post" enctype="multipart/form-data" novalidate {...netlifyAttrs}>
+    {NETLIFY && <input type="hidden" name="form-name" value={formName} />}
     <fieldset class="field"><legend>Votre projet *</legend>
       <div class="choices">
         <label><input type="radio" name="projet" value="identifier" required /> Faire identifier ma paillote (photo)</label>
@@ -42,7 +46,7 @@ const { full = true } = Astro.props;
       <div class="field"><label for="q-cp">Code postal de livraison *</label><input id="q-cp" name="cp" required pattern="[0-9A-Za-z \-]{3,10}" autocomplete="postal-code" /></div>
     </div>
     <div class="field"><label for="q-msg">Votre message</label><textarea id="q-msg" name="message" placeholder="Dimensions, forme du toit, état du chaume, délai souhaité…"></textarea></div>
-    {full && <div class="field"><label for="q-photos">Photos de votre paillote (facultatif)</label><input id="q-photos" name="photos[]" type="file" accept="image/*" multiple /><span class="small muted">Une vue d’ensemble et une vue de dessous du toit suffisent : nous identifions le modèle, les pièces et la quantité.</span></div>}
+    {full && <div class="field"><label for="q-photos">Photos de votre paillote (facultatif)</label>{NETLIFY ? <><input id="q-photos" data-photos type="file" accept="image/*" multiple /><input type="file" name="photo_1" hidden /><input type="file" name="photo_2" hidden /><input type="file" name="photo_3" hidden /></> : <input id="q-photos" name="photos[]" type="file" accept="image/*" multiple />}<span class="small muted">{NETLIFY ? 'Trois photos au plus. ' : ''}Une vue d’ensemble et une vue de dessous du toit suffisent : nous identifions le modèle, les pièces et la quantité.</span></div>}
     <label class="check"><input type="checkbox" name="rgpd" value="1" required /> <span>J’accepte que SEREPI utilise ces informations pour répondre à ma demande. <a href={u('/confidentialite/')}>Confidentialité</a></span></label>
     <input type="text" name="site_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
     <p class="err" data-err role="alert"></p>

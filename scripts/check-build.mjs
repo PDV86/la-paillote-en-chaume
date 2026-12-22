@@ -27,7 +27,7 @@ for (const file of pages) {
   for (const m of html.matchAll(/<script type="application\/(?:ld\+)?json"[^>]*>([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { problems.push(`${path} : JSON invalide`); } }
   const n = (html.replace(/<script[\s\S]*?<\/script>/g, '').match(/\[À (VALIDER|COMPLÉTER)/g) || []).length; if (n) todos[path] = n;
 }
-for (const f of ['sitemap.xml', 'robots.txt', 'llms.txt', '404.html', '.htaccess', 'api/catalogue.json', 'chatbot.json']) if (!existsSync(join(dist, f))) problems.push(`fichier manquant : ${f}`);
+for (const f of ['sitemap.xml', 'robots.txt', 'llms.txt', '404.html', process.env.NETLIFY === 'true' ? '_redirects' : '.htaccess', 'api/catalogue.json', 'chatbot.json']) if (!existsSync(join(dist, f))) problems.push(`fichier manquant : ${f}`);
 // Assistant du site : ses réponses vivent dans chatbot.json, hors des pages. Mêmes contrôles : mentions à valider et liens internes.
 if (existsSync(join(dist, 'chatbot.json'))) {
   const bot = readFileSync(join(dist, 'chatbot.json'), 'utf8');
