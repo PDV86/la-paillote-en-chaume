@@ -146,7 +146,7 @@ export const PRODUCTS: Product[] = [
     spec: 'Platine 40 × 40 cm · mât Ø 100 mm',
     pack: 'Vendu à l’unité',
     per: 'le pied',
-    unitHT: 105,
+    unitHT: 110,
     soon: true,
     image: 'produit-pied-paillote',
     alt: 'Pied de paillote en acier thermolaqué brun, platine carrée et fourreau à trois goussets (image de synthèse d’après le plan de fabrication)',
