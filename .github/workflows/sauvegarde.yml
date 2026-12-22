@@ -1,0 +1,33 @@
+# Copie de sauvegarde de l'ancien site public (pages, images, notices), rangée dans cette branche.
+# Lecture seule côté site : simple téléchargement des pages publiques.
+name: Sauvegarde de l'ancien site
+on:
+  push:
+    branches: [sauvegarde-ancien-site]
+    paths: ['.github/workflows/sauvegarde.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger le site public
+        run: |
+          mkdir -p ancien-site && cd ancien-site
+          wget --mirror --page-requisites --no-parent --no-host-directories --wait=0.3 --tries=2 --timeout=20 \
+            --domains=www.la-paillote-en-chaume.com,la-paillote-en-chaume.com \
+            -e robots=off https://www.la-paillote-en-chaume.com/ || true
+          for f in contact2.htm pics/montage2m.pdf pics/montage2.80m.pdf pics/montage3.80m.pdf pics/chaume.pdf; do
+            wget -q -x -nH --tries=2 --timeout=20 "https://www.la-paillote-en-chaume.com/$f" || true
+          done
+          echo "--- fichiers"; find . -type f | wc -l; du -sh .; find . -maxdepth 1 | sort | head -40
+          echo "--- dossiers"; for d in */; do echo "$d $(find "$d" -type f | wc -l) fichiers $(du -sh "$d" | cut -f1)"; done
+      - name: Ranger dans la branche
+        run: |
+          git config user.name "PDV86"
+          git config user.email "88829572+PDV86@users.noreply.github.com"
+          git add ancien-site
+          git commit -q -m "Copie de l'ancien site public du $(date +%d/%m/%Y) [skip ci]" || echo "rien à ranger"
+          git push -q
