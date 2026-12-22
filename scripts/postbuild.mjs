@@ -42,6 +42,6 @@ if (NETLIFY) {
   // Redirections forcées (« ! ») vers l'adresse définitive, en-têtes de cache, et retrait de ce qui ne sert qu'à un hébergement Apache/PHP.
   writeFileSync(join(dist, '_redirects'), rules.map(([from, to, code]) => `${from}  ${to}  ${code || 301}!`).join('\n') + '\n');
   for (const f of ['.htaccess', 'api/devis.php', 'api/config.example.php']) rmSync(join(dist, f), { force: true });
-  writeFileSync(join(dist, '_headers'), `${PREVIEW ? '/*\n  X-Robots-Tag: noindex\n' : ''}/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/images/*\n  Cache-Control: public, max-age=31536000, immutable\n/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
+  writeFileSync(join(dist, '_headers'), `${PREVIEW ? '/*\n  X-Robots-Tag: noindex\n' : ''}/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/images/*\n  Cache-Control: public, max-age=3600, must-revalidate\n/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 } else if (PREVIEW) writeFileSync(join(dist, '_headers'), '/*\n  X-Robots-Tag: noindex\n');
 console.log(`postbuild : ${urls.length} pages au sitemap, ${rules.length} renvois${PREVIEW ? ' (préversion, noindex)' : ''}`);

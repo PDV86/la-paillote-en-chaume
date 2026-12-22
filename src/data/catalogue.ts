@@ -40,7 +40,7 @@ export const PRODUCTS: Product[] = [
     per: 'la tuile',
     unitHT: 21, // 25,20 € TTC
     tier: { min: 12, unitHT: 19.5 },
-    image: 'produit-tuile-standard',
+    image: 'produit-tuile-standard-v2',
     alt: 'Tuile de chaume standard en roseau, 80 × 45 cm, avec ses 6 crochets (image de synthèse d’après la photo de la tuile)',
     intro: 'La tuile de chaume standard est un panneau souple de roseau d’Afrique du Sud, prêt à fixer sur la structure d’une paillote. Elle sert à couvrir un toit neuf comme à renouveler le chaume d’une paillote existante, SEREPI ou d’une autre marque : elle convient à presque tous les modèles.',
     details: [
@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
     pack: 'Vendu à l’unité',
     per: 'le cône',
     unitHT: 75,
-    image: 'produit-cone-de-faitage',
+    image: 'produit-cone-de-faitage-v2',
     alt: 'Cône de faîtage en chaume de 85 cm de diamètre, avec sa calotte arrondie au sommet (image de synthèse d’après les photos du cône)',
     intro: 'Le cône de faîtage, aussi appelé chapeau de chaume, se pose en dernier au sommet d’un toit rond ou conique. Il recouvre le haut des dernières rangées de tuiles et assure l’étanchéité du sommet.',
     details: [
@@ -101,7 +101,7 @@ export const PRODUCTS: Product[] = [
     pack: 'Vendue à l’unité',
     per: 'la tuile',
     unitHT: 30, // 36 € TTC
-    image: 'produit-tuile-d-angle',
+    image: 'produit-tuile-d-angle-v2',
     alt: 'Tuile d’angle en chaume de 74 × 56 cm, en forme de V (image de synthèse d’après la photo de la tuile)',
     intro: 'La tuile d’angle couvre les arêtes des toits à plusieurs pans, là où deux pans se rejoignent. Elle complète les tuiles standard sur les paillotes et kiosques à toit pyramidal.',
     details: ['Elle se pose sur les arêtes, après les tuiles standard des pans.'],
@@ -149,7 +149,7 @@ export const PRODUCTS: Product[] = [
     per: 'le pied',
     unitHT: 110,
     soon: true,
-    image: 'produit-pied-paillote',
+    image: 'produit-pied-paillote-v2',
     alt: 'Pied de paillote en acier thermolaqué brun, platine carrée et fourreau à trois goussets (image de synthèse d’après le plan de fabrication)',
     intro: 'Le pied en acier remplace le trou de fondation : sa platine se fixe sur une dalle ou une terrasse, et le mât de la paillote s’emboîte dans son fourreau. La paillote se pose ainsi sur un sol dur, et se déplace en fin de saison.',
     details: [
