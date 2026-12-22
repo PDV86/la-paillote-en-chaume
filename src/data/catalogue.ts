@@ -37,8 +37,8 @@ export const PRODUCTS: Product[] = [
     spec: '80 × 45 cm · ép. 5 cm',
     pack: 'Vendue à l’unité · 4 tuiles ≈ 1 m²',
     per: 'la tuile',
-    unitHT: 22.5, // 27 € TTC
-    tier: { min: 12, unitHT: 20.5 },
+    unitHT: 21, // 25,20 € TTC
+    tier: { min: 12, unitHT: 19.5 },
     image: 'produit-tuile-standard',
     alt: 'Tuile de chaume standard en roseau, 80 × 45 cm, vue de face',
     intro: 'La tuile de chaume standard est un panneau souple de roseau d’Afrique du Sud, prêt à fixer sur la structure d’une paillote. Elle sert à couvrir un toit neuf comme à renouveler le chaume d’une paillote existante, SEREPI ou d’une autre marque : elle convient à presque tous les modèles.',
@@ -58,7 +58,7 @@ export const PRODUCTS: Product[] = [
     ],
     usage: 'Une paillote Bora (Ø 2 m) demande 8 tuiles standard et 1 cône de faîtage.',
     faq: [
-      ['Le prix est-il plus bas à partir de 12 tuiles ?', 'Oui. En dessous de 12 tuiles, la tuile standard est à 22,50 € HT (27 € TTC). À partir de 12 tuiles, elle passe à 20,50 € HT, pour toutes les tuiles de la commande.'],
+      ['Le prix est-il plus bas à partir de 12 tuiles ?', 'Oui. En dessous de 12 tuiles, la tuile standard est à 21 € HT (25,20 € TTC). À partir de 12 tuiles, elle passe à 19,50 € HT, pour toutes les tuiles de la commande.'],
       ['Combien de tuiles pour ma paillote ?', 'Une Bora (Ø 2 m) demande 8 tuiles et 1 cône. Pour un autre toit, comptez environ 4 tuiles par m² de toiture mesurée en pente : le calculateur fait le compte.'],
     ],
   },
