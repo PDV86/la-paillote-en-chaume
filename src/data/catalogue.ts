@@ -71,7 +71,7 @@ export const PRODUCTS: Product[] = [
     spec: 'Ø 85 cm · ép. 5 cm',
     pack: 'Vendu à l’unité',
     per: 'le cône',
-    unitHT: 65,
+    unitHT: 75,
     image: 'produit-cone-de-faitage',
     alt: 'Cône de faîtage en chaume de 85 cm de diamètre, vu de côté, avec son sommet arrondi',
     intro: 'Le cône de faîtage, aussi appelé chapeau de chaume, se pose en dernier au sommet d’un toit rond ou conique. Il recouvre le haut des dernières rangées de tuiles et assure l’étanchéité du sommet.',
