@@ -47,6 +47,7 @@ export const FOOTER_LINKS = [
   { label: 'Tuiles de chaume', path: '/tuiles-de-chaume/' },
   { label: 'Calculateur de tuiles', path: '/calculateur-tuiles-de-chaume/' },
   { label: 'Renouveler son chaume', path: '/renouvellement-chaume/' },
+  { label: 'Parasol en chaume', path: '/parasol-en-chaume/' },
   { label: 'Paillote Bora', path: '/paillotes-en-chaume/bora/' },
   { label: 'Paillote Moorea', path: '/paillotes-en-chaume/moorea/' },
   { label: 'Anciens modèles', path: '/paillotes-en-chaume/anciens-modeles/' },

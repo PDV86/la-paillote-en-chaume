@@ -17,7 +17,7 @@ export const GET = () => {
     `- Entreprise : SEREPI, marque « La paillote en chaume », ${SITE.since}.`,
     `- Téléphone : ${SITE.tel}. Site : ${SITE.url}/`,
     ...PRODUCTS.map((p) => `- ${p.name} (${p.spec}) : ${p.unitHT != null ? `${e(p.unitHT)} HT (${e(p.unitHT * (1 + TVA))} TTC) ${p.per}` : 'prix sur demande'}${p.tier ? `, ${e(p.tier.unitHT)} HT (${e(p.tier.unitHT * (1 + TVA))} TTC) dès ${p.tier.min} unités` : ''}. ${U(`/tuiles-de-chaume/${p.slug}/`)}`),
-    `- Paillote Bora : Ø 2,00 m, 2 rangées et un chapeau, 8 tuiles standard et 1 cône de faîtage, structure acier, mât en pin Ø 100 mm traité autoclave classe 4. 570 € HT, 684 € TTC, hors livraison, commande sur demande. ${U('/paillotes-en-chaume/bora/')}`,
+    `- Paillote Bora, aussi appelée parasol en chaume ou parasol en paille (page dédiée : ${U('/parasol-en-chaume/')}) : Ø 2,00 m, 2 rangées et un chapeau, 8 tuiles standard et 1 cône de faîtage, structure acier, mât en pin Ø 100 mm traité autoclave classe 4. 570 € HT, 684 € TTC, hors livraison, commande sur demande. ${U('/paillotes-en-chaume/bora/')}`,
     `- Paillote Moorea : Ø 2,80 m, 5 rangées, structure aluminium ; bientôt de nouveau proposée, tuiles de rechange disponibles. ${U('/paillotes-en-chaume/moorea/')}`,
     '- Environ 4 tuiles par m² de toiture mesurée en pente. Pente conseillée : 30° à 40°.',
     '- Durée de vie du chaume : 8 à 12 ans selon le climat (plus de 12 ans au soleil, 6 à 12 ans en climat tempéré). Aucun entretien ; l’hivernage la prolonge.',
