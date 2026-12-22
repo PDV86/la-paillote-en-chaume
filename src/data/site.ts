@@ -30,7 +30,7 @@ export const SITE = {
     tvaNumber: 'FR86 330726795',
     address: '14 rue de Péronne, 78500 Sartrouville',
     director: 'Bruno de Changy, gérant',
-    host: 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France',
+    host: 'Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis',
   },
 } as const;
 
