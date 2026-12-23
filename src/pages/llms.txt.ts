@@ -20,7 +20,7 @@ export const GET = () => {
     `- Paillote Bora, aussi appelée parasol en chaume ou parasol en paille (page dédiée : ${U('/parasol-en-chaume/')}) : Ø 2,00 m, 2 rangées et un chapeau, 8 tuiles standard et 1 cône de faîtage, structure acier, mât en pin Ø 100 mm traité autoclave classe 4. 570 € HT, 684 € TTC, hors livraison, commande sur demande. ${U('/paillotes-en-chaume/bora/')}`,
     `- Paillote Moorea : Ø 2,80 m, 5 rangées, structure aluminium ; bientôt de nouveau proposée, tuiles de rechange disponibles. ${U('/paillotes-en-chaume/moorea/')}`,
     '- Environ 4 tuiles par m² de toiture mesurée en pente. Pente conseillée : 30° à 40°.',
-    '- Durée de vie du chaume : 8 à 12 ans selon le climat (plus de 12 ans au soleil, 6 à 12 ans en climat tempéré). Aucun entretien ; l’hivernage la prolonge.',
+    '- Durée de vie du chaume : 7 à 10 ans selon le climat (plutôt 10 ans au soleil ou à l’abri, plutôt 7 ans en climat tempéré et humide). Aucun entretien ; l’hivernage la prolonge.',
     '- Fixation des tuiles : crochets en nylon, clous ou agrafes. Rangées du bas vers le haut, cône de faîtage au sommet.',
     '- Professionnels (campings, bars de plage, parcs de loisirs, résidences, golfs) : prix HT, devis conseillé pour équiper un site, sans minimum.',
     '- SEREPI ne réalise pas de toitures de chaumières et ne propose pas de structures sur mesure pour le moment.',

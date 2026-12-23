@@ -55,7 +55,7 @@ export const PRODUCTS: Product[] = [
       ['Fixation', 'Crochets nylon fournis, ou clous, ou agrafes'],
       ['Couverture', 'Environ 4 tuiles par m² de toiture'],
       ['Pente conseillée', '30° à 40°'],
-      ['Durée de vie', '8 à 12 ans selon le climat'],
+      ['Durée de vie', '7 à 10 ans selon le climat'],
     ],
     usage: 'Une paillote Bora (Ø 2 m) demande 8 tuiles standard et 1 cône de faîtage.',
     faq: [

@@ -175,7 +175,7 @@ const INTENTS: BotIntent[] = [
     id: 'duree', chip: 'Durée de vie et entretien',
     keys: ['duree!', 'vie', 'entretien!', 'dure', 'hiver', 'pluie', 'etanche', 'tenir', 'tient', 'demonter', 'moisi', 'vent'],
     html: p(
-      'Le chaume dure de 8 à 12 ans selon le climat : davantage dans les régions ensoleillées ou les endroits abrités, plutôt 6 à 12 ans en climat tempéré et humide.',
+      'Le chaume dure de 7 à 10 ans selon le climat : plutôt 10 ans dans les régions ensoleillées ou les endroits abrités, plutôt 7 ans en climat tempéré et humide.',
       'Il ne demande pas d’entretien. Pour le faire durer, vous pouvez démonter les tuiles en hiver et les remettre au printemps.',
     ),
     links: [link('Durée de vie et entretien', '/conseils/duree-de-vie-entretien-chaume/')], next: ['renouveler', 'matiere'],

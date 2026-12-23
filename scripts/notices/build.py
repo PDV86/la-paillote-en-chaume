@@ -88,7 +88,7 @@ def chaume_page(model_line):
         (5, 'Coiffer avec le cône', 'Posez le cône de faîtage au sommet, fixez son intérieur à la structure avec du fil, puis ajustez pour qu’aucun jour n’apparaisse.', '', I.chaume_cone()),
     ]
     s = ''.join(f'<div class="card step">{svgx}<div><span class="n">{n}</span><h3>{t}</h3><p>{p}</p>{f"<p class=tip>{tip}</p>" if tip else ""}</div></div>' for n, t, p, tip, svgx in steps)
-    s += f'<div class="card" style="background:#F5EDE0"><h3>Pour {model_line}</h3><p style="margin:0">Commandez les pièces sur <b>{WEB}</b> : le calculateur donne les quantités et le kit s’ajoute au panier en un clic.</p><p class="tip">Le chaume dure en moyenne 8 à 12 ans selon le climat et l’exposition {TODO("À VALIDER : 6 à 8 ans ?")}. La structure reste : seules les tuiles se changent.</p></div>'
+    s += f'<div class="card" style="background:#F5EDE0"><h3>Pour {model_line}</h3><p style="margin:0">Commandez les pièces sur <b>{WEB}</b> : le calculateur donne les quantités et le kit s’ajoute au panier en un clic.</p><p class="tip">Le chaume dure en moyenne 7 à 10 ans selon le climat et l’exposition. La structure reste : seules les tuiles se changent.</p></div>'
     return f'<section class="page sm"><p class="kicker">Couverture</p><h2>Poser le chaume</h2><div class="grid">{s}</div>'
 
 def contact_page(extra=''):
