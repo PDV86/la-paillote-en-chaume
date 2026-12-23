@@ -2,21 +2,15 @@
 import Base from '../layouts/Base.astro';
 import Img from '../components/Img.astro';
 import ProductCard from '../components/ProductCard.astro';
-import Calculator from '../components/Calculator.astro';
-import Wall from '../components/Wall.astro';
 import Reassure from '../components/Reassure.astro';
 import Facts from '../components/Facts.astro';
-import Faq from '../components/Faq.astro';
 import KitBora from '../components/KitBora.astro';
-import Matiere from '../components/Matiere.astro';
-import Bientot from '../components/Bientot.astro';
 import VideoMontage from '../components/VideoMontage.astro';
 import { PRODUCTS, byId, ttc, eur } from '../data/catalogue';
-import { FAQ_ALL } from '../data/faq';
 import { SITE, REFS } from '../data/site';
-import { faqLd, itemListLd } from '../lib/seo';
+import { itemListLd } from '../lib/seo';
 import { u } from '../lib/url';
-const faq = [FAQ_ALL[5], FAQ_ALL[1], FAQ_ALL[8], FAQ_ALL[4]];
+const shop = PRODUCTS.filter((p) => !p.soon);
 const t = byId('tuile');
 const tier = t.tier!;
 ---
@@ -25,20 +19,26 @@ const tier = t.tier!;
   description="Paillotes et parasols en chaume à monter soi-même, tuiles de rechange en roseau d’Afrique du Sud vendues à l’unité, expédiées sous 8 jours."
   path="/"
   image="/images/og-la-paillote-en-chaume.jpg"
-  ld={[faqLd(faq), itemListLd('/', PRODUCTS.map((p) => ({ name: p.name, path: `/tuiles-de-chaume/${p.slug}/` })))]}
+  ld={[itemListLd('/', shop.map((p) => ({ name: p.name, path: `/tuiles-de-chaume/${p.slug}/` })))]}
 >
   <section class="intro" aria-label="Présentation">
     <div class="wrap grid">
       <div>
         <h1 class="t">Paillotes en chaume et tuiles de rechange</h1>
-        <p class="lead">Une couverture en roseau naturel qui se répare : tuiles de chaume, cônes de faîtage et tuiles d’angle pour renouveler le toit de votre paillote sans changer sa structure. Vendus à l’unité, expédiés sur palette dans toute la France.</p>
-        <p class="price-line">
-          <span>Tuile 80 × 45 cm : <b data-ht-short={t.unitHT}>{eur(ttc(t.unitHT!))} TTC</b></span>
-          <span>Dès {tier.min} tuiles : <b data-ht-short={tier.unitHT}>{eur(ttc(tier.unitHT))} TTC</b> la tuile</span>
-          <span>Expédition sous 8 jours</span>
-        </p>
-        <div class="ctas"><a href="#boutique" class="btn gold">Voir les tuiles et les prix</a><a href="#calculateur" class="arrow">Calculer mes quantités</a></div>
-        <p class="more">Un <a href={u('/parasol-en-chaume/')}>parasol en chaume</a> complet ? La <a href={u('/paillotes-en-chaume/bora/')}>paillote Bora</a> est à 684 € TTC (570 € HT), hors livraison. Un doute sur votre modèle ? <a href={u('/devis/?projet=identifier')}>Faites-la identifier par photo</a>.</p>
+        <p class="lead">La paillote en chaume naturel, à monter soi-même, et le chaume pour la refaire à neuf. SEREPI fournit {SITE.since} les particuliers, les campings et les plages, partout en France.</p>
+        <div class="doors">
+          <a class="door" href={u('/renouvellement-chaume/')}>
+            <span class="k">J’ai déjà une paillote</span>
+            <b>Renouveler mon chaume</b>
+            <span class="p">La tuile 80 × 45 cm : <i data-ht-short={t.unitHT}>{eur(ttc(t.unitHT!))} TTC</i>, <i data-ht-short={tier.unitHT}>{eur(ttc(tier.unitHT))} TTC</i> dès {tier.min} tuiles</span>
+          </a>
+          <a class="door alt" href={u('/paillotes-en-chaume/bora/')}>
+            <span class="k">Je cherche une paillote</span>
+            <b>Découvrir la Bora</b>
+            <span class="p">Parasol en chaume Ø 2 m en kit : <i>684,00 € TTC</i>, hors livraison</span>
+          </a>
+        </div>
+        <p class="more">Un doute sur votre modèle ? <a href={u('/devis/?projet=identifier')}>Envoyez une photo, nous l’identifions</a>. Tuiles {SITE.shipDelay}.</p>
       </div>
       <figure>
         <Img name="bar-de-plage-paillotes-bora" alt="Paillotes Bora en chaume sur la terrasse d’un bar de plage, face à la mer" eager sizes="(max-width:900px) 100vw, 55vw" />
@@ -51,9 +51,9 @@ const tier = t.tier!;
     <div class="wrap">
       <div class="head-row">
         <div class="head"><h2 class="t">Tuiles de chaume au détail</h2><p>Les quatre pièces d’une toiture en chaume, en roseau d’Afrique du Sud. Le prix de la tuile standard baisse à partir de {tier.min} tuiles dans la commande.</p></div>
-        <a class="arrow" href={u('/tuiles-de-chaume/')}>Fiches et caractéristiques</a>
+        <a class="arrow" href={u('/calculateur-tuiles-de-chaume/')}>Calculer mes quantités</a>
       </div>
-      <div class="prods">{PRODUCTS.map((p) => <ProductCard p={p} />)}</div>
+      <div class="prods">{shop.map((p) => <ProductCard p={p} />)}</div>
       <p class="small muted" style="margin-top:20px">Prix TTC pour les particuliers. Professionnels : choisissez « Pro » en haut de page pour afficher les prix hors taxes.</p>
     </div>
   </section>
@@ -66,110 +66,52 @@ const tier = t.tier!;
       </div>
       <div>
         <h2 class="t">Garder la structure, changer le chaume</h2>
-        <p>Pas besoin de racheter une paillote : on retire l’ancienne couverture et on pose les tuiles neuves sur la structure existante, par crochets en nylon, clous ou agrafes. Les pièces dépendent de la forme du toit.</p>
+        <p>Pas besoin de racheter une paillote : on retire l’ancienne couverture et on pose les tuiles neuves sur la structure existante. Le chaume dure de 7 à 10 ans selon le climat, la structure reste.</p>
         <ul class="pieces" style="margin-top:18px">
-          <li><b>Toit rond</b><span>Bora, Moorea, parasol : tuiles standard et 1 cône de faîtage</span></li>
-          <li><b>Toit à plusieurs pans</b><span>Tuiles standard, tuiles d’angle sur les arêtes et 1 cône</span></li>
+          <li><b>Toit rond</b><span>Bora, Moorea, Acapulco, parasol : tuiles standard et 1 cône de faîtage</span></li>
+          <li><b>Toit à arêtes</b><span>Tuiles standard, tuiles d’angle sur les arêtes et 1 cône</span></li>
           <li><b>Toit à deux pans</b><span>Tuiles standard et faîtières en V sur le faîtage</span></li>
         </ul>
-          <div class="ctas" style="margin-top:22px"><a class="btn solid" href={u('/renouvellement-chaume/')}>Renouveler mon chaume</a><a class="arrow" href={u('/paillotes-en-chaume/anciens-modeles/')}>Reconnaître mon modèle</a></div>
+        <div class="ctas" style="margin-top:22px"><a class="btn solid" href={u('/renouvellement-chaume/')}>Renouveler mon chaume</a><a class="arrow" href={u('/paillotes-en-chaume/anciens-modeles/')}>Reconnaître mon modèle</a></div>
       </div>
     </div>
   </section>
 
-  <Matiere />
-
-  <section class="sec creme">
-    <div class="wrap"><Calculator heading="h2" /></div>
-  </section>
-
-  <section class="sec" aria-labelledby="montage-t">
+  <section class="sec creme" aria-labelledby="bora-t">
     <div class="wrap two">
       <div>
-        <h2 class="t" id="montage-t">Une paillote qui se monte soi-même</h2>
-        <p>La paillote Bora arrive en kit : un mât en pin, une structure en acier d’un seul tenant, 8 tuiles de chaume et un cône de faîtage. Les tuiles s’accrochent une à une, le chapeau coiffe le sommet.</p>
-        <p><a class="arrow" href={u('/notices-de-montage/')}>Voir la vidéo de montage complète</a></p>
+        <h2 class="t" id="bora-t">La paillote Bora, à monter soi-même</h2>
+        <p>Un parasol en chaume de 2 mètres de diamètre pour une terrasse, un bord de piscine ou un emplacement de camping. Elle arrive en kit et se monte sans professionnel : un mât en pin, une structure en acier d’un seul tenant, 8 tuiles de chaume et un cône de faîtage.</p>
+        <Facts label="La paillote Bora" rows={[
+          ['Diamètre', '2,00 m'],
+          ['Structure', 'Acier d’un seul tenant, mât en pin Ø 100 mm traité autoclave classe 4'],
+          ['Prix', '684,00 € TTC (570,00 € HT), hors livraison'],
+          ['Délai', 'Livrée sous une semaine environ'],
+        ]} />
+        <div class="ctas" style="margin-top:22px"><a class="btn solid" href={u('/devis/?projet=bora&modele=bora')}>Demander un devis pour une Bora</a><a class="arrow" href={u('/paillotes-en-chaume/bora/')}>Fiche et vidéo de montage</a></div>
       </div>
       <VideoMontage mode="loop" />
     </div>
   </section>
 
-  <section class="sec">
-    <div class="wrap two">
-      <figure class="figure"><Img name="paillote-bora-piscine" alt="Paillote en chaume Bora neuve sur mât en bois, au bord d’une piscine" sizes="(max-width:900px) 100vw, 45vw" /><figcaption>Bora au bord d’une piscine, photo SEREPI</figcaption></figure>
-      <div>
-        <h2 class="t">La paillote Bora, à monter soi-même</h2>
-        <p>Un parasol en chaume de 2 mètres de diamètre pour une terrasse, un bord de piscine ou un emplacement de camping. Elle se monte et se démonte sans professionnel, et elle est livrée sous une semaine environ.</p>
-        <Facts label="La paillote Bora" rows={[
-          ['Diamètre', '2,00 m'],
-          ['Couverture', '2 rangées (5 + 3 tuiles standard) et 1 cône de faîtage'],
-          ['Structure', 'Acier d’un seul montant, mât en pin Ø 100 mm traité autoclave classe 4'],
-          ['Prix', '684,00 € TTC (570,00 € HT), hors livraison'],
-        ]} />
-        <p class="small muted" style="margin-top:14px">La Moorea (Ø 2,80 m) sera de nouveau proposée prochainement. Ses tuiles de rechange sont déjà en vente.</p>
-        <KitBora />
-        <div class="ctas" style="margin-top:22px"><a class="btn solid" href={u('/devis/')}>Commander ou demander un devis</a><a class="arrow" href={u('/paillotes-en-chaume/bora/')}>Fiche complète</a></div>
-      </div>
-    </div>
-  </section>
-
-  <Bientot />
-
   <section class="pro-split" aria-labelledby="pros-t">
     <Img name="paillotes-bora-coucher-de-soleil" alt="Paillotes Bora en chaume sur une terrasse de bar de plage, au coucher du soleil" sizes="(max-width:900px) 100vw, 55vw" />
     <div class="txt">
       <h2 class="t" id="pros-t">Campings, bars de plage, parcs de loisirs</h2>
-      <p>SEREPI fournit des paillotes complètes et les tuiles pour renouveler les toitures existantes. Les prix des tuiles sont affichés hors taxes ; tuiles de remplacement ou équipement d’un site, le devis est établi selon le volume.</p>
-      <ul>
-        <li>Prix hors taxes sur tout le site avec le mode « Pro »</li>
-        <li>Raison sociale et SIRET à la commande, facture avec TVA</li>
-        <li>Devis quelle que soit la quantité, transport compris</li>
-      </ul>
+      <p>SEREPI fournit des paillotes complètes et les tuiles pour renouveler les toitures existantes. Tuiles de remplacement ou équipement d’un site, le devis est établi selon le volume, transport compris.</p>
       <p class="refs-line">Ils ont équipé leurs sites : {REFS.join(', ')}.</p>
-      <div class="ctas"><a class="btn gold" href={u('/devis/?profil=pro')}>Demander un devis professionnel</a><a class="arrow" href={u('/professionnels/')}>Page professionnels</a></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="head-row">
-        <div class="head"><h2 class="t">Réalisations</h2><p>Bords de mer, piscines, jardins et campings : toutes les photos sont des installations SEREPI.</p></div>
-        <a class="arrow" href={u('/realisations/')}>Toutes les réalisations</a>
-      </div>
-      <Wall mosaic pick={['realisation-camping-piscine', 'realisation-bora-jardin-piscine', 'realisation-moorea-jardin', 'realisation-acapulco', 'realisation-terrasse-bois']} />
+      <div class="ctas"><a class="btn gold" href={u('/devis/?projet=volume&profil=pro')}>Demander un devis professionnel</a><a class="arrow" href={u('/realisations/')}>Voir les réalisations</a></div>
     </div>
   </section>
 
   <section class="sec tight creme" aria-label="Nos engagements"><div class="wrap"><Reassure /></div></section>
 
-  <section class="sec" aria-labelledby="serepi-t">
-    <div class="wrap two">
-      <figure class="figure"><Img name="terrasse-bar-de-plage-paillotes" alt="Paillotes en chaume SEREPI sur la terrasse d’un bar de plage" sizes="(max-width:900px) 100vw, 45vw" /></figure>
-      <div>
-        <h2 class="t" id="serepi-t">SEREPI, spécialiste de la paillote en chaume</h2>
-        <p>SEREPI fournit {SITE.since} des paillotes en chaume à monter soi-même et le chaume pour les entretenir, aux particuliers comme aux campings, plages et parcs de loisirs. Le roseau vient d’Afrique du Sud ; les pièces de rechange sont en stock en France.</p>
-        <p style="margin-top:12px">Nous connaissons nos anciens modèles comme les nouveaux : envoyez une photo de votre paillote, nous vous disons quoi commander.</p>
-        <div class="ctas" style="margin-top:22px"><a class="btn line" href={u('/a-propos/')}>Notre histoire</a><a class="arrow" href={u('/devis/?projet=identifier')}>Faire identifier ma paillote</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec creme">
-    <div class="wrap two top">
-      <div>
-        <h2 class="t">Avant de commander</h2>
-        <p class="muted">SEREPI fournit {SITE.since} des paillotes en chaume à monter soi-même et les tuiles de chaume naturel pour les renouveler, aux particuliers comme aux professionnels.</p>
-        <p style="margin-top:20px"><a class="arrow" href={u('/faq/')}>Toutes les questions</a></p>
-      </div>
-      <Faq items={faq} open />
-    </div>
-  </section>
-
   <section class="sec dark">
     <div class="wrap narrow">
       <h2 class="t">Une question sur votre paillote ?</h2>
-      <p>Modèle, quantité de tuiles, livraison : appelez-nous, ou envoyez une photo de votre paillote avec une demande de devis.</p>
-      <div class="ctas" style="margin-top:26px"><a class="btn gold" href={`tel:${SITE.telIntl}`}>{SITE.tel}</a><a class="btn ghost" href={u('/devis/')}>Demande de devis</a></div>
+      <p>Modèle, quantité de tuiles, livraison : écrivez-nous, avec une photo de votre paillote si vous en avez une. Nous répondons par e-mail.</p>
+      <div class="ctas" style="margin-top:26px"><a class="btn gold" href={u('/contact/')}>Nous écrire</a><a class="btn ghost" href={u('/devis/')}>Demande de devis</a></div>
+      <p class="quick">À lire aussi : <a href={u('/faq/')}>questions fréquentes</a> · <a href={u('/livraison/')}>livraison</a> · <a href={u('/notices-de-montage/')}>notices de montage</a> · <a href={u('/conseils/')}>conseils</a> · <a href={u('/a-propos/')}>à propos de SEREPI</a></p>
     </div>
   </section>
 </Base>

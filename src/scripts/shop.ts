@@ -99,7 +99,7 @@ document.addEventListener('click', (e) => {
   }
   const step = t.closest<HTMLElement>('[data-step]');
   if (step) { const inp = $<HTMLInputElement>('input', step.closest('.qty')!)!; inp.value = String(Math.max(1, (Number(inp.value) || 1) + Number(step.dataset.step))); inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
-  const m = t.closest<HTMLElement>('[data-mode]'); if (m) return setMode(m.dataset.mode as 'part' | 'pro');
+  const m = t.closest<HTMLElement>('button[data-mode]'); if (m) return setMode(m.dataset.mode as 'part' | 'pro');
   if (t.closest('[data-open-cart]')) return openCart();
   if (t.closest('[data-close-cart]') || t.matches('[data-drawer]')) return closeCart();
   if (t.closest('[data-open-menu]')) { $('#mnav')!.hidden = false; $('[data-open-menu]')!.setAttribute('aria-expanded', 'true'); return; }
@@ -192,6 +192,8 @@ document.addEventListener('keydown', (e) => { if (lb && !lb.hidden) { if (e.key 
 {
   const q = new URLSearchParams(location.search);
   const pj = q.get('projet'); if (pj) $$<HTMLInputElement>(`input[name="projet"][value="${CSS.escape(pj)}"]`).forEach((i) => (i.checked = true));
+  const md = q.get('modele'); if (md) $$<HTMLSelectElement>('select[name="modele"]').forEach((s) => { if ([...s.options].some((o) => o.value === md)) s.value = md; });
+  const pr = q.get('produit'); if (pr) $$<HTMLTextAreaElement>('textarea[name="message"]').forEach((t) => { if (!t.value) t.value = `Produit : ${pr.slice(0, 80)}\nQuantité souhaitée : `; });
   const pf = q.get('profil'); if (pf) $$<HTMLInputElement>(`input[name="profil"][value="${pf === 'pro' ? 'professionnel' : 'particulier'}"]`).forEach((i) => (i.checked = true));
 }
 $$<HTMLFormElement>('form[data-form]').forEach((f) => {

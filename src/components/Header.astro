@@ -12,7 +12,7 @@ const burgerIcon = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden=
 ---
 <div class="topline"><div class="wrap">
   <span class="l">Tuiles de chaume {SITE.shipDelay} · France entière, Corse comprise</span>
-  <span class="r"><a href={`tel:${SITE.telIntl}`}>{SITE.tel}</a><a class="dv" href={u('/devis/')}>Demander un devis</a>
+  <span class="r"><a href={u('/contact/')}>Nous écrire</a><a class="dv" href={u('/devis/')}>Demander un devis</a>
     <span class="mode" role="group" aria-label="Affichage des prix"><button type="button" data-mode="part" aria-pressed="true" title="Prix TTC">Particulier</button><button type="button" data-mode="pro" aria-pressed="false" title="Prix hors taxes">Pro</button></span></span>
 </div></div>
 <header class="hdr" data-hdr>
@@ -47,8 +47,9 @@ const burgerIcon = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden=
   <ul>
     <li><a href={u('/')}>Accueil</a></li>
     {NAV.map((n) => <li><a href={u(n.path)}>{n.label}</a></li>)}
+    <li><a href={u('/parasol-en-chaume/')}>Parasol en chaume</a></li>
     <li><a href={u('/faq/')}>Questions fréquentes</a></li>
     <li><a href={u('/contact/')}>Contact</a></li>
   </ul>
-  <div class="ctas">{SHOP ? <a class="btn gold" href={u('/tuiles-de-chaume/')}>Commander des tuiles</a> : <a class="btn gold" href={u('/devis/')}>Demander un devis</a>}<a class="btn line" href={`tel:${SITE.telIntl}`}>{SITE.tel}</a></div>
+  <div class="ctas">{SHOP ? <a class="btn gold" href={u('/tuiles-de-chaume/')}>Commander des tuiles</a> : <a class="btn gold" href={u('/devis/')}>Demander un devis</a>}<a class="btn line" href={u('/contact/')}>Nous écrire</a></div>
 </nav>

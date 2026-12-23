@@ -54,7 +54,7 @@ const todo = (s: string) => s.replace(/\[(À (?:VALIDER|COMPLÉTER)[^\]]*)\]/g, 
   <section class="sec tight" style="padding-top:0"><div class="wrap models">
     {models.map((m) => (
       <article class="model" id={m.id}>
-        {m.img ? <figure><Img name={m.img} alt={m.name} sizes="(max-width:760px) 100vw, 320px" style="border-radius:6px" /></figure> : <div class="ph">Photo à venir</div>}
+        {m.img ? <figure><Img name={m.img} alt={m.name} sizes="(max-width:760px) 100vw, 320px" style="border-radius:6px" /></figure> : null}
         <div>
           <p class="meta">{m.kind} · {m.dims}</p>
           <h2 class="t" style="font-size:26px">{m.name}</h2>

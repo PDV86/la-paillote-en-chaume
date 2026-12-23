@@ -384,3 +384,28 @@ div.nudge .btn{justify-self:start;background:#fff}
 .soon-facts b{display:inline-block;min-width:118px;color:var(--charbon);font-weight:600}
 .soon-cta{margin-top:clamp(24px,3vw,36px);align-items:center}
 @media (max-width:900px){.soon-grid{grid-template-columns:1fr}}
+
+/* Accueil : deux portes d'entrée */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 18px}
+.door{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:10px;background:var(--bronze);color:#fff;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.door:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.14)}
+.door .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.door b{font-family:var(--serif);font-size:23px;font-weight:400;line-height:1.2}
+.door b::after{content:"\00a0→"}
+.door .p{font-size:13.5px;line-height:1.45;opacity:.95}
+.door .p i{font-style:normal;font-weight:600}
+.door.alt{background:#fff;color:inherit;border:1px solid var(--field)}
+@media (max-width:640px){.doors{grid-template-columns:1fr}}
+.sec.dark .quick{margin-top:22px;font-size:14px;opacity:.85}
+.sec.dark .quick a{color:inherit}
+/* Fiche Bora : prix et devis en tête */
+.buybox{border:1px solid var(--field);border-radius:10px;background:#fff;padding:20px 22px}
+.buybox .px{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0}
+.buybox .px b{font-size:30px;font-weight:600;line-height:1.1}
+.buybox .px span{font-size:14px;opacity:.75}
+.buybox ul{margin:14px 0 16px;padding-left:18px;font-size:15px;line-height:1.6}
+.buybox .ctas{margin:0 0 12px}
+@media (max-width:900px){.bora-top>div{display:contents}.bora-top .buybox{order:-1}}
+/* Formulaires : aucun champ ne dépasse sur mobile */
+.form,.form .row2>*,.field{min-width:0;max-width:100%}
+.field>input,.field>select,.field>textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}

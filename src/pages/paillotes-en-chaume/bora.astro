@@ -28,16 +28,19 @@ const product = {
   offers: { '@type': 'Offer', price: '684.00', priceCurrency: 'EUR', url: abs(path) },
   additionalProperty: specs.map(([n, v]) => ({ '@type': 'PropertyValue', name: n, value: v })),
 };
+const videoLd = { '@type': 'VideoObject', name: 'Montage de la paillote en chaume Bora, pas à pas', description: 'Le montage de la paillote Bora de 2 m de diamètre : fondation, mât, structure en acier, pose des tuiles de chaume et du cône de faîtage.', thumbnailUrl: [abs('/video/montage-bora-affiche.jpg')], contentUrl: abs('/video/montage-bora.mp4'), uploadDate: '2026-12-22T17:00:00+01:00', duration: 'PT2M6S' };
 ---
-<Base title="Parasol paillote en chaume naturel Ø 2 m - Bora | SEREPI" description="Parasol paillote Bora en chaume de roseau : Ø 2 m, 2 rangées de tuiles, structure acier et mât en pin traité. À monter soi-même, couverture remplaçable." path={path} pageType="ItemPage" crumbs={crumbs} image="/images/paillote-bora-piscine-1000.webp" ld={[product, faqLd(faq)]}>
+<Base title="Parasol paillote en chaume naturel Ø 2 m - Bora | SEREPI" description="Paillote Bora, parasol en chaume naturel Ø 2 m à monter soi-même : 684 € TTC hors livraison. Structure acier, mât en pin traité, chaume remplaçable." path={path} pageType="ItemPage" crumbs={crumbs} image="/images/paillote-bora-piscine-1000.webp" ld={[product, faqLd(faq), videoLd]}>
   <PageHead crumbs={crumbs} title="Paillote Bora, parasol en chaume naturel Ø 2 m" lead="La Bora est le parasol en chaume le plus compact de la gamme SEREPI : 2 mètres de diamètre, pour une terrasse, un bord de piscine ou un emplacement de camping. Elle se monte et se démonte sans professionnel." />
-  <section class="sec tight"><div class="wrap two top">
+  <section class="sec tight"><div class="wrap two top bora-top">
     <figure class="figure"><Img name="paillote-bora-piscine" alt="Paillote en chaume Bora neuve sur mât en bois, au bord d’une piscine" eager sizes="(max-width:900px) 100vw, 45vw" /><figcaption>Bora au bord d’une piscine · photo SEREPI</figcaption></figure>
     <div>
-      <h2 class="t" style="font-size:22px">Caractéristiques</h2>
+      <div class="buybox"><p class="px"><b>684,00 € TTC</b><span>570,00 € HT · hors livraison</span></p>
+        <ul><li>Kit complet à monter soi-même</li><li>Chaume naturel remplaçable tuile par tuile</li><li>Livrée sous une semaine environ</li></ul>
+        <div class="ctas"><a class="btn solid" href={u('/devis/?projet=bora&modele=bora')}>Demander un devis</a><a class="btn line" href={u('/notices/notice-montage-bora.pdf')}>Notice de montage (PDF)</a></div>
+        <p class="small muted">La paillote complète se commande sur demande : nous vous confirmons le prix du transport par e-mail.</p></div>
+      <h2 class="t" style="font-size:22px;margin-top:28px">Caractéristiques</h2>
       <table class="specs"><tbody>{specs.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody></table>
-      <div class="notice" style="margin-top:22px"><b>684,00 € TTC</b> soit 570,00 € HT, hors livraison. La paillote complète se commande sur demande : nous vous confirmons le prix du transport, pour une livraison sous une semaine environ.</div>
-      <div class="ctas" style="margin-top:20px"><a class="btn solid" href={u('/devis/')}>Commander ou demander un devis</a><a class="btn line" href={u('/notices/notice-montage-bora.pdf')}>Notice de montage (PDF)</a></div>
     </div>
   </div></section>
   <section class="sec creme"><div class="wrap two">

@@ -12,7 +12,7 @@ const href = u(`/tuiles-de-chaume/${p.slug}/`);
 const pct = p.tier && p.unitHT ? Math.round((1 - p.tier.unitHT / p.unitHT) * 100) : 0;
 ---
 <article class="prod">
-  <div class="pic">{p.image ? <Img name={p.image} alt={p.alt} sizes="(max-width:520px) 90vw, (max-width:1050px) 45vw, 22vw" /> : <span class="small muted">Photo à venir</span>}</div>
+  <div class="pic">{p.image ? <Img name={p.image} alt={p.alt} sizes="(max-width:520px) 90vw, (max-width:1050px) 45vw, 22vw" /> : null}</div>
   {p.soon && <span class="soon-tag">Bientôt disponible</span>}
   <H class="t" style="font-size:18px"><a href={href}>{p.name}</a></H>
   <p class="spec">{p.spec}<br />{p.pack}</p>
@@ -27,12 +27,12 @@ const pct = p.tier && p.unitHT ? Math.round((1 - p.tier.unitHT / p.unitHT) * 100
       {SHOP ? <div class="actions" data-buy>
         <div class="qty"><button type="button" data-step="-1" aria-label="Moins">−</button><input type="number" min="1" max="999" value="1" aria-label={`Quantité de ${p.name}`} inputmode="numeric" /><button type="button" data-step="1" aria-label="Plus">+</button></div>
         <button type="button" class="btn solid sm" data-add={p.id}>Ajouter</button>
-      </div> : <div class="actions"><a class="btn solid sm" href={u('/devis/')}>Demander un devis</a></div>}
+      </div> : <div class="actions"><a class="btn solid sm" href={u(`/devis/?projet=renouvellement&produit=${encodeURIComponent(p.name)}`)}>Demander un devis</a></div>}
     </>
   ) : (
     <>
       <div class="price"><span set:html={rich(p.priceTodo || 'Prix sur demande')} /></div>
-      <div class="actions"><a class="btn line sm" href={u('/devis/')}>Demander un prix</a></div>
+      <div class="actions"><a class="btn line sm" href={u(`/devis/?projet=renouvellement&produit=${encodeURIComponent(p.name)}`)}>Demander un prix</a></div>
     </>
   )}
 </article>

@@ -37,7 +37,7 @@ export const SITE = {
 export const NAV = [
   { label: 'Tuiles de chaume', path: '/tuiles-de-chaume/' },
   { label: 'Renouveler son chaume', path: '/renouvellement-chaume/' },
-  { label: 'Paillotes', path: '/paillotes-en-chaume/' },
+  { label: 'Paillotes et parasols', path: '/paillotes-en-chaume/' },
   { label: 'Professionnels', path: '/professionnels/' },
   { label: 'Réalisations', path: '/realisations/' },
   { label: 'Conseils', path: '/conseils/' },
@@ -62,5 +62,5 @@ export const FOOTER_LINKS = [
   { label: 'Contact', path: '/contact/' },
 ] as const;
 
-/** Références clients reprises du site actuel. */
+/** Références clients. */
 export const REFS = ['Bois Masson', 'Lou Pignada', 'Cigoland', 'New Beach', 'Les Pierres Couchées', 'Alsafun', 'Garbiso'];
