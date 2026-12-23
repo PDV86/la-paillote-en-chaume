@@ -12,7 +12,7 @@ const path = '/confidentialite/';
     <h2 class="t">Utilisation</h2>
     <p>Ces données servent uniquement à traiter votre demande ou votre commande et à établir les factures. Elles ne sont ni vendues ni cédées. Aucun paiement n’est effectué sur le site.</p>
     <h2 class="t">Mesure d’audience et cookies</h2>
-    <p>Le site n’utilise ni cookie publicitaire ni outil de mesure d’audience. La conversation avec l’assistant du site reste enregistrée dans votre navigateur.</p>
+    {(SITE.umami.id as string) ? <p>Le site n’utilise aucun cookie publicitaire. La fréquentation est mesurée avec Umami, sans cookie et sans identifier les visiteurs : pages vues, provenance, type d’appareil et clics sur les boutons de contact et de devis. La conversation avec l’assistant du site reste enregistrée dans votre navigateur.</p> : <p>Le site n’utilise ni cookie publicitaire ni outil de mesure d’audience. La conversation avec l’assistant du site reste enregistrée dans votre navigateur.</p>}
     <h2 class="t">Vos droits</h2>
     <p>Vous pouvez demander l’accès, la rectification ou la suppression de vos données en nous contactant au {SITE.tel}. Vous pouvez aussi saisir la CNIL.</p>
   </div></section>

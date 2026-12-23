@@ -212,6 +212,7 @@ $$<HTMLFormElement>('form[data-form]').forEach((f) => {
         const r = await fetch(f.action, { method: 'POST', body: fd }); if (!r.ok) throw new Error(String(r.status));
       }
       f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' });
+      const fdT = new FormData(f); track(f.querySelector('[name="modele"]') ? 'devis-envoye' : 'contact-envoye', { projet: String(fdT.get('projet') || ''), profil: String(fdT.get('profil') || ''), modele: String(fdT.get('modele') || '') });
     } catch { err.textContent = 'L’envoi n’a pas abouti. Appelez-nous ou réessayez dans un instant.'; btn.disabled = false; }
   });
 });
@@ -246,3 +247,21 @@ co?.addEventListener('submit', async (e) => {
 
 if (document.querySelector('[data-clear-cart]')) { cart = []; store.set('serepi-cart', cart); }
 setMode(mode);
+
+/* ---------- Mesure d'audience : parcours client (Umami, sans cookie) ---------- */
+// Sans identifiant Umami dans src/data/site.ts, le script Umami n'est pas chargé et track() ne fait rien.
+function track(name: string, data?: Record<string, string>) {
+  try { (window as unknown as { umami?: { track: (n: string, d?: Record<string, string>) => void } }).umami?.track(name, data); } catch { /* jamais bloquant */ }
+}
+document.addEventListener('click', (e) => {
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]'); if (!a) return;
+  const href = a.getAttribute('href') || ''; const page = location.pathname;
+  if (a.classList.contains('door')) return track('accueil-porte', { porte: a.classList.contains('alt') ? 'bora' : 'renouvellement' });
+  if (href.startsWith('tel:')) return track('clic-telephone', { page });
+  if (href.startsWith('mailto:')) return track('clic-mail', { page });
+  if (/\.pdf($|\?)/.test(href)) return track('telechargement-notice', { fichier: href.split('/').pop() || '', page });
+  if (href.includes('/devis/')) return track('clic-devis', { page, projet: new URLSearchParams(href.split('?')[1] || '').get('projet') || '' });
+  if (href.includes('/contact/')) return track('clic-contact', { page });
+}, true);
+document.addEventListener('play', (e) => { const v = e.target as HTMLVideoElement; if (v.tagName === 'VIDEO' && v.controls && !v.dataset.tracked) { v.dataset.tracked = '1'; track('video-montage-lecture', { page: location.pathname }); } }, true);
+document.addEventListener('change', (e) => { const c = (e.target as HTMLElement).closest<HTMLElement>('[data-calc]'); if (c && !c.dataset.tracked) { c.dataset.tracked = '1'; track('calculateur-utilise', { page: location.pathname }); } }, true);

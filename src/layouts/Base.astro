@@ -70,6 +70,7 @@ const robots = noindex || PREVIEW ? 'noindex, nofollow' : 'index, follow, max-im
     <script type="application/ld+json" set:html={jsonLd} />
     <script type="application/json" id="shop-data" set:html={shopData} />
     <slot name="head" />
+    {(SITE.umami.id as string) && !PREVIEW && <script is:inline defer src={SITE.umami.src} data-website-id={SITE.umami.id} data-domains="www.la-paillote-en-chaume.com,la-paillote-en-chaume.com"></script>}
   </head>
   <body>
     <a class="skip" href="#main">Aller au contenu</a>
