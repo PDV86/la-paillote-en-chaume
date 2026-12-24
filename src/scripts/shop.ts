@@ -212,7 +212,7 @@ $$<HTMLFormElement>('form[data-form]').forEach((f) => {
         const r = await fetch(f.action, { method: 'POST', body: fd }); if (!r.ok) throw new Error(String(r.status));
       }
       f.hidden = true; ok.hidden = false; ok.scrollIntoView({ block: 'center' });
-      const fdT = new FormData(f); track(f.querySelector('[name="modele"]') ? 'devis-envoye' : 'contact-envoye', { projet: String(fdT.get('projet') || ''), profil: String(fdT.get('profil') || ''), modele: String(fdT.get('modele') || '') });
+      const fdT = new FormData(f); track(f.querySelector('[name="modele"]') ? 'devis-envoye' : 'contact-envoye', { projet: String(fdT.get('projet') || ''), profil: String(fdT.get('profil') || ''), modele: String(fdT.get('modele') || ''), lieu: String(fdT.get('lieu') || ''), source: String(fdT.get('source') || '') });
     } catch { err.textContent = 'L’envoi n’a pas abouti. Appelez-nous ou réessayez dans un instant.'; btn.disabled = false; }
   });
 });

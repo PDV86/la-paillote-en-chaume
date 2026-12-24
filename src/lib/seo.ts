@@ -22,6 +22,8 @@ export function orgGraph() {
       '@type': 'Organization',
       '@id': ORG_ID,
       name: SITE.brand,
+      legalName: SITE.company,
+      identifier: { '@type': 'PropertyValue', propertyID: 'SIREN', value: SITE.legal.siren.replace(/\s/g, '') },
       alternateName: [SITE.name, SITE.company],
       url: SITE.url + '/',
       logo: { '@type': 'ImageObject', url: abs('/images/logo-serepi.png'), width: 720, height: 720 },

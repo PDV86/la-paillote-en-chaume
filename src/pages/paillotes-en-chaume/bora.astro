@@ -22,7 +22,7 @@ const specs: [string, string][] = [
   ['Montage', 'À monter et démonter soi-même, notice fournie'],
 ];
 const product = {
-  '@type': 'Product', '@id': `${abs(path)}#product`, name: 'Paillote en chaume Bora Ø 2 m', brand: { '@type': 'Brand', name: 'SEREPI' },
+  '@type': 'Product', '@id': `${abs(path)}#product`, name: 'Paillote en chaume Bora Ø 2 m', alternateName: 'Parasol en chaume Bora Ø 2 m', brand: { '@type': 'Brand', name: 'SEREPI' },
   description: 'Paillote en chaume naturel de 2 m de diamètre, structure acier, mât en pin traité autoclave, à monter soi-même. 684 € TTC (570 € HT), hors livraison.',
   image: [imgAbs('paillote-bora-piscine')], category: 'Paillotes en chaume',
   offers: { '@type': 'Offer', price: '684.00', priceCurrency: 'EUR', url: abs(path) },
@@ -30,7 +30,7 @@ const product = {
 };
 const videoLd = { '@type': 'VideoObject', name: 'Montage de la paillote en chaume Bora, pas à pas', description: 'Le montage de la paillote Bora de 2 m de diamètre : fondation, mât, structure en acier, pose des tuiles de chaume et du cône de faîtage.', thumbnailUrl: [abs('/video/montage-bora-affiche.jpg')], contentUrl: abs('/video/montage-bora.mp4'), uploadDate: '2026-12-22T17:00:00+01:00', duration: 'PT2M6S' };
 ---
-<Base title="Parasol paillote en chaume naturel Ø 2 m - Bora | SEREPI" description="Paillote Bora, parasol en chaume naturel Ø 2 m à monter soi-même : 684 € TTC hors livraison. Structure acier, mât en pin traité, chaume remplaçable." path={path} pageType="ItemPage" crumbs={crumbs} image="/images/paillote-bora-piscine-1000.webp" ld={[product, faqLd(faq), videoLd]}>
+<Base title="Paillote Bora Ø 2 m en chaume naturel, en kit | SEREPI" description="Paillote Bora, parasol en chaume naturel Ø 2 m à monter soi-même : 684 € TTC hors livraison. Structure acier, mât en pin traité, chaume remplaçable." path={path} pageType="ItemPage" crumbs={crumbs} image="/images/paillote-bora-piscine-1000.webp" ld={[product, faqLd(faq), videoLd]}>
   <PageHead crumbs={crumbs} title="Paillote Bora, parasol en chaume naturel Ø 2 m" lead="La Bora est le parasol en chaume le plus compact de la gamme SEREPI : 2 mètres de diamètre, pour une terrasse, un bord de piscine ou un emplacement de camping. Elle se monte et se démonte sans professionnel." />
   <section class="sec tight"><div class="wrap two top bora-top">
     <figure class="figure"><Img name="paillote-bora-piscine" alt="Paillote en chaume Bora neuve sur mât en bois, au bord d’une piscine" eager sizes="(max-width:900px) 100vw, 45vw" /><figcaption>Bora au bord d’une piscine · photo SEREPI</figcaption></figure>
@@ -51,10 +51,7 @@ const videoLd = { '@type': 'VideoObject', name: 'Montage de la paillote en chaum
       <p class="small" style="margin-top:14px">Prix, pose et entretien : <a href={u('/parasol-en-chaume/')}>tout sur le parasol en chaume</a>.</p>
       <p class="small" style="margin-top:6px">Une Bora plus ancienne ? <a href={u('/paillotes-en-chaume/anciens-modeles/#bora-2009')}>Voir la première génération</a>.</p>
     </div>
-    <div class="ba">
-      <figure><Img name="renouvellement-avant" alt="Structure de paillote nue avant la pose du chaume" sizes="(max-width:900px) 50vw, 25vw" /><span class="tag">Avant</span></figure>
-      <figure><Img name="renouvellement-apres" alt="Structure de paillote couverte de tuiles de chaume neuves" sizes="(max-width:900px) 50vw, 25vw" /><span class="tag">Après</span></figure>
-    </div>
+    <figure class="figure"><Img name="bar-de-plage-paillotes-bora" alt="Paillotes Bora en chaume sur la terrasse d’un restaurant de plage à Mimizan, dans les Landes" sizes="(max-width:900px) 100vw, 45vw" /><figcaption>Paillotes Bora, restaurant de plage à Mimizan (Landes) · photo SEREPI</figcaption></figure>
   </div></section>
   <section class="sec"><div class="wrap narrow"><h2 class="t">Le montage en vidéo</h2><p>La Bora se monte soi-même. La vidéo montre chaque étape, de la fondation au cône de faîtage.</p><VideoMontage mode="full" /></div></section>
   <section class="sec creme"><div class="wrap narrow"><h2 class="t">Questions sur la Bora</h2><Faq items={faq} open /></div></section>

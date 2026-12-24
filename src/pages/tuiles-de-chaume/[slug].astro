@@ -18,7 +18,8 @@ const crumbs = [{ name: 'Tuiles de chaume', path: '/tuiles-de-chaume/' }, { name
 const priceTxt = p.soon ? 'bientôt disponible' : p.unitHT != null ? (p.tier ? `${eur(p.unitHT)} HT l’unité, ${eur(p.tier.unitHT)} HT dès ${p.tier.min}` : `${eur(p.unitHT)} HT l’unité`) : 'prix sur demande';
 const cut = (t: string, n = 158) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[ ,;:.]+$/, '') + '.');
 const description = cut(`${p.name}${p.material ? '' : ' en roseau d’Afrique du Sud'}, ${p.spec.replace(' · ', ', ')} : ${priceTxt}. ${p.soon ? 'Pas encore en vente' : 'Expédition sous 8 jours, France entière'}. ${p.short}`);
-const title = `${p.name} ${p.spec.split(' · ')[0]} | SEREPI`;
+const TITLES: Record<string, string> = { cone: 'Cône de faîtage en chaume pour paillote Ø 85 cm', angle: 'Tuile d’angle en chaume pour paillote 74 × 56 cm', faitiere: 'Faîtière en V en chaume pour toiture 80 × 45 cm' };
+const title = `${TITLES[p.id] ?? `${p.name} ${p.spec.split(' · ')[0]}`} | SEREPI`;
 const others = PRODUCTS.filter((x) => x.id !== p.id);
 const pct = p.tier && p.unitHT ? Math.round((1 - p.tier.unitHT / p.unitHT) * 100) : 0;
 const img = p.image ? `/images/${p.image}-${IMAGES[p.image].widths[IMAGES[p.image].widths.length - 1]}.webp` : undefined;
@@ -46,7 +47,7 @@ if (p.faq.length) ld.push(faqLd(p.faq));
     </div>
     <div>
       {p.soon && <span class="soon-tag">Bientôt disponible</span>}
-      <h1 class="t" style="margin:8px 0 12px">{p.name}</h1>
+      <h1 class="t" style="margin:8px 0 12px">{['cone', 'angle', 'faitiere'].includes(p.id) ? `${p.name} en chaume` : p.name}</h1>
       <p class="lead">{p.short}</p>
       <div class="buy" data-buy data-tier-for={p.id}>
         {p.soon ? (
