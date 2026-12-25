@@ -21,8 +21,8 @@ export const SITE = {
   ogImage: '/images/og-la-paillote-en-chaume.jpg',
   logo: '/images/logo-serepi.png',
   googleProfile: '', // lien de la fiche Google, à renseigner quand elle sera vérifiée
-  // Mesure d'audience Umami (sans cookie). Laisser id vide tant que le site n'est pas déclaré dans Umami : aucun script n'est alors chargé.
-  umami: { id: '', src: 'https://cloud.umami.is/script.js' },
+  // Mesure d'audience Umami (sans cookie). Compte Umami : serepi@outlook.fr (données dans l'UE). Id vide = aucun script chargé.
+  umami: { id: '3db6657c-dc25-46fc-b5a3-d738d0bd3982', src: 'https://cloud.umami.is/script.js' },
   tva: 0.2,
   shipDelay: 'expédiées sous 8 jours',
   legal: {
