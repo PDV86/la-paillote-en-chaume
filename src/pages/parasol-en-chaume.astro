@@ -23,9 +23,9 @@ const faq: [string, string][] = [
   ['Le parasol en chaume convient-il à un camping, une plage ou un hôtel ?', 'Oui. Les campings, plages, hôtels et restaurants en installent autour des piscines et sur les terrasses. Pour un équipement en nombre, le prix et le délai sont établis sur devis.'],
 ];
 const product = {
-  '@type': 'Product', '@id': `${abs('/paillotes-en-chaume/bora/')}#product`, name: 'Parasol en chaume Bora Ø 2 m', brand: { '@type': 'Brand', name: 'SEREPI' },
-  description: 'Parasol en chaume naturel de 2 m de diamètre, structure acier, mât en pin traité autoclave, à monter soi-même. 684 € TTC (570 € HT), hors livraison.',
-  image: [imgAbs('paillote-bora-piscine')], category: 'Parasols en chaume',
+  '@type': 'Product', '@id': `${abs('/paillotes-en-chaume/bora/')}#product`, name: 'Paillote en chaume Bora Ø 2 m', alternateName: 'Parasol en chaume Bora Ø 2 m', brand: { '@type': 'Brand', name: 'SEREPI' },
+  description: 'Paillote en chaume naturel de 2 m de diamètre, structure acier, mât en pin traité autoclave, à monter soi-même. 684 € TTC (570 € HT), hors livraison.',
+  image: [imgAbs('paillote-bora-piscine')], category: 'Paillotes en chaume',
   offers: boraOffer(),
 };
 ---
@@ -39,7 +39,7 @@ const product = {
       ['Structure', 'Acier, peinture anticorrosion, sur mât en pin Ø 100 mm traité autoclave'],
       ['Durée de vie du chaume', '7 à 10 ans selon le climat, puis il se remplace'],
     ]} />
-    <div class="ctas" style="margin-top:24px"><a class="btn gold" href={u('/paillotes-en-chaume/bora/')}>Voir le parasol Bora</a><a class="arrow" href={u('/devis/')}>Demander un devis</a></div>
+    <div class="ctas" style="margin-top:24px"><a class="btn gold" href={u('/paillotes-en-chaume/bora/')}>Voir le parasol Bora</a><a class="arrow" href={u('/devis/?projet=bora&modele=bora')}>Demander un devis</a></div>
   </PageHead>
 
   <section class="sec tight"><div class="wrap two">
@@ -73,16 +73,16 @@ const product = {
   <section class="sec"><div class="wrap two">
     <div class="prose">
       <h2 class="t">Un parasol plus grand ?</h2>
-      <p>La paillote Moorea, de 2,80 m de diamètre, abrite un salon de jardin ou une table de restaurant. Ses tuiles de rechange sont disponibles dès maintenant.</p>
+      <p>La paillote Moorea, de 2,80 m de diamètre, abrite un salon de jardin ou une table de restaurant. Elle n’est pas en vente pour le moment et sera de nouveau proposée prochainement ; ses tuiles de rechange, elles, sont disponibles.</p>
       <p><a class="arrow" href={u('/paillotes-en-chaume/')}>Voir toutes les paillotes en chaume</a></p>
     </div>
-    <figure class="figure"><Img name="bar-de-plage-paillotes-bora" alt="Parasols en chaume Bora sur la terrasse d’un bar de plage, face à la mer" sizes="(max-width:900px) 100vw, 45vw" /><figcaption>Parasols en chaume sur une terrasse de bar de plage, photo SEREPI</figcaption></figure>
+    <figure class="figure"><Img name="bar-de-plage-paillotes-bora" alt="Parasols en chaume Bora sur la terrasse d’un restaurant de plage à Mimizan, face à la mer" sizes="(max-width:900px) 100vw, 45vw" /><figcaption>Parasols en chaume, restaurant de plage à Mimizan (Landes), photo SEREPI</figcaption></figure>
   </div></section>
 
   <section class="sec dark"><div class="wrap narrow">
     <h2 class="t">Un parasol en chaume pour votre terrasse ?</h2>
     <p>Dites-nous où vous souhaitez l’installer et combien il vous en faut : nous vous confirmons le prix, transport compris.</p>
-    <div class="ctas" style="margin-top:26px"><a class="btn gold" href={u('/devis/')}>Demander un devis</a><a class="btn ghost" href={u('/paillotes-en-chaume/bora/')}>Voir le parasol Bora</a></div>
+    <div class="ctas" style="margin-top:26px"><a class="btn gold" href={u('/devis/?projet=bora&modele=bora')}>Demander un devis</a><a class="btn ghost" href={u('/paillotes-en-chaume/bora/')}>Voir le parasol Bora</a></div>
   </div></section>
 
   <section class="sec creme"><div class="wrap narrow"><h2 class="t">Questions sur le parasol en chaume</h2><Faq items={faq} open /></div></section>

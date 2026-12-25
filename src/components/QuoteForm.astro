@@ -45,6 +45,12 @@ const netlifyAttrs = NETLIFY ? { name: formName, 'data-netlify': 'true', 'netlif
       <div class="field"><label for="q-pays">Pays de livraison *</label><select id="q-pays" name="pays" autocomplete="country-name"><option>France</option><option>Belgique</option><option>Suisse</option><option>Luxembourg</option><option>Espagne</option><option>Italie</option><option>Autre pays</option></select></div>
       <div class="field"><label for="q-cp">Code postal de livraison *</label><input id="q-cp" name="cp" required pattern="[0-9A-Za-z \-]{3,10}" autocomplete="postal-code" /></div>
     </div>
+    {full && (
+      <div class="row2">
+        <div class="field"><label for="q-lieu">Lieu d’installation (facultatif)</label><select id="q-lieu" name="lieu"><option value="">Choisir</option><option>Jardin, terrasse ou piscine</option><option>Camping</option><option>Hôtel ou résidence</option><option>Plage, bar ou restaurant</option><option>Parc de loisirs ou golf</option><option>Autre</option></select></div>
+        <div class="field"><label for="q-source">Comment nous avez-vous connus ? (facultatif)</label><select id="q-source" name="source"><option value="">Choisir</option><option>Google ou autre moteur</option><option>ChatGPT ou autre assistant IA</option><option>Bouche-à-oreille</option><option>Déjà client</option><option>Réseaux sociaux</option><option>Autre</option></select></div>
+      </div>
+    )}
     <div class="field"><label for="q-msg">Votre message</label><textarea id="q-msg" name="message" placeholder="Dimensions, forme du toit, état du chaume, délai souhaité…"></textarea></div>
     {full && <div class="field"><label for="q-photos">Photos de votre paillote (facultatif)</label>{NETLIFY ? <><input id="q-photos" data-photos type="file" accept="image/*" multiple /><input type="file" name="photo_1" hidden /><input type="file" name="photo_2" hidden /><input type="file" name="photo_3" hidden /></> : <input id="q-photos" name="photos[]" type="file" accept="image/*" multiple />}<span class="small muted">{NETLIFY ? 'Trois photos au plus. ' : ''}Une vue d’ensemble et une vue de dessous du toit suffisent : nous identifions le modèle, les pièces et la quantité.</span></div>}
     <label class="check"><input type="checkbox" name="rgpd" value="1" required /> <span>J’accepte que SEREPI utilise ces informations pour répondre à ma demande. <a href={u('/confidentialite/')}>Confidentialité</a></span></label>
