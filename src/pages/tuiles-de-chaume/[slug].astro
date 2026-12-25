@@ -22,7 +22,8 @@ const title = `${p.name} ${p.spec.split(' · ')[0]} | SEREPI`;
 const others = PRODUCTS.filter((x) => x.id !== p.id);
 const pct = p.tier && p.unitHT ? Math.round((1 - p.tier.unitHT / p.unitHT) * 100) : 0;
 const img = p.image ? `/images/${p.image}-${IMAGES[p.image].widths[IMAGES[p.image].widths.length - 1]}.webp` : undefined;
-const ld: object[] = [productLd(p, path)];
+// Pièce sans prix affiché : pas de balisage Product (Google exige une offre ou un avis, sinon erreur critique).
+const ld: object[] = p.unitHT != null && !p.soon ? [productLd(p, path)] : [];
 // Photos réelles de la pièce posée (galerie sous la photo produit).
 const GALLERY: Record<string, [string, string][]> = {
   tuile: [['tuile-de-chaume-standard', 'Tuile de chaume standard, 80 × 45 cm'], ['chaume-structure-acier', 'Tuiles posées sur la structure acier d’une Bora']],

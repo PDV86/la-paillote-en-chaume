@@ -6,7 +6,7 @@ import Faq from '../../components/Faq.astro';
 import KitBora from '../../components/KitBora.astro';
 import VideoMontage from '../../components/VideoMontage.astro';
 import { FAQ_PAILLOTE, FAQ_CHAUME } from '../../data/faq';
-import { faqLd, abs, imgAbs } from '../../lib/seo';
+import { faqLd, abs, imgAbs, boraOffer } from '../../lib/seo';
 import { u, pdf } from '../../lib/url';
 const path = '/paillotes-en-chaume/bora/';
 const crumbs = [{ name: 'Paillotes en chaume', path: '/paillotes-en-chaume/' }, { name: 'Bora', path }];
@@ -25,7 +25,7 @@ const product = {
   '@type': 'Product', '@id': `${abs(path)}#product`, name: 'Paillote en chaume Bora Ø 2 m', brand: { '@type': 'Brand', name: 'SEREPI' },
   description: 'Paillote en chaume naturel de 2 m de diamètre, structure acier, mât en pin traité autoclave, à monter soi-même. 684 € TTC (570 € HT), hors livraison.',
   image: [imgAbs('paillote-bora-piscine')], category: 'Paillotes en chaume',
-  offers: { '@type': 'Offer', price: '684.00', priceCurrency: 'EUR', url: abs(path) },
+  offers: boraOffer(),
   additionalProperty: specs.map(([n, v]) => ({ '@type': 'PropertyValue', name: n, value: v })),
 };
 const videoLd = { '@type': 'VideoObject', name: 'Montage de la paillote en chaume Bora, pas à pas', description: 'Le montage de la paillote Bora de 2 m de diamètre : fondation, mât, structure en acier, pose des tuiles de chaume et du cône de faîtage.', thumbnailUrl: [abs('/video/montage-bora-affiche.jpg')], contentUrl: abs('/video/montage-bora.mp4'), uploadDate: '2026-12-22T17:00:00+01:00', duration: 'PT2M6S' };

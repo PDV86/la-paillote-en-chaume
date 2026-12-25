@@ -60,6 +60,31 @@ export function faqLd(items: readonly (readonly [string, string])[]) {
   return { '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) };
 }
 
+/** Retour 14 jours (droit légal de rétractation), identique sur toutes les offres. */
+const RETURN_POLICY = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'FR',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 14,
+  returnMethod: 'https://schema.org/ReturnByMail',
+};
+
+/**
+ * Offre de la paillote Bora, partagée par sa page et par /parasol-en-chaume/ (même produit).
+ * Vendue sur demande : disponibilité limitée, pas de stock annoncé.
+ * Pas de shippingDetails : Google y exige un prix de transport, or il est établi sur devis. À ajouter avec la grille de frais de port.
+ */
+export const boraOffer = () => ({
+  '@type': 'Offer',
+  url: abs('/paillotes-en-chaume/bora/'),
+  priceCurrency: 'EUR',
+  price: '684.00',
+  availability: 'https://schema.org/LimitedAvailability',
+  itemCondition: 'https://schema.org/NewCondition',
+  seller: { '@id': ORG_ID },
+  hasMerchantReturnPolicy: RETURN_POLICY,
+});
+
 /** Fiche produit : prix TTC (prix payé par un particulier), palier dégressif, retour 14 jours (droit légal de rétractation). */
 export function productLd(p: Product, path: string) {
   const price = (ht: number) => (Math.round(ht * (1 + TVA) * 100) / 100).toFixed(2);
@@ -95,13 +120,7 @@ export function productLd(p: Product, path: string) {
               shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'FR' },
               deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 8, unitCode: 'DAY' } },
             },
-            hasMerchantReturnPolicy: {
-              '@type': 'MerchantReturnPolicy',
-              applicableCountry: 'FR',
-              returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-              merchantReturnDays: 14,
-              returnMethod: 'https://schema.org/ReturnByMail',
-            },
+            hasMerchantReturnPolicy: RETURN_POLICY,
           },
         }
       : {}),

@@ -5,7 +5,7 @@ import Img from '../components/Img.astro';
 import Facts from '../components/Facts.astro';
 import Faq from '../components/Faq.astro';
 import { byId, ttc, eur } from '../data/catalogue';
-import { faqLd, abs, imgAbs } from '../lib/seo';
+import { faqLd, abs, imgAbs, boraOffer } from '../lib/seo';
 import { u } from '../lib/url';
 // Page d'entrée pour les recherches « parasol en chaume », « parasol en paille », « parasol paillote » :
 // le même produit que la paillote Bora, présenté avec les mots du grand public.
@@ -26,7 +26,7 @@ const product = {
   '@type': 'Product', '@id': `${abs('/paillotes-en-chaume/bora/')}#product`, name: 'Parasol en chaume Bora Ø 2 m', brand: { '@type': 'Brand', name: 'SEREPI' },
   description: 'Parasol en chaume naturel de 2 m de diamètre, structure acier, mât en pin traité autoclave, à monter soi-même. 684 € TTC (570 € HT), hors livraison.',
   image: [imgAbs('paillote-bora-piscine')], category: 'Parasols en chaume',
-  offers: { '@type': 'Offer', price: '684.00', priceCurrency: 'EUR', url: abs('/paillotes-en-chaume/bora/') },
+  offers: boraOffer(),
 };
 ---
 <Base title="Parasol en chaume naturel Ø 2 m, fixe et durable | SEREPI" description="Parasol en chaume (ou parasol en paille) Ø 2 m : couverture en roseau naturel de 5 cm, structure acier, mât en pin traité. 684 € TTC, chaume remplaçable." path={path} crumbs={crumbs} image="/images/paillote-bora-piscine-1000.webp" ld={[product, faqLd(faq)]}>
