@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Facts from '../components/Facts.astro';
 import { u } from '../lib/url';
 import { ttc, eur } from '../data/catalogue';
-import { GRILLE, DEPARTEMENTS, fraisDePort, TUILES_PAR_PALETTE } from '../data/livraison';
+import { GRILLE, DEPARTEMENTS, fraisDePort, TUILES_PAR_PALETTE, CONES_PAR_PALETTE } from '../data/livraison';
 const path = '/livraison/';
 const prix = (d: string, n: number) => eur(ttc(fraisDePort(`${d}000`, [{ id: 'tuile', qty: n * TUILES_PAR_PALETTE }])!.ht));
 const depts = Object.keys(GRILLE).sort();
@@ -22,7 +22,7 @@ const depts = Object.keys(GRILLE).sort();
       </div>
       <p data-port-out aria-live="polite" style="margin:0">Indiquez un code postal à 5 chiffres.</p>
     </div>
-    <p>Une palette reçoit jusqu’à {TUILES_PAR_PALETTE} tuiles ; un cône de faîtage y prend la place de 6 tuiles. Le prix est le même pour 1 tuile ou pour une palette pleine.</p>
+    <p>Une palette reçoit jusqu’à {TUILES_PAR_PALETTE} tuiles et {CONES_PAR_PALETTE} cônes de faîtage posés au-dessus. Le prix est le même pour 1 tuile ou pour une palette pleine.</p>
     <details><summary>Voir le prix par département</summary>
       <table class="specs"><thead><tr><th scope="col">Département</th><th scope="col">1 palette</th><th scope="col">2 palettes</th></tr></thead><tbody>{depts.map((d) => <tr><th scope="row">{d} {DEPARTEMENTS[d]}</th><td>{prix(d, 1)}</td><td>{prix(d, 2)}</td></tr>)}</tbody></table>
       <p class="small muted">Prix TTC. De 3 à 6 palettes, le panier donne le prix ; au-delà, demandez un devis.</p>

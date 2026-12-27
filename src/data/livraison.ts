@@ -41,21 +41,18 @@ export const TAXE_GASOIL = 0.15;
 /** Supplément fixe par envoi, en euros HT (préparation, rendez-vous, hayon, livraison chez un particulier). 0 tant que Geoffrey n'a pas confirmé de montant. */
 export const SUPPLEMENT_HT = 0;
 
-/** Palettisation, d'après les bons de livraison SEREPI : 90 tuiles + 2 cônes sur 1 palette (BL 3536), 72 tuiles + 7 cônes sur 2 palettes (BL 3621).
- *  Un cône occupe la place de 6 tuiles ; une palette reçoit l'équivalent de 102 tuiles,
- *  sans dépasser 90 tuiles (15 cartons), la plus grosse charge constatée. À confirmer par Geoffrey (scénario de palettisation du 27/12/2026). */
-export const PLACE: Record<string, number> = { tuile: 1, angle: 1, faitiere: 1, cone: 6 };
-export const PLACES_PAR_PALETTE = 102;
-export const TUILES_PAR_PALETTE = 90;
+/** Palettisation (Thomas, 27/12/2026) : une palette reçoit 108 tuiles (18 cartons de 6) et, posés au-dessus, 5 cônes.
+ *  Tuiles d'angle et faîtières comptées comme des tuiles standard. Cohérent avec le BL 3621 : 72 tuiles + 7 cônes sur 2 palettes. */
+export const TUILES_PAR_PALETTE = 108;
+export const CONES_PAR_PALETTE = 5;
 export const PALETTES_MAX = 6;
 
 export type Ligne = { id: string; qty: number };
 export type Port = { ht: number; palettes: number; dept: string };
 
 export const palettes = (lignes: readonly Ligne[]) => {
-  const places = lignes.reduce((s, l) => s + (PLACE[l.id] ?? PLACES_PAR_PALETTE) * l.qty, 0);
-  const tuiles = lignes.reduce((s, l) => s + (PLACE[l.id] === 1 ? l.qty : 0), 0);
-  return Math.max(Math.ceil(places / PLACES_PAR_PALETTE), Math.ceil(tuiles / TUILES_PAR_PALETTE));
+  const somme = (cone: boolean) => lignes.reduce((n, l) => n + ((l.id === 'cone') === cone ? l.qty : 0), 0);
+  return Math.max(Math.ceil(somme(false) / TUILES_PAR_PALETTE), Math.ceil(somme(true) / CONES_PAR_PALETTE));
 };
 
 /** Prix de la livraison HT, arrondi à l'euro supérieur. null : code postal hors grille (outre-mer, Monaco) ou plus de 6 palettes, donc sur devis. */
