@@ -23,6 +23,8 @@ export const SITE = {
   googleProfile: '', // lien de la fiche Google, à renseigner quand elle sera vérifiée
   // Mesure d'audience Umami (sans cookie). Compte Umami : serepi@outlook.fr (données dans l'UE). Id vide = aucun script chargé.
   umami: { id: '3db6657c-dc25-46fc-b5a3-d738d0bd3982', src: 'https://cloud.umami.is/script.js' },
+  // Copie anonyme des mêmes mesures vers notre base Cloudflare, lue par Claude. Vide = rien n'est copié.
+  collecte: 'https://mesure-audience.wandering-poetry-b31f.workers.dev/collecte',
   tva: 0.2,
   shipDelay: 'expédiées sous 8 jours',
   legal: {
