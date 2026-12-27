@@ -41,8 +41,11 @@ export const TAXE_GASOIL = 0.15;
 /** Supplément fixe par envoi, en euros HT (préparation, rendez-vous, hayon, livraison chez un particulier). 0 tant que Geoffrey n'a pas confirmé de montant. */
 export const SUPPLEMENT_HT = 0;
 
-/** Palettisation (Thomas, 27/12/2026) : une palette reçoit 108 tuiles (18 cartons de 6) et, posés au-dessus, 5 cônes.
- *  Tuiles d'angle et faîtières comptées comme des tuiles standard. Cohérent avec le BL 3621 : 72 tuiles + 7 cônes sur 2 palettes. */
+/** Palettisation (Thomas, 27/12/2026) : une palette reçoit 18 cartons (108 tuiles) et, posés au-dessus, 5 cônes.
+ *  Tuile standard : cartons de 6 (26 kg). Tuile d'angle : cartons de 4 (facture 3648, stocks de fin 2026). La vente se fait à l'unité :
+ *  un carton entamé compte pour un carton. Faîtière : conditionnement à confirmer, comptée par 4 par prudence. */
+export const PAR_CARTON: Record<string, number> = { tuile: 6, angle: 4, faitiere: 4 };
+export const CARTONS_PAR_PALETTE = 18;
 export const TUILES_PAR_PALETTE = 108;
 export const CONES_PAR_PALETTE = 5;
 export const PALETTES_MAX = 6;
@@ -51,8 +54,9 @@ export type Ligne = { id: string; qty: number };
 export type Port = { ht: number; palettes: number; dept: string };
 
 export const palettes = (lignes: readonly Ligne[]) => {
-  const somme = (cone: boolean) => lignes.reduce((n, l) => n + ((l.id === 'cone') === cone ? l.qty : 0), 0);
-  return Math.max(Math.ceil(somme(false) / TUILES_PAR_PALETTE), Math.ceil(somme(true) / CONES_PAR_PALETTE));
+  const cartons = lignes.reduce((n, l) => n + (l.id === 'cone' ? 0 : Math.ceil(l.qty / (PAR_CARTON[l.id] ?? 1))), 0);
+  const cones = lignes.reduce((n, l) => n + (l.id === 'cone' ? l.qty : 0), 0);
+  return Math.max(Math.ceil(cartons / CARTONS_PAR_PALETTE), Math.ceil(cones / CONES_PAR_PALETTE));
 };
 
 /** Prix de la livraison HT, arrondi à l'euro supérieur. null : code postal hors grille (outre-mer, Monaco) ou plus de 6 palettes, donc sur devis. */
