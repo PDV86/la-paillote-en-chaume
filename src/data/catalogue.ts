@@ -187,7 +187,3 @@ export const unitPrice = (p: Product, qty: number) => (p.tier && qty >= p.tier.m
 export const ttc = (ht: number) => Math.round(ht * (1 + TVA) * 100) / 100;
 export const eur = (n: number) => n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 
-/** Frais de port : la grille par zone n'est pas encore arrêtée (classeur « SEREPI_frais_de_livraison.xlsx »). Le transport est confirmé sur devis. */
-export const SHIPPING = {
-  ready: false,
-};

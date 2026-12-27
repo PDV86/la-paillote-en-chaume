@@ -53,7 +53,7 @@ if (root) {
     const detail = `${tiles} tuiles standard à ${fmt(unit)} HT${cones ? ` et ${cones} cône de faîtage à ${fmt(d.coneHT)} HT` : ''}`;
     const kit: [string, number][] = [['tuile', tiles]]; if (cones) kit.push(['cone', cones]);
     const hint = tiles < d.tile.tierMin ? `<p>À partir de ${d.tile.tierMin} tuiles, la tuile passe à ${fmt(d.tile.tierHT)} HT.</p>` : '';
-    return `<p>${intro}</p><p>${detail}, soit <b>${both(ht)}</b>, hors frais de port.</p>${hint}` +
+    return `<p>${intro}</p><p>${detail}, soit <b>${both(ht)}</b>, hors livraison.</p>${hint}` +
       (d.shop ? `<p><button type="button" class="btn gold sm" data-kit="${esc(JSON.stringify(kit))}">Ajouter au panier</button></p>` : `<p>Le prix du transport vous est confirmé sur devis.</p>`);
   }
 

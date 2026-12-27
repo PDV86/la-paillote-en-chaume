@@ -7,7 +7,7 @@ const items = [
   ['livraison', 'Expédition sous 8 jours', 'Sur palette filmée, France entière, Corse comprise'],
   ['tuile-de-chaume', 'Roseau naturel', 'Tiges de roseau d’Afrique du Sud, 7 à 10 ans selon le climat'],
   ['renouvellement', 'Couverture réparable', 'On garde la structure, on change le chaume, tuile par tuile si besoin'],
-  ['devis', 'Devis sur demande', 'Paillotes complètes, pièces et volumes, sur devis'],
+  ['devis', 'Livraison calculée en ligne', 'Prix définitif selon votre code postal, avant de payer'],
 ];
 ---
 <ul class="reassure">{items.map(([pic, a, b]) => <li><img src={u(`/images/pictos/${pic}.webp`)} width="48" height="48" alt="" loading="lazy" /><div><b>{a}</b><span set:html={rich(b)} /></div></li>)}</ul>

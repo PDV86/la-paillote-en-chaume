@@ -26,7 +26,7 @@ writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 
 const robots = PREVIEW
   ? 'User-agent: *\nDisallow: /\n'
-  : `# Moteurs de recherche et assistants IA bienvenus (SEO et GEO)\nUser-agent: *\nAllow: /\nDisallow: /panier/\nDisallow: /commande/\nDisallow: /api/\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
+  : `# Moteurs de recherche et assistants IA bienvenus (SEO et GEO)\nUser-agent: *\nAllow: /\nDisallow: /panier/\nDisallow: /commande/\nDisallow: /commande-confirmee/\nDisallow: /api/\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
 writeFileSync(join(dist, 'robots.txt'), robots);
 
 // Pages de renvoi des anciennes adresses (utile quand l'hébergeur ne lit pas .htaccess, ex. GitHub Pages).

@@ -17,5 +17,5 @@ const ht = bora.tiles! * t.unitHT! + bora.cones * c.unitHT!;
     <b data-ht-short={ht}>{eur(ttc(ht))} TTC</b>
     {SHOP ? <button type="button" class="btn gold sm" data-kit={JSON.stringify([['tuile', bora.tiles], ['cone', bora.cones]])}>Ajouter le kit</button> : <a class="btn gold sm" href={u('/devis/?projet=renouvellement')}>Demander un devis</a>}
   </div>
-  <p class="small muted">Hors frais de port. Le prix est celui des pièces à l’unité, sans supplément.</p>
+  <p class="small muted">Livraison calculée au panier selon votre code postal. Le prix est celui des pièces à l’unité, sans supplément.</p>
 </div>

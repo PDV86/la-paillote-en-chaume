@@ -409,3 +409,9 @@ div.nudge .btn{justify-self:start;background:#fff}
 /* Formulaires : aucun champ ne dépasse sur mobile */
 .form,.form .row2>*,.field{min-width:0;max-width:100%}
 .field>input,.field>select,.field>textarea{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+
+/* Code postal de livraison dans le panier */
+.cpline{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.cpline input{width:104px;min-height:44px;border:1px solid var(--field);border-radius:6px;padding:8px 12px;font:inherit;font-size:16px;background:#fff;text-align:right}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.sumline>:last-child{white-space:nowrap}

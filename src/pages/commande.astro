@@ -9,7 +9,7 @@ const path = '/commande/';
   <section class="sec tight" style="padding-top:8px" data-cart-page><div class="wrap cart-page">
     <div>
       <p class="empty" data-empty-msg>Si votre panier est vide, <a href={u('/tuiles-de-chaume/')}>choisissez vos tuiles</a>.</p>
-      <form class="form" data-checkout action={u('/api/commande.php')} method="post" novalidate>
+      <form class="form" data-checkout action={u('/api/commande').replace(/\/$/, '')} method="post" novalidate>
         <fieldset class="field"><legend>Vous commandez en tant que *</legend>
           <div class="choices"><label><input type="radio" name="client" value="part" checked /> Particulier (prix TTC)</label><label><input type="radio" name="client" value="pro" /> Professionnel (prix HT)</label></div>
         </fieldset>
@@ -36,11 +36,13 @@ const path = '/commande/';
         <div class="field"><label for="c-note">Précisions pour la livraison</label><textarea id="c-note" name="precisions" placeholder="Accès, créneau, hayon nécessaire…"></textarea></div>
         <fieldset class="field"><legend>Paiement *</legend>
           <div class="choices"><label><input type="radio" name="paiement" value="carte" checked /> Carte bancaire (page sécurisée)</label><label><input type="radio" name="paiement" value="virement" /> Virement bancaire</label></div>
-          <span class="small muted">Prestataire de paiement : <span class="todo">[À VALIDER : prestataire de paiement]</span></span>
+          <span class="small muted">Le paiement par carte s’ouvre sur la page sécurisée de Stripe : SEREPI ne voit ni ne conserve votre numéro de carte.</span>
         </fieldset>
-        <label class="check"><input type="checkbox" name="cgv" value="1" required /> <span>J’ai lu et j’accepte les <a href={u('/cgv/')}>conditions générales de vente</a>.</span></label>
+        <label class="check"><input type="checkbox" name="cgv" value="1" required /> <span>J’ai lu et j’accepte les <a href={u('/cgv/')} target="_blank">conditions générales de vente</a>, dont le droit de rétractation de 14 jours pour les particuliers.</span></label>
         <p class="err" data-err role="alert"></p>
-        <div><button type="submit" class="btn gold">Valider la commande</button></div>
+        <input type="text" name="site_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+        <div class="sumline big" data-pay-total></div>
+        <div><button type="submit" class="btn gold">Commander avec obligation de paiement</button></div>
       </form>
       <div class="ok" data-done hidden role="status"></div>
     </div>

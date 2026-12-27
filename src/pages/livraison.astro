@@ -3,24 +3,39 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Facts from '../components/Facts.astro';
 import { u } from '../lib/url';
+import { ttc, eur } from '../data/catalogue';
+import { GRILLE, DEPARTEMENTS, fraisDePort, TUILES_PAR_PALETTE } from '../data/livraison';
 const path = '/livraison/';
+const prix = (d: string, n: number) => eur(ttc(fraisDePort(`${d}000`, [{ id: 'tuile', qty: n * TUILES_PAR_PALETTE }])!.ht));
+const depts = Object.keys(GRILLE).sort();
 ---
-<Base title="Livraison des tuiles de chaume et des paillotes | SEREPI" description="Tuiles de chaume expédiées sous 8 jours sur palette filmée, France entière, Corse comprise. Prix du transport confirmé sur devis, retours sous 14 jours." path={path} crumbs={[{ name: 'Livraison', path }]}>
-  <PageHead crumbs={[{ name: 'Livraison', path }]} title="Livraison et retours" lead="Les commandes de tuiles de chaume sont expédiées sous 8 jours, sur palette filmée, partout en France, Corse comprise. Le délai de transport dépend ensuite de la destination.">
-    <Facts rows={[['Expédition', 'Sous 8 jours après la commande'], ['Conditionnement', 'Palette filmée'], ['Zone', 'France entière, Corse comprise ; autres pays sur devis'], ['Frais de port', 'Selon la destination, indiqués sur le devis'], ['Retours', 'Droit de rétractation de 14 jours pour les particuliers']]} />
+<Base title="Livraison des tuiles de chaume et des paillotes | SEREPI" description="Tuiles de chaume expédiées sous 8 jours sur palette filmée, France entière, Corse comprise. Prix de la livraison par département, retours sous 14 jours." path={path} crumbs={[{ name: 'Livraison', path }]}>
+  <PageHead crumbs={[{ name: 'Livraison', path }]} title="Livraison et retours" lead="Les commandes de tuiles de chaume sont expédiées sous 8 jours, sur palette filmée, partout en France, Corse comprise. Le prix dépend du département et du nombre de palettes : il s’affiche au panier avant de payer.">
+    <Facts rows={[['Expédition', 'Sous 8 jours après la commande'], ['Conditionnement', 'Palette filmée'], ['Zone', 'France entière, Corse comprise ; autres pays sur devis'], ['Frais de port', 'Par département, calculés au panier'], ['Retours', 'Droit de rétractation de 14 jours pour les particuliers']]} />
   </PageHead>
   <section class="sec tight"><div class="wrap narrow prose">
+    <h2 class="t">Combien coûte la livraison ?</h2>
+    <div class="card" data-port-estim>
+      <div class="row2">
+        <div class="field"><label for="p-cp">Code postal</label><input id="p-cp" data-port-cp inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="75011" /></div>
+        <div class="field"><label for="p-q">Nombre de tuiles</label><input id="p-q" data-port-qty type="number" min="1" value="8" inputmode="numeric" /></div>
+      </div>
+      <p data-port-out aria-live="polite" style="margin:0">Indiquez un code postal à 5 chiffres.</p>
+    </div>
+    <p>Une palette reçoit jusqu’à {TUILES_PAR_PALETTE} tuiles ; un cône de faîtage y prend la place de 6 tuiles. Le prix est le même pour 1 tuile ou pour une palette pleine.</p>
+    <details><summary>Voir le prix par département</summary>
+      <table class="specs"><thead><tr><th scope="col">Département</th><th scope="col">1 palette</th><th scope="col">2 palettes</th></tr></thead><tbody>{depts.map((d) => <tr><th scope="row">{d} {DEPARTEMENTS[d]}</th><td>{prix(d, 1)}</td><td>{prix(d, 2)}</td></tr>)}</tbody></table>
+      <p class="small muted">Prix TTC. De 3 à 6 palettes, le panier donne le prix ; au-delà, demandez un devis.</p>
+    </details>
     <h2 class="t">Délais</h2>
-    <p>Les tuiles, cônes de faîtage et tuiles d’angle sont expédiés sous 8 jours. Le délai de transport s’ajoute selon la destination.</p>
-    <p>Les paillotes complètes sont livrées sur palette filmée, avec un délai indiqué sur le devis.</p>
+    <p>Les tuiles, cônes de faîtage, tuiles d’angle et faîtières sont expédiés sous 8 jours. Le délai de transport s’ajoute selon la destination.</p>
+    <p>Les paillotes complètes sont livrées sur devis, avec un délai indiqué sur le devis.</p>
     <h2 class="t">Livraison hors de France</h2>
-    <p>Nous livrons aussi en dehors de la France, sur devis : indiquez le pays et le code postal dans une <a href={u('/devis/')}>demande de devis</a>, nous vous répondons avec le prix du transport et le délai.</p>
-    <h2 class="t">Frais de port</h2>
-    <p>Les frais de port dépendent de la destination et du nombre de pièces. Ils sont indiqués sur le devis, avant toute commande.</p>
+    <p>Nous livrons aussi en outre-mer et en dehors de la France, sur devis : indiquez le pays et le code postal dans une <a href={u('/devis/')}>demande de devis</a>, nous vous répondons avec le prix du transport et le délai.</p>
     <h2 class="t">À la réception</h2>
     <p>Vérifiez l’état de la palette en présence du livreur et notez toute réserve sur le bon de livraison.</p>
     <h2 class="t">Retours</h2>
-    <p>Les particuliers disposent d’un délai de 14 jours après la réception pour exercer leur droit de rétractation, conformément au Code de la consommation.</p>
+    <p>Les particuliers disposent d’un délai de 14 jours après la réception pour changer d’avis. Les frais de retour sont à leur charge. <a href={u('/retractation/')}>Renoncer au contrat ici</a></p>
     <p>Une question sur une livraison ? <a href={u('/contact/')}>Contactez-nous</a>.</p>
   </div></section>
 </Base>

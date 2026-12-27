@@ -28,9 +28,9 @@ const INTENTS: BotIntent[] = [
     id: 'commande', chip: 'Suivre ma commande',
     keys: ['ma commande', 'la commande', 'de commande', 'suivi!', 'suivre', 'facture!', 'confirmation', 'reference', 'expedie', 'colis', 'ou en est', 'recu mon', 'bien recu'],
     html: p(
-      'Les commandes sont expédiées sous 8 jours, sur palette filmée, après réception du virement.',
+      'Les commandes sont expédiées sous 8 jours, sur palette filmée, après réception du paiement.',
       'Nous vous prévenons par e-mail du départ de votre commande, et la facture vous est envoyée à l’expédition.',
-      `Une question sur une commande en cours, un virement ou une facture ? Appelez le ${tel} ou écrivez-nous avec le numéro de votre devis.`,
+      `Une question sur une commande en cours, un virement ou une facture ? Appelez le ${tel} ou écrivez-nous avec votre numéro de commande ou de devis.`,
     ),
     links: [link('Nous écrire', '/contact/')], next: ['livraison', 'paiement'],
   },
@@ -38,7 +38,7 @@ const INTENTS: BotIntent[] = [
     id: 'etranger', chip: 'Livraison hors de France',
     keys: ['belgique!', 'suisse!', 'luxembourg!', 'espagne!', 'italie!', 'allemagne!', 'etranger!', 'international', 'europe', 'pays', 'hors de france', 'dom', 'outre'],
     html: p(
-      'Nous livrons en France, Corse comprise, et dans les autres pays, toujours sur devis : indiquez le pays et le code postal dans une demande, nous vous répondons avec le prix du transport et le délai.',
+      'Nous livrons en France, Corse comprise, et dans les autres pays sur devis : indiquez le pays et le code postal dans une demande, nous vous répondons avec le prix du transport et le délai.',
     ),
     links: [link('Demander un devis', '/devis/'), link('Livraison', '/livraison/')], next: ['livraison', 'prix'],
   },
@@ -47,7 +47,7 @@ const INTENTS: BotIntent[] = [
     keys: ['livr!', 'port', 'frais', 'transport', 'delai!', 'expedition', 'quand', 'recevoir', 'palette', 'corse', 'combien de temps', 'sous combien'],
     html: p(
       'Les tuiles, cônes de faîtage et tuiles d’angle sont expédiés sous 8 jours, sur palette filmée, partout en France, Corse comprise. Le délai de transport s’ajoute selon la destination.',
-      'Les frais de port dépendent de la destination et du nombre de pièces : ils sont indiqués sur le devis.',
+      'Les frais de port dépendent du département et du nombre de palettes : le panier les calcule avec votre code postal.',
       'La paillote Bora complète est livrée sous une semaine environ, avec un délai confirmé sur le devis.',
     ),
     links: [link('Livraison et retours', '/livraison/'), link('Demander un devis', '/devis/')], next: ['etranger', 'paiement'],
@@ -104,7 +104,7 @@ const INTENTS: BotIntent[] = [
     html: p(
       `La tuile de chaume standard (${t.spec.split(' · ')[0]}) coûte ${both(t.unitHT!)} l’unité, puis ${both(tier.unitHT)} à partir de ${tier.min} tuiles, pour toutes les tuiles de la commande.`,
       `Cône de faîtage Ø 85 cm : ${both(c.unitHT!)}. Tuile d’angle : ${both(a.unitHT!)}. Faîtière en V : ${both(f.unitHT!)}.`,
-      'Les frais de port s’ajoutent, selon la destination : ils sont indiqués sur le devis.',
+      'Les frais de port s’ajoutent, selon la destination : le panier les calcule avec votre code postal.',
     ),
     links: [link('Voir les tuiles', '/tuiles-de-chaume/'), link('Calculateur de tuiles', '/calculateur-tuiles-de-chaume/')], next: ['quantite', 'livraison'],
   },
@@ -148,7 +148,7 @@ const INTENTS: BotIntent[] = [
     id: 'commander', chip: 'Comment commander ?',
     keys: ['commander!', 'passer commande', 'passer une commande', 'acheter des tuiles', 'en ligne', 'panier'],
     html: p(
-      'Les tuiles de chaume, cônes de faîtage, tuiles d’angle et faîtières se commandent sur devis : indiquez les quantités et votre code postal dans une demande, nous vous répondons avec le prix transport compris. Le règlement se fait par virement.',
+      'Les tuiles de chaume, cônes de faîtage, tuiles d’angle et faîtières se commandent en ligne : ajoutez-les au panier, indiquez votre code postal, le prix livré s’affiche avant de payer.',
       `La paillote Bora complète (${both(BORA_HT)}, hors livraison) se commande sur demande : envoyez une demande ou appelez-nous, nous vous confirmons le prix du transport et le délai.`,
     ),
     links: [link('Voir les tuiles', '/tuiles-de-chaume/'), link('Demander un devis', '/devis/')], next: ['prix', 'paiement'],
@@ -157,8 +157,8 @@ const INTENTS: BotIntent[] = [
     id: 'paiement', chip: 'Paiement',
     keys: ['payer', 'paiement!', 'carte', 'virement!', 'rib', 'iban', 'cb', 'reglement', 'regler', 'plusieurs fois'],
     html: p(
-      'Le règlement se fait par virement, à l’acceptation du devis : les coordonnées bancaires figurent sur le devis. Le site ne propose pas de paiement en ligne pour le moment.',
-      'La commande est expédiée sous 8 jours après réception du virement.',
+      'Vous réglez par carte bancaire, sur une page sécurisée, ou par virement : les coordonnées bancaires vous sont données à la commande.',
+      'La commande est expédiée sous 8 jours, après réception du virement si vous choisissez ce mode de règlement.',
     ),
     links: [link('Demander un devis', '/devis/')], next: ['commande', 'livraison'],
   },

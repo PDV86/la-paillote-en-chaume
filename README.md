@@ -8,11 +8,14 @@ construit pour le référencement Google (SEO) et les moteurs IA (GEO), sur le m
 (branche `version-bis`), publiées automatiquement (`.github/workflows/pages.yml`). Non indexées, formulaires simulés.
 Les mentions en jaune « à valider » / « à compléter » restent à trancher avant la mise en ligne.
 
-**Version sans boutique (branche `version-bis`, 21/12/2026)** : `SHOP = false` dans `src/data/site.ts`. Le site présente les produits
-et les prix ; la commande passe par une demande de devis (transport confirmé sur devis, règlement par virement). Panier, commande,
-paiement et CGV sont gardés dans `src/boutique-en-attente/` (pages `panier`, `commande`, `commande-confirmee`, `cgv` et `commande.php`).
-Pour rouvrir la boutique : arrêter la grille de frais de port, choisir le prestataire de paiement, rédiger les CGV, remettre ces fichiers
-dans `src/pages/` et `public/api/`, puis passer `SHOP` à `true`.
+**Boutique en ligne (branche `boutique-en-ligne`, 27/12/2026)** : `SHOP = true` dans `src/data/site.ts`. Panier, livraison calculée par
+département, commande par carte (Stripe) ou virement, CGV, rétractation en ligne. La paillote Bora reste sur devis (mât de 3 m hors gabarit palette).
+- Tarifs de livraison, taxe gasoil et palettisation : `src/data/livraison.ts` (même calcul dans le navigateur et sur le serveur).
+- Serveur : `netlify/functions/` (`/api/commande`, `/api/stripe-webhook`, `/api/retractation`).
+- Variables à poser dans Netlify, jamais dans le dépôt : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` (événement `checkout.session.completed`),
+  `SMTP_PASS` (boîte info@ du domaine chez OVH ; `SMTP_HOST` et `SMTP_USER` facultatifs), `IBAN`, `BIC`, `MAIL_TO` (facultatif).
+- Avant publication : médiateur de la consommation (`SITE.legal.mediator`, bloque `check --prod`), accord du transporteur pour livrer les particuliers,
+  test complet en mode test Stripe (paiement, échec, remboursement, mails).
 
 ## Commandes
 - `npm install` puis `npm run build` → `dist/` prêt à déposer (sitemap, robots, llms.txt, `.htaccess`, renvois des anciennes pages).

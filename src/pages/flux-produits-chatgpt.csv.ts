@@ -1,5 +1,5 @@
 // Flux produits pour ChatGPT (Business Hub > Produits > adresse du flux). Format : developers.openai.com/commerce/specs/feed
-// Généré depuis le catalogue : un changement de prix sur le site se retrouve ici. Prix TTC, transport non inclus (sur devis).
+// Généré depuis le catalogue : un changement de prix sur le site se retrouve ici. Prix TTC, transport non inclus (calculé au panier ; Bora sur devis).
 // Les pièces « bientôt disponible » ou sans prix n'y figurent pas. Images JPEG obligatoires : public/images/flux/.
 import { SITE } from '../data/site';
 import { PRODUCTS, ttc } from '../data/catalogue';
@@ -7,7 +7,7 @@ import { plain } from '../lib/text';
 
 const eur = (n: number) => `${n.toFixed(2)} EUR`;
 const fr = (n: number) => n.toFixed(2).replace('.', ',') + ' €';
-const SALE = 'Vente à distance sur devis, livraison France entière, Corse comprise ; transport en sus, confirmé sur le devis.';
+const SALE = 'Vente à distance, livraison France entière, Corse comprise ; transport en sus, calculé au panier pour les tuiles et confirmé sur devis pour la paillote.';
 const common = {
   brand: 'La paillote en chaume',
   seller_name: 'La Paillote en Chaume',

@@ -69,6 +69,7 @@ const RETURN_POLICY = {
   returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
   merchantReturnDays: 14,
   returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility',
 };
 
 /**
@@ -87,6 +88,7 @@ export const boraOffer = () => ({
   hasMerchantReturnPolicy: RETURN_POLICY,
 });
 
+/** Pas de shippingDetails : Google y exige un prix unique, or il varie par département (à fournir dans Merchant Center). */
 /** Fiche produit : prix TTC (prix payé par un particulier), palier dégressif, retour 14 jours (droit légal de rétractation). */
 export function productLd(p: Product, path: string) {
   const price = (ht: number) => (Math.round(ht * (1 + TVA) * 100) / 100).toFixed(2);
@@ -117,11 +119,6 @@ export function productLd(p: Product, path: string) {
             availability: 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',
             seller: { '@id': ORG_ID },
-            shippingDetails: {
-              '@type': 'OfferShippingDetails',
-              shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'FR' },
-              deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 8, unitCode: 'DAY' } },
-            },
             hasMerchantReturnPolicy: RETURN_POLICY,
           },
         }

@@ -1,6 +1,8 @@
 // Boutique côté navigateur : affichage TTC / HT, panier, calculateur, visionneuse, formulaires.
 // Le panier vit dans le navigateur du visiteur (localStorage) ; les prix sont recalculés par le serveur à la commande.
 
+import { fraisDePort } from '../data/livraison';
+
 type Prod = { id: string; name: string; unitHT: number | null; tier: { min: number; unitHT: number } | null; url: string; img: string | null };
 type Line = { id: string; qty: number };
 const DATA = JSON.parse(document.getElementById('shop-data')!.textContent || '{}') as { base: string; tva: number; preview: boolean; products: Prod[] };
@@ -23,7 +25,7 @@ function setMode(m: 'part' | 'pro') {
   document.documentElement.dataset.mode = m;
   $$('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
   $$<HTMLInputElement>('input[name="client"]').forEach((i) => (i.checked = i.value === m));
-  renderPrices(); renderCart(); renderCalc(); renderCheckout();
+  renderPrices(); renderCart(); renderCalc();
 }
 function priceText(ht: number, per?: string) { return mode === 'pro' ? `${fmt(ht)} HT${per ? ' · ' + per : ''}` : `${fmt(ttc(ht))} TTC${per ? ' · ' + per : ''}`; }
 function altText(ht: number) { return mode === 'pro' ? `soit ${fmt(ttc(ht))} TTC` : `soit ${fmt(ht)} HT`; }
@@ -44,7 +46,7 @@ function lineTotal(buy: HTMLElement) {
 let cart: Line[] = store.get<Line[]>('serepi-cart', []).filter((l) => P[l.id] && P[l.id].unitHT != null && l.qty > 0);
 const unit = (id: string, qty: number) => { const p = P[id]; return p.tier && qty >= p.tier.min ? p.tier.unitHT : (p.unitHT ?? 0); };
 const totals = () => { const ht = Math.round(cart.reduce((s, l) => s + unit(l.id, l.qty) * l.qty, 0) * 100) / 100; const t = ttc(ht); return { ht, tva: Math.round((t - ht) * 100) / 100, ttc: t, n: cart.reduce((s, l) => s + l.qty, 0) }; };
-function save() { store.set('serepi-cart', cart); renderCart(); renderCheckout(); }
+function save() { store.set('serepi-cart', cart); renderCart(); }
 function add(id: string, qty: number) {
   if (!P[id] || P[id].unitHT == null || !(qty > 0)) return;
   const l = cart.find((x) => x.id === id); if (l) l.qty += qty; else cart.push({ id, qty });
@@ -68,19 +70,38 @@ function linesHTML(): string {
   return cart.map((l) => { const p = P[l.id]; const u = unit(l.id, l.qty);
     return `<div class="cline">${p.img ? `<img src="${p.img}" alt="" width="64" height="80">` : '<span></span>'}<div><div class="nm"><a href="${p.url}">${esc(p.name)}</a></div><div class="pu">${mode === 'pro' ? fmt(u) + ' HT' : fmt(ttc(u)) + ' TTC'} l’unité</div><button type="button" class="rm" data-cart-rm="${l.id}">Retirer</button></div><div class="qty" data-line="${l.id}"><button type="button" data-cq="-1" aria-label="Retirer une unité">−</button><input type="number" min="0" max="999" value="${l.qty}" aria-label="Quantité" inputmode="numeric"><button type="button" data-cq="1" aria-label="Ajouter une unité">+</button></div></div>`; }).join('') + nudge();
 }
+/* Livraison : prix définitif dès que le code postal est connu (même calcul que le serveur, src/data/livraison.ts). */
+let cp: string = store.get('serepi-cp', '');
+const totalLivre = () => { const t = totals(); const port = t.n && /^\d{5}$/.test(cp) ? fraisDePort(cp, cart) : undefined; const ht = t.ht + (port ? port.ht : 0); const tt = Math.round((t.ttc + (port ? ttc(port.ht) : 0)) * 100) / 100; return { ...t, port, htLivre: ht, ttcLivre: tt, tvaLivre: Math.round((tt - ht) * 100) / 100 }; };
+function setCp(v: string) { const n = v.replace(/\D/g, '').slice(0, 5); if (n === cp) return; cp = n; store.set('serepi-cp', cp); renderCart(); }
 function totalsHTML(): string {
-  const t = totals(); if (!t.n) return '';
-  const main = mode === 'pro'
-    ? `<div class="sumline"><span>Total HT</span><b>${fmt(t.ht)}</b></div><div class="sumline small muted"><span>TVA 20 %</span><span>${fmt(t.tva)}</span></div><div class="sumline big"><span>Total TTC</span><span>${fmt(t.ttc)}</span></div>`
-    : `<div class="sumline big"><span>Total TTC</span><span>${fmt(t.ttc)}</span></div><div class="sumline small muted"><span>dont TVA 20 %</span><span>${fmt(t.tva)}</span></div>`;
-  return main + `<div class="sumline small"><span>Livraison</span><span>sur devis</span></div><p class="small muted">Expédition sous 8 jours sur palette filmée. Hors de France : livraison possible partout, sur devis.</p>`;
+  const t = totalLivre(); if (!t.n) return '';
+  const pro = mode === 'pro'; const show = (ht: number) => (pro ? fmt(ht) + ' HT' : fmt(ttc(ht)));
+  const surPageCommande = !!$('[data-checkout]');
+  const champ = surPageCommande ? '' : `<label class="cpline"><span>Code postal de livraison</span><input data-cp value="${esc(cp)}" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="75011"></label>`;
+  const port = t.port ? `<b>${show(t.port.ht)}</b>` : t.port === null ? 'sur devis' : surPageCommande ? 'selon le code postal' : 'à calculer';
+  const devis = t.port === null ? `<p class="nudge">Pour cette destination ou cette quantité, la livraison se chiffre sur devis. <a href="${DATA.base}devis/">Demander un devis</a></p>` : '';
+  const libelle = t.port ? 'Total TTC, livraison comprise' : 'Total TTC hors livraison';
+  return `<div class="sumline"><span>Articles</span><b>${show(t.ht)}</b></div>${champ}<div class="sumline"><span>Livraison${t.port ? ` (${t.port.palettes} palette${t.port.palettes > 1 ? 's' : ''})` : ''}</span><span>${port}</span></div>${devis}` +
+    (pro ? `<div class="sumline"><span>Total HT</span><b>${fmt(t.htLivre)}</b></div>` : '') +
+    `<div class="sumline small muted"><span>${pro ? '' : 'dont '}TVA 20 %</span><span>${fmt(t.tvaLivre)}</span></div><div class="sumline big"><span>${libelle}</span><span>${fmt(t.ttcLivre)}</span></div><p class="small muted">Expédition sous 8 jours sur palette filmée, France entière, Corse comprise.</p>`;
 }
+document.addEventListener('input', (e) => {
+  const i = e.target as HTMLInputElement;
+  const panier = i.matches('[data-cp]'); if (!panier && !(i.name === 'cp' && i.closest('[data-checkout]'))) return;
+  const v = i.value.replace(/\D/g, '').slice(0, 5);
+  if (v.length !== 5 && cp.length !== 5) return; // on attend un code postal complet avant de recalculer
+  const boite = i.closest('[data-cart-totals]'); const pos = i.selectionStart ?? v.length;
+  setCp(v);
+  if (boite) { const n = $<HTMLInputElement>('[data-cp]', boite); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }
+});
 function renderCart() {
   const t = totals();
   $$('[data-cart-count]').forEach((el) => { el.textContent = String(t.n); el.dataset.n = String(t.n); });
   $$('[data-cart-lines]').forEach((el) => (el.innerHTML = linesHTML()));
   $$('[data-cart-totals]').forEach((el) => (el.innerHTML = totalsHTML()));
-  $$<HTMLAnchorElement>('[data-cart-go]').forEach((a) => a.toggleAttribute('hidden', !t.n));
+  $$<HTMLAnchorElement>('[data-cart-go]').forEach((a) => a.toggleAttribute('hidden', !t.n || totalLivre().port === null));
+  renderCheckout();
 }
 document.addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
@@ -164,7 +185,7 @@ function renderCalc() {
         : '') +
       (tiles && tile.tier && tiles >= tile.tier.min ? `<p class="nudge">Prix dégressif appliqué dès ${tile.tier.min} tuiles.</p>` : '') +
       (cones ? `<div class="line"><span>${cones} cône de faîtage Ø 85 cm</span><b>${show((cone.unitHT ?? 0) * cones)}</b></div>` : '') +
-      `<div class="line total"><span>Total ${mode === 'pro' ? 'HT' : 'TTC'}</span><b>${show(ht)}</b></div><p class="small muted">${mode === 'pro' ? 'soit ' + fmt(ttc(ht)) + ' TTC' : 'soit ' + fmt(ht) + ' HT'}, hors transport (confirmé sur devis)</p>`;
+      `<div class="line total"><span>Total ${mode === 'pro' ? 'HT' : 'TTC'}</span><b>${show(ht)}</b></div><p class="small muted">${mode === 'pro' ? 'soit ' + fmt(ttc(ht)) + ' TTC' : 'soit ' + fmt(ht) + ' HT'}, hors livraison (calculée au panier)</p>`;
     root.dataset.tiles = String(tiles || 0); root.dataset.cones = String(cones); root.dataset.ready = '1';
   });
 }
@@ -224,25 +245,60 @@ function renderCheckout() {
   $$('[data-pro-only]').forEach((el) => { el.hidden = mode !== 'pro'; $$<HTMLInputElement>('input,select', el).forEach((i) => (i.required = mode === 'pro' && i.dataset.req === '1')); });
   const form = $<HTMLFormElement>('[data-checkout]'); if (form && !form.dataset.sent) form.hidden = !t.n;
   $$('[data-empty-msg]').forEach((el) => (el.hidden = t.n > 0));
+  const l = totalLivre();
+  $$('[data-pay-total]').forEach((el) => { el.innerHTML = l.port ? `<span>À payer, livraison comprise</span><span>${fmt(l.ttcLivre)} TTC</span>` : ''; });
+  if (form) $<HTMLButtonElement>('button[type="submit"]', form)!.disabled = !l.port;
 }
 const co = $<HTMLFormElement>('[data-checkout]');
 co?.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.name === 'client') setMode(i.value as 'part' | 'pro'); });
+const coCp = co && $<HTMLInputElement>('[name="cp"]', co); if (coCp && cp.length === 5 && !coCp.value) coCp.value = cp;
 co?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const err = $('[data-err]', co)!; err.textContent = '';
   if (!cart.length) { err.textContent = 'Votre panier est vide.'; return; }
   if (!co.checkValidity()) { err.textContent = 'Merci de compléter les champs obligatoires.'; co.reportValidity(); return; }
   const fd = Object.fromEntries(new FormData(co).entries());
-  const payload = { client: mode, customer: fd, lines: cart };
-  const done = $('[data-done]')!;
-  if (DATA.preview) { co.dataset.sent = '1'; co.hidden = true; done.hidden = false; done.innerHTML = `<h2 class="t" style="font-size:22px">Commande de test enregistrée</h2><p>Version de test : aucune commande n’est transmise et aucun paiement n’est demandé.</p><p class="small muted">En production, le paiement par carte s’ouvre sur une page sécurisée (prestataire à choisir) ; le virement affiche les coordonnées bancaires (coordonnées bancaires à renseigner).</p>`; done.scrollIntoView({ block: 'center' }); return; }
+  setCp(String(fd.cp));
+  const l = totalLivre(); if (!l.port) { err.textContent = 'Pour cette destination, la livraison se chiffre sur devis.'; return; }
+  const done = $('[data-done]')!; const btn = $<HTMLButtonElement>('button[type="submit"]', co)!;
+  if (DATA.preview) { co.dataset.sent = '1'; co.hidden = true; done.hidden = false; done.innerHTML = `<h2 class="t" style="font-size:22px">Commande de test enregistrée</h2><p>Total : <b>${fmt(l.ttcLivre)} TTC</b>, livraison comprise.</p><p>Version de test : aucune commande n’est transmise et aucun paiement n’est demandé.</p>`; done.scrollIntoView({ block: 'center' }); return; }
+  btn.disabled = true; btn.setAttribute('aria-busy', 'true');
   try {
-    const r = await fetch(co.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    const j = await r.json();
-    if (!r.ok || j.error) throw new Error(j.error || 'Erreur');
+    const r = await fetch(co.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ client: mode, customer: fd, lines: cart, totalVu: l.ttcLivre }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) throw new Error(j.error || 'erreur technique');
+    track('commande-validee', { paiement: String(fd.paiement), palettes: String(l.port.palettes) });
     if (j.redirect) { location.href = j.redirect; return; }
-    co.dataset.sent = '1'; cart = []; save(); co.hidden = true; done.hidden = false; done.innerHTML = j.html || '<p>Commande enregistrée. Un e-mail de confirmation vous a été envoyé.</p>';
-  } catch (x) { err.textContent = `La commande n’a pas pu être enregistrée (${(x as Error).message}). Appelez-nous ou réessayez.`; }
+    const v = j.virement;
+    co.dataset.sent = '1'; cart = []; save(); co.hidden = true; done.hidden = false;
+    done.innerHTML = `<h2 class="t" style="font-size:22px">Commande ${esc(v.num)} enregistrée</h2><p>Faites un virement de <b>${esc(v.total)}</b> avec la référence <b>${esc(v.num)}</b>.</p><p>Titulaire : SEREPI<br>IBAN : ${esc(v.iban)}<br>BIC : ${esc(v.bic)}</p><p>La commande est expédiée sous 8 jours après réception du virement. ${v.confirme ? 'Ces informations vous sont aussi envoyées par e-mail.' : 'L’e-mail de confirmation n’a pas pu partir : notez ces informations.'}</p>`;
+    done.scrollIntoView({ block: 'center' });
+  } catch (x) { err.textContent = `La commande n’a pas pu être enregistrée (${(x as Error).message}). Appelez-nous ou réessayez.`; btn.disabled = false; btn.removeAttribute('aria-busy'); }
+});
+
+/* ---------- Rétractation en ligne : saisie, puis confirmation ---------- */
+const re = $<HTMLFormElement>('[data-retractation]');
+re?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = $('[data-err]', re)!; err.textContent = '';
+  if (!re.checkValidity()) { err.textContent = 'Merci de compléter les champs obligatoires.'; re.reportValidity(); return; }
+  const btn = $<HTMLButtonElement>('button[type="submit"]', re)!; const recap = $('[data-recap]', re)!;
+  const d = Object.fromEntries(new FormData(re).entries()) as Record<string, string>;
+  if (!re.dataset.pret) { re.dataset.pret = '1'; recap.hidden = false; recap.textContent = `Vous renoncez à la commande ${d.commande} (${d.articles || 'toute la commande'}), au nom de ${d.nom}. L’accusé de réception part à ${d.email}.`; btn.textContent = 'Confirmer la rétractation'; return; }
+  btn.disabled = true;
+  try {
+    if (!DATA.preview) { const r = await fetch(re.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'erreur technique'); }
+    re.hidden = true; const ok = $('[data-ok]', re.parentElement!)!; ok.hidden = false; ok.scrollIntoView({ block: 'center' });
+  } catch (x) { err.textContent = `L’envoi n’a pas abouti (${(x as Error).message}).`; btn.disabled = false; }
+});
+re?.addEventListener('input', () => { if (re.dataset.pret) { delete re.dataset.pret; $('[data-recap]', re)!.hidden = true; $('button[type="submit"]', re)!.textContent = 'Continuer'; } });
+
+/* ---------- Estimation sur la page Livraison ---------- */
+$$('[data-port-estim]').forEach((box) => {
+  const f = () => { const c = $<HTMLInputElement>('[data-port-cp]', box)!.value.trim(); const q = Math.max(1, Math.round(Number($<HTMLInputElement>('[data-port-qty]', box)!.value) || 1)); const out = $('[data-port-out]', box)!;
+    if (!/^\d{5}$/.test(c)) { out.textContent = 'Indiquez un code postal à 5 chiffres.'; return; }
+    const r = fraisDePort(c, [{ id: 'tuile', qty: q }]); out.innerHTML = r ? `Livraison : <b>${fmt(ttc(r.ht))} TTC</b> (${fmt(r.ht)} HT), ${r.palettes} palette${r.palettes > 1 ? 's' : ''}.` : `Livraison sur devis pour cette destination ou cette quantité. <a href="${DATA.base}devis/">Demander un devis</a>`; };
+  box.addEventListener('input', f); f();
 });
 
 if (document.querySelector('[data-clear-cart]')) { cart = []; store.set('serepi-cart', cart); }

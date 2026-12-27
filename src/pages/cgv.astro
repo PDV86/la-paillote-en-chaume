@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../data/site';
+import { rich } from '../lib/text';
+import { u } from '../lib/url';
+const path = '/cgv/';
+const L = SITE.legal;
+---
+<Base title="Conditions générales de vente | SEREPI - La paillote en chaume" description="Conditions générales de vente des tuiles de chaume et paillotes SEREPI : commande en ligne, prix, paiement, livraison, rétractation, garanties et litiges." path={path} crumbs={[{ name: 'Conditions générales de vente', path }]}>
+  <PageHead crumbs={[{ name: 'Conditions générales de vente', path }]} title="Conditions générales de vente" />
+  <section class="sec tight" style="padding-top:8px"><div class="wrap narrow prose">
+    <h2 class="t">1. Vendeur et champ d’application</h2>
+    <p>Ces conditions s’appliquent aux ventes conclues sur {SITE.url.replace('https://', '')} par SEREPI, <span set:html={rich(L.form)} />, siège social {L.address}, SIREN {L.siren}, RCS {L.rcs}, TVA {L.tvaNumber}. Téléphone : {SITE.tel}. E-mail : serepi@outlook.fr. Elles valent pour les particuliers et les professionnels, sauf mention contraire. Les ventes sur devis suivent en plus les conditions du devis.</p>
+    <h2 class="t">2. Produits</h2>
+    <p>Les tuiles de chaume, cônes de faîtage, tuiles d’angle et faîtières se commandent en ligne. Leurs caractéristiques figurent sur chaque fiche. Le chaume est un matériau naturel : la teinte et la longueur des tiges varient légèrement d’une pièce à l’autre. Les paillotes complètes se vendent sur devis.</p>
+    <h2 class="t">3. Prix</h2>
+    <p>Les prix sont en euros, TTC pour les particuliers ; le sélecteur « Pro » les affiche hors taxes. La TVA est de 20 %. Le prix dégressif de la tuile standard s’applique dès 12 tuiles dans la commande. Les frais de livraison s’ajoutent et s’affichent avant le paiement. Le prix facturé est celui affiché au moment de la commande.</p>
+    <h2 class="t">4. Commande</h2>
+    <p>Vous remplissez le panier, indiquez vos coordonnées, vérifiez le récapitulatif et le total, que vous pouvez corriger, puis cliquez sur « Commander avec obligation de paiement ». Un e-mail confirme la commande et la récapitule. Le contrat est conclu en français. Si un article n’est plus disponible, nous vous prévenons et vous remboursons sous 14 jours au plus tard.</p>
+    <h2 class="t">5. Paiement</h2>
+    <p>Le règlement se fait en totalité à la commande, par carte bancaire sur la page sécurisée de Stripe, ou par virement. Une commande réglée par virement est expédiée après réception des fonds ; sans virement sous 15 jours, elle est annulée.</p>
+    <p>Pour les professionnels, tout retard de paiement entraîne des pénalités au taux de trois fois le taux d’intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement.</p>
+    <h2 class="t">6. Livraison</h2>
+    <p>Nous livrons en France métropolitaine, Corse comprise. Les commandes sont expédiées sous 8 jours après le paiement, sur palette filmée, et livrées au plus tard 30 jours après la commande. Les tarifs figurent sur la page <a href={u('/livraison/')}>Livraison</a>. Le transporteur livre au pied du camion, à une adresse accessible à un poids lourd : signalez toute difficulté d’accès à la commande.</p>
+    <p>En cas de retard, un particulier peut nous demander de livrer dans un délai supplémentaire raisonnable, puis annuler la commande si nous ne le faisons pas ; il est alors remboursé sous 14 jours.</p>
+    <p>Vérifiez la palette devant le livreur et notez les dégâts visibles sur le bon de livraison, puis prévenez-nous avec des photos. Pour un professionnel, les réserves doivent être confirmées au transporteur sous 3 jours par lettre recommandée. Pour un particulier, l’absence de réserves ne supprime pas les garanties légales.</p>
+    <h2 class="t">7. Droit de rétractation (particuliers)</h2>
+    <p>Vous avez 14 jours après la réception pour vous rétracter, sans motif. Utilisez la page <a href={u('/retractation/')}>Renoncer au contrat ici</a>, le formulaire ci-dessous ou toute déclaration claire envoyée à serepi@outlook.fr.</p>
+    <p>Vous renvoyez ensuite les articles sous 14 jours, à vos frais. Expédiés sur palette, ils ne peuvent pas être retournés par la poste : le coût du retour est estimé au plus au prix de la livraison aller, indiqué sur la page Livraison. Nous vous remboursons les articles et la livraison aller sous 14 jours après votre décision, par le même moyen de paiement ; nous pouvons attendre d’avoir reçu les articles ou la preuve de leur envoi. Des articles posés, découpés ou abîmés peuvent donner lieu à une réduction du remboursement.</p>
+    <p>Ce droit s’étend aux professionnels employant 5 salariés au plus quand l’achat n’entre pas dans leur activité principale et que le contrat est conclu hors établissement ; il ne s’applique pas aux pièces fabriquées sur mesure.</p>
+    <h2 class="t">8. Garanties légales (particuliers)</h2>
+    <p>Vous disposez de 2 ans après la livraison pour mettre en œuvre la garantie légale de conformité (articles L217-3 et suivants du Code de la consommation), sans avoir à prouver la date d’apparition du défaut. Vous pouvez demander la réparation ou le remplacement et, à défaut, une réduction du prix ou l’annulation de la vente. Vous disposez aussi de la garantie des vices cachés (articles 1641 et suivants du Code civil), pendant 2 ans après la découverte du défaut. L’usure normale du chaume, qui dépend du climat, n’est pas un défaut.</p>
+    <h2 class="t">9. Propriété</h2>
+    <p>Les articles restent la propriété de SEREPI jusqu’au paiement complet.</p>
+    <h2 class="t">10. Réclamation, médiation et litiges</h2>
+    <p>Écrivez d’abord à serepi@outlook.fr ou appelez le {SITE.tel}. Si le désaccord persiste, un particulier peut saisir gratuitement le médiateur de la consommation : <span set:html={rich(L.mediator)} />. Le droit français s’applique. Un particulier peut saisir le tribunal de son domicile ; pour un professionnel, le tribunal compétent est celui du siège de SEREPI.</p>
+    <h2 class="t">11. Données personnelles</h2>
+    <p>Voir la page <a href={u('/confidentialite/')}>Confidentialité</a>.</p>
+    <h2 class="t">Formulaire type de rétractation</h2>
+    <p class="notice">À l’attention de SEREPI, {L.address}, serepi@outlook.fr :<br />Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous :<br />Commandé le / reçu le :<br />Numéro de commande :<br />Nom du consommateur :<br />Adresse du consommateur :<br />Date et signature (si le formulaire est envoyé sur papier) :</p>
+  </div></section>
+</Base>

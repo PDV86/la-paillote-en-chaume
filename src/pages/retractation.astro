@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { u } from '../lib/url';
+const path = '/retractation/';
+---
+<Base title="Renoncer au contrat ici : rétractation en ligne | SEREPI" description="Exercez en ligne votre droit de rétractation de 14 jours sur une commande SEREPI : nom, numéro de commande, e-mail, puis accusé de réception daté." path={path} noindex crumbs={[{ name: 'Rétractation', path }]}>
+  <PageHead crumbs={[{ name: 'Rétractation', path }]} title="Renoncer au contrat ici" lead="Vous êtes un particulier et vous changez d’avis ? Vous avez 14 jours après la réception pour vous rétracter, sans donner de motif." />
+  <section class="sec tight" style="padding-top:8px"><div class="wrap narrow">
+    <form class="form" data-retractation action={u('/api/retractation')} method="post" novalidate>
+      <div class="field"><label for="r-nom">Nom et prénom *</label><input id="r-nom" name="nom" autocomplete="name" required /></div>
+      <div class="row2">
+        <div class="field"><label for="r-num">Numéro de commande *</label><input id="r-num" name="commande" placeholder="C270115-AB12CD" required /></div>
+        <div class="field"><label for="r-mail">E-mail *</label><input id="r-mail" name="email" type="email" autocomplete="email" required /></div>
+      </div>
+      <div class="field"><label for="r-art">Articles concernés (vide : toute la commande)</label><input id="r-art" name="articles" /></div>
+      <input type="text" name="site_web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" />
+      <p class="nudge" data-recap hidden aria-live="polite"></p>
+      <p class="err" data-err role="alert"></p>
+      <div><button type="submit" class="btn solid">Continuer</button></div>
+    </form>
+    <div class="ok" data-ok hidden role="status"><b>Rétractation enregistrée.</b> Un accusé de réception daté vous est envoyé par e-mail. Renvoyez les articles sous 14 jours ; le remboursement suit leur réception ou la preuve de leur envoi.</div>
+    <p class="small muted" style="margin-top:20px">Les conditions complètes et le formulaire type figurent dans les <a href={u('/cgv/')}>conditions générales de vente</a>.</p>
+  </div></section>
+</Base>
