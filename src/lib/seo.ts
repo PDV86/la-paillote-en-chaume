@@ -87,7 +87,7 @@ export const boraOffer = () => ({
   hasMerchantReturnPolicy: RETURN_POLICY,
 });
 
-/** Fiche produit : prix TTC (prix payé par un particulier), palier dégressif, retour 14 jours (droit légal de rétractation). */
+/** Fiche produit : prix TTC (prix payé par un particulier), palier dégressif, retour 14 jours (droit légal de rétractation). Pas de shippingDetails, comme pour la Bora : à ajouter avec la grille de frais de port. */
 export function productLd(p: Product, path: string) {
   const price = (ht: number) => (Math.round(ht * (1 + TVA) * 100) / 100).toFixed(2);
   const specs: any[] = [];
@@ -117,11 +117,6 @@ export function productLd(p: Product, path: string) {
             availability: 'https://schema.org/InStock',
             itemCondition: 'https://schema.org/NewCondition',
             seller: { '@id': ORG_ID },
-            shippingDetails: {
-              '@type': 'OfferShippingDetails',
-              shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'FR' },
-              deliveryTime: { '@type': 'ShippingDeliveryTime', handlingTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 8, unitCode: 'DAY' } },
-            },
             hasMerchantReturnPolicy: RETURN_POLICY,
           },
         }
