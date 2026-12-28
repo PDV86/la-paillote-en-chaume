@@ -1,6 +1,8 @@
 // Frais de livraison : source unique pour le panier, la commande (serveur) et la page Livraison.
 // Grille DHL Freight 2027 au départ de Besançon, transmise par Geoffrey le 21/12/2026 (AO 1434803), en euros HT hors taxe gasoil.
 // Une ligne par département : prix de l'envoi pour 1, 2, 3, 4, 5 et 6 palettes 80 × 120 cm.
+import gasoil from './taxe-gasoil.json';
+
 export const GRILLE: Record<string, readonly number[]> = {
   '01': [72, 104, 134, 161, 203, 227], '02': [92, 138, 184, 237, 301, 341], '03': [106, 161, 222, 285, 305, 407],
   '04': [114, 173, 237, 300, 368, 410], '05': [97, 129, 167, 211, 252, 280], '06': [108, 173, 237, 307, 389, 442],
@@ -36,8 +38,8 @@ export const GRILLE: Record<string, readonly number[]> = {
   '94': [65, 96, 126, 164, 211, 240], '95': [76, 113, 147, 178, 224, 251],
 };
 
-/** Taxe gasoil en sus de la grille : 15 % en janvier 2027 (mail de Geoffrey). Révisée chaque mois par le transporteur : à tenir à jour ici. */
-export const TAXE_GASOIL = 0.15;
+/** Taxe gasoil en sus de la grille, révisée chaque mois : taux du mois dans taxe-gasoil.json (npm run gasoil). Le dernier taux connu reste en place. */
+export const TAXE_GASOIL: number = gasoil.taux;
 /** Supplément fixe par envoi, en euros HT (préparation, rendez-vous, hayon, livraison chez un particulier). 0 tant que Geoffrey n'a pas confirmé de montant. */
 export const SUPPLEMENT_HT = 0;
 

@@ -10,7 +10,8 @@ Les mentions en jaune « à valider » / « à compléter » restent à trancher
 
 **Boutique en ligne (branche `boutique-en-ligne`, 27/12/2026)** : `SHOP = true` dans `src/data/site.ts`. Panier, livraison calculée par
 département, commande par carte (Stripe) ou virement, CGV, rétractation en ligne. La paillote Bora reste sur devis (mât de 3 m hors gabarit palette).
-- Tarifs de livraison, taxe gasoil et palettisation : `src/data/livraison.ts` (même calcul dans le navigateur et sur le serveur).
+- Tarifs de livraison et palettisation : `src/data/livraison.ts` (même calcul dans le navigateur et sur le serveur).
+- Taxe gasoil, à mettre à jour chaque mois : `src/data/taxe-gasoil.json`, avec `npm run gasoil -- fixer 16,5 2027-02 "Mail de Geoffrey du ..."`. Le taux donné par Geoffrey fait foi. `npm run gasoil -- calcul <indice CNR>` donne le taux selon la formule de la grille DHL, pour contrôle.
 - Serveur : `netlify/functions/` (`/api/commande`, `/api/stripe-webhook`, `/api/retractation`).
 - Variables à poser dans Netlify, jamais dans le dépôt : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` (événement `checkout.session.completed`),
   `SMTP_PASS` (boîte info@ du domaine chez OVH ; `SMTP_HOST` et `SMTP_USER` facultatifs), `IBAN`, `BIC`, `MAIL_TO` (facultatif).

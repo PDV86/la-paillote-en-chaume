@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "node scripts/build-htaccess.mjs && astro build && node scripts/postbuild.mjs",
     "preview": "astro preview",
-    "check": "node scripts/check-build.mjs"
+    "check": "node scripts/check-build.mjs",
+    "gasoil": "node scripts/gasoil.mjs"
   },
   "dependencies": {
     "@fontsource/caveat": "5.3.0",
